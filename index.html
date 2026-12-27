@@ -79,11 +79,12 @@
       <section class="screen" id="practice-screen">
         <p class="eyebrow">Build a practice</p><h1>What would feel<br><em>good today?</em></h1>
         <p class="intro">Shape a practice around the body and energy you have today.</p>
+        <section class="sequence-library-block"><div class="section-heading"><div><p class="eyebrow">Learn the traditional patterns</p><h2>Yoga sequences & flows</h2></div></div><p class="sequence-intro">Recognised sequences, clearly labelled adaptations, and MANAWA-created flows.</p><div class="sequence-cards"><article class="sequence-card"><span class="sequence-symbol sun-symbol">☼</span><div><h3>Sun Salutation</h3><p>Surya Namaskar · warming flow</p><small>Accessible adaptation</small></div><button data-sequence="sun" aria-label="Choose Sun Salutation">Explore →</button></article><article class="sequence-card"><span class="sequence-symbol moon-symbol">☾</span><div><h3>Moon Salutation</h3><p>Chandra Namaskar · grounding flow</p><small>Inspired variation</small></div><button data-sequence="moon" aria-label="Choose Moon Salutation">Explore →</button></article><article class="sequence-card"><span class="sequence-symbol flow-symbol">〰</span><div><h3>Gentle Vinyasa</h3><p>Breath-led movement</p><small>MANAWA-created flow</small></div><button data-sequence="vinyasa" aria-label="Choose Gentle Vinyasa">Explore →</button></article></div></section>
         <div class="form-card">
           <div class="form-block"><label>How are you feeling?</label><div class="choice-grid compact" id="practice-feelings">
             <button class="choice selected" data-feeling="grounded">Grounded</button><button class="choice" data-feeling="energised">Energised</button><button class="choice" data-feeling="stiff">Stiff</button><button class="choice" data-feeling="tender">Tender</button><button class="choice" data-feeling="unsettled">Unsettled</button><button class="choice" data-feeling="sleepy">Sleepy</button>
           </div></div>
-          <div class="form-block"><label for="practice-duration">Time available</label><select id="practice-duration"><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option></select></div>
+          <div class="form-block"><label for="practice-duration">Time available</label><select id="practice-duration"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select></div>
           <div class="form-block"><label for="practice-intensity">Intensity</label><select id="practice-intensity"><option value="gentle">Gentle</option><option value="steady" selected>Steady</option><option value="strong">Strong</option></select></div>
           <div class="form-block"><label>Available props</label><div class="choice-grid compact" id="prop-choices">
             <button class="choice selected" data-prop="mat">Mat</button><button class="choice" data-prop="blocks">Blocks</button><button class="choice" data-prop="strap">Strap</button><button class="choice" data-prop="bolster">Bolster</button><button class="choice" data-prop="blanket">Blanket</button><button class="choice" data-prop="chair">Chair</button>
@@ -111,7 +112,7 @@
       </section>
 
       <section class="screen" id="library-screen">
-        <p class="eyebrow">Explore gently</p><h1>Pose <em>Library</em></h1><p class="intro">A growing collection of shapes, variations and ways to make each pose your own.</p>
+        <p class="eyebrow">Explore gently</p><h1>Pose <em>Library</em></h1><p class="intro">Explore each pose with its Sanskrit name, guidance, benefits and thoughtful adaptations.</p>
         <div class="search-wrap"><input id="pose-search" type="search" placeholder="⌕  Search poses…" aria-label="Search poses"></div>
         <div class="filter-row"><button class="filter active" data-filter="all">All poses</button><button class="filter" data-filter="standing">Standing</button><button class="filter" data-filter="seated">Seated</button><button class="filter" data-filter="floor">On the floor</button><button class="filter" data-filter="restorative">Restorative</button></div>
         <div id="pose-list" class="pose-list"></div>
@@ -128,7 +129,7 @@
         <div class="settings-card">
           <div class="setting-row"><div><strong>Opening ritual</strong><small>Show the quiet welcome when MANAWA opens for the first time.</small></div><label class="switch"><input type="checkbox" id="ritual-setting" checked><span></span></label></div>
           <div class="setting-row"><div><strong>Voice guidance</strong><small>Optional spoken pose instructions</small></div><label class="switch"><input type="checkbox" id="voice-setting"><span></span></label></div>
-          <div class="setting-row"><div><strong>Default practice length</strong><small>Used when creating a daily practice</small></div><select id="default-duration"><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option></select></div>
+          <div class="setting-row"><div><strong>Default practice length</strong><small>Used when creating a daily practice</small></div><select id="default-duration"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select></div>
           <div class="setting-row"><div><strong>Reduce motion</strong><small>Keep transitions subtle</small></div><label class="switch"><input type="checkbox" id="motion-setting"><span></span></label></div>
           <div class="setting-row"><div><strong>Local data</strong><small>Your preferences and practice history stay on this device.</small></div><button class="text-btn" id="export-data">Export</button></div>
           <div class="setting-row"><div><strong>Restore data</strong><small>Import a previous MANAWA backup.</small></div><label class="text-btn file-label">Import<input type="file" id="import-data" accept="application/json"></label></div>

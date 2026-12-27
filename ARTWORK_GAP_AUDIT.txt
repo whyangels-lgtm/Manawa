@@ -1,0 +1,170 @@
+MANAWA — POSE ILLUSTRATION GAP AUDIT
+Generated from the current 150-pose catalogue.
+
+Total poses: 150
+New reference-style illustrations confidently matched and connected: 57
+Poses still using the earlier SVG artwork and needing a new reference-style illustration: 109
+
+IMPORTANT: Every pose currently has an illustration path. The 109 listed below are not missing from the app; they still use the earlier artwork and are candidates for the next redesign batches. Existing images were retained rather than assigning uncertain contact-sheet crops.
+
+ALREADY MATCHED (41)
+- Mountain Pose (mountain-pose)
+- Easy Seat (easy-seat)
+- Supported Child's Pose (supported-child-s-pose)
+- Cat–Cow (cat-cow)
+- Downward-Facing Dog (downward-facing-dog)
+- Low Lunge (low-lunge)
+- Warrior II (warrior-ii)
+- Supported Bridge (supported-bridge)
+- Legs Supported on Chair (legs-supported-on-chair)
+- Reclined Bound Angle (reclined-bound-angle)
+- Seated Forward Fold (seated-forward-fold)
+- Seated Side Bend (seated-side-bend)
+- Sphinx Pose (sphinx-pose)
+- Supine Twist (supine-twist)
+- Tree Pose (tree-pose)
+- Reclined Hand-to-Big-Toe (reclined-hand-to-big-toe)
+- Standing Forward Fold (standing-forward-fold)
+- Half Lift (half-lift)
+- Chair Pose (chair-pose)
+- Extended Side Angle (extended-side-angle)
+- Triangle Pose (triangle-pose)
+- Warrior I (warrior-i)
+- Reverse Warrior (reverse-warrior)
+- Wide-Leg Forward Fold (wide-leg-forward-fold)
+- Seated Neck Release (seated-neck-release)
+- Seated Twist (seated-twist)
+- Seated Wide-Leg Fold (seated-wide-leg-fold)
+- Bound Angle (bound-angle)
+- Head-to-Knee Pose (head-to-knee-pose)
+- Thread the Needle (thread-the-needle)
+- Both Knees to Chest (both-knees-to-chest)
+- Happy Baby Variation (happy-baby-variation)
+- Supine Hamstring Stretch (supine-hamstring-stretch)
+- Bridge Pose (bridge-pose)
+- Legs Up the Wall (legs-up-the-wall)
+- Goddess Pose (goddess-pose)
+- Crescent Lunge (crescent-lunge)
+- Supported Half Moon Preparation (supported-half-moon-preparation)
+- Gate Pose (gate-pose)
+- Half Split (half-split)
+- Lizard Pose Preparation (lizard-pose-preparation)
+
+NEEDS NEW INDIVIDUAL ILLUSTRATION (109)
+- Standing Side Stretch (standing-side-stretch) — current: poses/standing-side-stretch.svg
+- Standing Chest Opener (standing-chest-opener) — current: poses/standing-chest-opener.svg
+- Standing Figure Four (standing-figure-four) — current: poses/standing-figure-four.svg
+- Supported Squat (supported-squat) — current: poses/supported-squat.svg
+- Calf Stretch at Wall (calf-stretch-at-wall) — current: poses/calf-stretch-at-wall.svg
+- Ankle Circles (ankle-circles) — current: poses/ankle-circles.svg
+- Shoulder Rolls (shoulder-rolls) — current: poses/shoulder-rolls.svg
+- Seated Eagle Arms (seated-eagle-arms) — current: poses/seated-eagle-arms.svg
+- Seated Cat–Cow (seated-cat-cow) — current: poses/seated-cat-cow.svg
+- Seated Forward Reach (seated-forward-reach) — current: poses/seated-forward-reach.svg
+- Staff Pose (staff-pose) — current: poses/staff-pose.svg
+- Seated Side Reach (seated-side-reach) — current: poses/seated-side-reach.svg
+- Seated Pigeon Variation (seated-pigeon-variation) — current: poses/seated-pigeon-variation.svg
+- Seated Hamstring Stretch (seated-hamstring-stretch) — current: poses/seated-hamstring-stretch.svg
+- Seated Wrist Circles (seated-wrist-circles) — current: poses/seated-wrist-circles.svg
+- Wrist Flexor Stretch (wrist-flexor-stretch) — current: poses/wrist-flexor-stretch.svg
+- Tabletop Pose (tabletop-pose) — current: poses/tabletop-pose.svg
+- Puppy Pose (puppy-pose) — current: poses/puppy-pose.svg
+- Bird Dog (bird-dog) — current: poses/bird-dog.svg
+- Knee-to-Chest (knee-to-chest) — current: poses/knee-to-chest.svg
+- Pelvic Tilts (pelvic-tilts) — current: poses/pelvic-tilts.svg
+- Windshield Wipers (windshield-wipers) — current: poses/windshield-wipers.svg
+- Reclined Figure Four (reclined-figure-four) — current: poses/reclined-figure-four.svg
+- Supine Marching (supine-marching) — current: poses/supine-marching.svg
+- Supported Fish (supported-fish) — current: poses/supported-fish.svg
+- Crocodile Rest (crocodile-rest) — current: poses/crocodile-rest.svg
+- Prone Quad Stretch (prone-quad-stretch) — current: poses/prone-quad-stretch.svg
+- Locust Preparation (locust-preparation) — current: poses/locust-preparation.svg
+- Sphinx with Bolster (sphinx-with-bolster) — current: poses/sphinx-with-bolster.svg
+- Side-Lying Rest (side-lying-rest) — current: poses/side-lying-rest.svg
+- Side-Lying Leg Lift (side-lying-leg-lift) — current: poses/side-lying-leg-lift.svg
+- Side-Lying Clam (side-lying-clam) — current: poses/side-lying-clam.svg
+- Side-Lying Twist (side-lying-twist) — current: poses/side-lying-twist.svg
+- Constructive Rest (constructive-rest) — current: poses/constructive-rest.svg
+- Savasana (savasana) — current: poses/savasana.svg
+- Standing Supported Balance (standing-supported-balance) — current: poses/standing-supported-balance.svg
+- Heel Raises (heel-raises) — current: poses/heel-raises.svg
+- Supported Side Lunge (supported-side-lunge) — current: poses/supported-side-lunge.svg
+- Star Pose (star-pose) — current: poses/star-pose.svg
+- High Lunge with Support (high-lunge-with-support) — current: poses/high-lunge-with-support.svg
+- Pyramid Pose (pyramid-pose) — current: poses/pyramid-pose.svg
+- Revolved Lunge Preparation (revolved-lunge-preparation) — current: poses/revolved-lunge-preparation.svg
+- Standing Knee Lift (standing-knee-lift) — current: poses/standing-knee-lift.svg
+- Standing Hip Circles (standing-hip-circles) — current: poses/standing-hip-circles.svg
+- Standing Forward Reach at Wall (standing-forward-reach-at-wall) — current: poses/standing-forward-reach-at-wall.svg
+- Wall Down Dog (wall-down-dog) — current: poses/wall-down-dog.svg
+- Wall Chest Opener (wall-chest-opener) — current: poses/wall-chest-opener.svg
+- Wall Calf Raise (wall-calf-raise) — current: poses/wall-calf-raise.svg
+- Chair-Supported Warrior II (chair-supported-warrior-ii) — current: poses/chair-supported-warrior-ii.svg
+- Chair-Supported Triangle (chair-supported-triangle) — current: poses/chair-supported-triangle.svg
+- Chair Pose at Wall (chair-pose-at-wall) — current: poses/chair-pose-at-wall.svg
+- Standing Quad Stretch with Chair (standing-quad-stretch-with-chair) — current: poses/standing-quad-stretch-with-chair.svg
+- Standing Side Leg Lift (standing-side-leg-lift) — current: poses/standing-side-leg-lift.svg
+- Standing Back Leg Reach (standing-back-leg-reach) — current: poses/standing-back-leg-reach.svg
+- Seated Chair Twist (seated-chair-twist) — current: poses/seated-chair-twist.svg
+- Chair Forward Fold (chair-forward-fold) — current: poses/chair-forward-fold.svg
+- Chair Side Bend (chair-side-bend) — current: poses/chair-side-bend.svg
+- Chair Eagle Arms (chair-eagle-arms) — current: poses/chair-eagle-arms.svg
+- Chair Figure Four (chair-figure-four) — current: poses/chair-figure-four.svg
+- Chair Seated Pigeon Fold (chair-seated-pigeon-fold) — current: poses/chair-seated-pigeon-fold.svg
+- Chair Hamstring Extension (chair-hamstring-extension) — current: poses/chair-hamstring-extension.svg
+- Chair Ankle-to-Knee Mobility (chair-ankle-to-knee-mobility) — current: poses/chair-ankle-to-knee-mobility.svg
+- Chair Seated March (chair-seated-march) — current: poses/chair-seated-march.svg
+- Chair Shoulder Opener (chair-shoulder-opener) — current: poses/chair-shoulder-opener.svg
+- Chair Side Twist Reach (chair-side-twist-reach) — current: poses/chair-side-twist-reach.svg
+- Chair Supported Forward Reach (chair-supported-forward-reach) — current: poses/chair-supported-forward-reach.svg
+- Chair Seated Bound Angle (chair-seated-bound-angle) — current: poses/chair-seated-bound-angle.svg
+- Chair Seated Cat–Cow (chair-seated-cat-cow) — current: poses/chair-seated-cat-cow.svg
+- Chair Seated Side Stretch (chair-seated-side-stretch) — current: poses/chair-seated-side-stretch.svg
+- Chair Seated Wrist Stretch (chair-seated-wrist-stretch) — current: poses/chair-seated-wrist-stretch.svg
+- Chair Seated Neck Turns (chair-seated-neck-turns) — current: poses/chair-seated-neck-turns.svg
+- Chair Seated Breath Posture (chair-seated-breath-posture) — current: poses/chair-seated-breath-posture.svg
+- Prone Shoulder Extension (prone-shoulder-extension) — current: poses/prone-shoulder-extension.svg
+- Prone Bent-Knee Leg Lift (prone-bent-knee-leg-lift) — current: poses/prone-bent-knee-leg-lift.svg
+- Tabletop Rock Back (tabletop-rock-back) — current: poses/tabletop-rock-back.svg
+- Forearm Tabletop (forearm-tabletop) — current: poses/forearm-tabletop.svg
+- Supported Gate Pose (supported-gate-pose) — current: poses/supported-gate-pose.svg
+- Low Lunge Side Reach (low-lunge-side-reach) — current: poses/low-lunge-side-reach.svg
+- Wide-Knee Child's Pose (wide-knee-child-s-pose) — current: poses/wide-knee-child-s-pose.svg
+- Side Child's Pose (side-child-s-pose) — current: poses/side-child-s-pose.svg
+- Puppy at Wall (puppy-at-wall) — current: poses/puppy-at-wall.svg
+- Down Dog at Chair (down-dog-at-chair) — current: poses/down-dog-at-chair.svg
+- Standing Fold at Chair (standing-fold-at-chair) — current: poses/standing-fold-at-chair.svg
+- Wide Stance Sway (wide-stance-sway) — current: poses/wide-stance-sway.svg
+- Supported Garland Squat (supported-garland-squat) — current: poses/supported-garland-squat.svg
+- Wall-Supported Tree (wall-supported-tree) — current: poses/wall-supported-tree.svg
+- Mountain with Overhead Reach (mountain-with-overhead-reach) — current: poses/mountain-with-overhead-reach.svg
+- Standing Side-to-Side Reach (standing-side-to-side-reach) — current: poses/standing-side-to-side-reach.svg
+- Standing Arm Circles (standing-arm-circles) — current: poses/standing-arm-circles.svg
+- Standing Heel-to-Toe Rock (standing-heel-to-toe-rock) — current: poses/standing-heel-to-toe-rock.svg
+- Standing Hip Hinge (standing-hip-hinge) — current: poses/standing-hip-hinge.svg
+- Supported Half Forward Fold (supported-half-forward-fold) — current: poses/supported-half-forward-fold.svg
+- Standing Prayer Twist (standing-prayer-twist) — current: poses/standing-prayer-twist.svg
+- Standing Shoulder Stretch (standing-shoulder-stretch) — current: poses/standing-shoulder-stretch.svg
+- Standing Triceps Stretch (standing-triceps-stretch) — current: poses/standing-triceps-stretch.svg
+- Seated Side-Lying Rest (seated-side-lying-rest) — current: poses/seated-side-lying-rest.svg
+- Reclined Butterfly with Support (reclined-butterfly-with-support) — current: poses/reclined-butterfly-with-support.svg
+- Supported Supine Twist (supported-supine-twist) — current: poses/supported-supine-twist.svg
+- Supported Knee Hug (supported-knee-hug) — current: poses/supported-knee-hug.svg
+- Supported Savasana with Bolster (supported-savasana-with-bolster) — current: poses/supported-savasana-with-bolster.svg
+- Side-Lying Savasana (side-lying-savasana) — current: poses/side-lying-savasana.svg
+- Prone Savasana (prone-savasana) — current: poses/prone-savasana.svg
+- Legs on Chair with Breath (legs-on-chair-with-breath) — current: poses/legs-on-chair-with-breath.svg
+- Supported Side Bend on Bolster (supported-side-bend-on-bolster) — current: poses/supported-side-bend-on-bolster.svg
+- Reclined Chest Opener (reclined-chest-opener) — current: poses/reclined-chest-opener.svg
+- Constructive Rest with Breath (constructive-rest-with-breath) — current: poses/constructive-rest-with-breath.svg
+- Supported Corpse Pose with Eye Pillow (supported-corpse-pose-with-eye-pillow) — current: poses/supported-corpse-pose-with-eye-pillow.svg
+- Seated Meditation with Support (seated-meditation-with-support) — current: poses/seated-meditation-with-support.svg
+- Standing Breath with Wall (standing-breath-with-wall) — current: poses/standing-breath-with-wall.svg
+
+ART DIRECTION
+Use the supplied MANAWA reference: warm cream background, soft ochre circular accent, fine dark-brown anatomical contour linework, realistic and body-inclusive proportions, clear pose shape, restrained shading and editorial simplicity. One pose per image. Do not add labels or Sanskrit text inside the image; pose names and pronunciation are rendered from the app data.
+
+MATCHING RULE
+Only connect artwork when the pictured pose is an accurate match for the pose record, including meaningful support/prop differences. Do not treat a related variation as an exact match. Retain existing artwork until an accurate replacement is available.
+
+BATCH 11 ADDED: 16 standing/supportive standing poses now use reference-style PNG artwork. See BATCH_11_MATCHING_NOTES.txt.
