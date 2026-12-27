@@ -1,0 +1,19 @@
+{
+  "name": "MANAWA \u2014 Return to your breath",
+  "short_name": "MANAWA",
+  "description": "A personal, body-inclusive yoga companion.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3EFE6",
+  "theme_color": "#F3EFE6",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
