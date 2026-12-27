@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en-NZ">
 <head>
@@ -54,11 +55,20 @@
             <circle cx="594" cy="36" r="13" fill="none" stroke="currentColor" stroke-width="1"/>
           </svg>
         </div>
-        <div class="maramataka-card">
-          <div><p class="eyebrow">Today’s maramataka</p><p class="maramataka-copy">A reflective space</p><small>Local lunar phase shown below · regional guidance not yet configured</small></div>
+
+        <section class="maramataka-card luna-card" aria-label="Current lunar phase">
+          <div class="luna-copy">
+            <p class="eyebrow">Luna · The moon today</p>
+            <p class="maramataka-copy">A moment to notice the moon.</p>
+            <small>Current lunar phase and illumination for today.</small>
+          </div>
           <div class="moon" id="moon-visual" aria-hidden="true"><span>☾</span></div>
-          <div class="moon-meta"><span id="moon-phase">Moon phase</span><small id="moon-illumination"></small></div>
-        </div>
+          <div class="moon-meta">
+            <span id="moon-phase">Finding today's moon phase…</span>
+            <small id="moon-illumination"></small>
+          </div>
+        </section>
+
         <div class="daily-intention">
           <p class="eyebrow">Today’s intention</p><p>Move with what is here.</p>
         </div>
@@ -148,6 +158,9 @@
 <dialog id="pose-dialog" class="detail-dialog"><button class="dialog-close" id="close-pose" aria-label="Close">×</button><div id="pose-detail"></div></dialog>
 <dialog id="player-dialog" class="player-dialog"><button class="dialog-close" id="close-player" aria-label="Close">×</button><div id="player-content"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="data/poses.js"></script><script src="data/sequences.js"></script>
-<script src="data/yoga-sequences.js"></script><script src="app.js"></script>
-</body></html>
+<script src="data/poses.js"></script>
+<script src="data/sequences.js"></script>
+<script src="data/yoga-sequences.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
