@@ -10,3 +10,11 @@
 - The current SVG pose illustrations have not yet been redrawn to match the newly supplied reference image. The reference style is now the required art direction: detailed, anatomically graceful dark-brown contour line art, warm cream ground, and a soft ochre circle.
 - The pose instructions and sequence logic remain drafts and need review by a qualified yoga teacher before being treated as an instructional product.
 - This package has passed JavaScript syntax validation, but has not had a full browser/phone end-to-end test.
+
+
+## Practice architecture refinement
+- Added a distinct yoga-sequence catalogue with explicit labels for an accessible Sun Salutation adaptation, a Moon Salutation-inspired flow, and a MANAWA-created gentle Vinyasa wave.
+- Added ready-made practice choices alongside the existing dynamic practice workflow.
+- Traditional lineage-specific forms are not claimed as canonical; adaptations and inspired variations are labelled honestly.
+- Curated practice builder honours excluded poses and prop availability, then scales the selected flow to the chosen duration.
+- This remains a prototype: sequence order, repetition, timing, and safety/accessibility require qualified yoga-teacher review and real-device testing before public release.

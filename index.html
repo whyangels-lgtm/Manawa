@@ -19,11 +19,11 @@
     <a class="wordmark" href="#" aria-label="MANAWA home">MANAWA<span>RETURN TO YOUR BREATH</span></a>
     <div class="rail-rule"></div>
     <nav class="side-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-screen="today"><span class="nav-glyph">◌</span>Today</button>
-      <button class="nav-item" data-screen="practice"><span class="nav-glyph">⌁</span>Practice</button>
-      <button class="nav-item" data-screen="library"><span class="nav-glyph">♧</span>Library</button>
-      <button class="nav-item" data-screen="saved"><span class="nav-glyph">♡</span>Saved</button>
-      <button class="nav-item" data-screen="settings"><span class="nav-glyph">⚙</span>Settings</button>
+      <button class="nav-item active" data-screen="today"><span class="nav-glyph nav-today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1m8.8 8.8 2.1 2.1m0-13-2.1 2.1m-8.8 8.8-2.1 2.1"/></svg></span>Today</button>
+      <button class="nav-item" data-screen="practice"><span class="nav-glyph nav-practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5c3.1-5.2 5.3-8 8-8s4.9 2.8 8 8"/><path d="M12 10.5V4m-3 3 3-3 3 3M4 21h16"/></svg></span>Practice</button>
+      <button class="nav-item" data-screen="library"><span class="nav-glyph nav-library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3.2-.9 6.1-.4 8.5 1.5v13c-2.4-1.9-5.3-2.4-8.5-1.5zM20.5 5.5c-3.2-.9-6.1-.4-8.5 1.5v13c2.4-1.9 5.3-2.4 8.5-1.5z"/><path d="M7 9h2.5M15 9h2"/></svg></span>Library</button>
+      <button class="nav-item" data-screen="saved"><span class="nav-glyph nav-saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.7c0 4.3-8.2 10-8.2 10s-8.2-5.7-8.2-10A4.2 4.2 0 0 1 12 6.4a4.2 4.2 0 0 1 8.2 2.3z"/></svg></span>Saved</button>
+      <button class="nav-item" data-screen="settings"><span class="nav-glyph nav-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.2 13.8a7.6 7.6 0 0 0 0-3.6l1.5-1.1-1.8-3.1-1.8.7a7.7 7.7 0 0 0-3.1-1.8L13.7 3h-3.5l-.3 1.9a7.7 7.7 0 0 0-3.1 1.8L5 6l-1.8 3.1 1.5 1.1a7.6 7.6 0 0 0 0 3.6l-1.5 1.1L5 18l1.8-.7a7.7 7.7 0 0 0 3.1 1.8l.3 1.9h3.5l.3-1.9a7.7 7.7 0 0 0 3.1-1.8L19 18l1.8-3.1z"/></svg></span>Settings</button>
     </nav>
     <div class="rail-footer"><span class="little-sun">☼</span><p>A softer way<br>to come back to you.</p></div>
   </aside>
@@ -88,6 +88,23 @@
           <div class="form-block"><label>Available props</label><div class="choice-grid compact" id="prop-choices">
             <button class="choice selected" data-prop="mat">Mat</button><button class="choice" data-prop="blocks">Blocks</button><button class="choice" data-prop="strap">Strap</button><button class="choice" data-prop="bolster">Bolster</button><button class="choice" data-prop="blanket">Blanket</button><button class="choice" data-prop="chair">Chair</button>
           </div></div>
+          <div class="form-block practice-mode-block"><label>Choose how to practise</label>
+            <div class="practice-mode-grid">
+              <button type="button" class="practice-mode selected" data-practice-mode="dynamic"><strong>Create for me</strong><small>Build a practice around how you feel today.</small></button>
+              <button type="button" class="practice-mode" data-practice-mode="curated"><strong>Ready-made practices</strong><small>Choose a considered class or recognised yoga flow.</small></button>
+            </div>
+          </div>
+          <div id="curated-practice-list" class="curated-practice-list" hidden>
+            <p class="eyebrow">Ready when you are</p>
+            <div class="curated-practice-grid">
+              <button type="button" class="curated-practice" data-curated="morning"><strong>Morning Wake-Up</strong><small>Warm, steady movement · 15–30 min</small></button>
+              <button type="button" class="curated-practice" data-curated="evening"><strong>Evening Wind Down</strong><small>Gentle, grounding · 10–30 min</small></button>
+              <button type="button" class="curated-practice" data-curated="sun"><strong>Sun Salutation</strong><small>Accessible Surya Namaskar adaptation · 10–20 min</small></button>
+              <button type="button" class="curated-practice" data-curated="moon"><strong>Moon Salutation</strong><small>Chandra Namaskar-inspired flow · 10–20 min</small></button>
+              <button type="button" class="curated-practice" data-curated="vinyasa"><strong>Gentle Vinyasa</strong><small>Breath-led flowing practice · 15–30 min</small></button>
+              <button type="button" class="curated-practice" data-curated="restorative"><strong>Restorative Reset</strong><small>Supported rest and release · 20–30 min</small></button>
+            </div>
+          </div>
           <button class="primary-btn" id="generate-practice">Find my practice <span>↗</span></button>
         </div>
         <div id="practice-result" class="result-panel" hidden></div>
@@ -121,7 +138,7 @@
       </section>
     </main>
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-screen="today"><span class="nav-glyph">◌</span>Today</button><button class="nav-item" data-screen="practice"><span class="nav-glyph">⌁</span>Practice</button><button class="nav-item" data-screen="library"><span class="nav-glyph">♧</span>Library</button><button class="nav-item" data-screen="saved"><span class="nav-glyph">♡</span>Saved</button><button class="nav-item" data-screen="settings"><span class="nav-glyph">⚙</span>Settings</button>
+      <button class="nav-item active" data-screen="today"><span class="nav-glyph nav-today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1m8.8 8.8 2.1 2.1m0-13-2.1 2.1m-8.8 8.8-2.1 2.1"/></svg></span>Today</button><button class="nav-item" data-screen="practice"><span class="nav-glyph nav-practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5c3.1-5.2 5.3-8 8-8s4.9 2.8 8 8"/><path d="M12 10.5V4m-3 3 3-3 3 3M4 21h16"/></svg></span>Practice</button><button class="nav-item" data-screen="library"><span class="nav-glyph nav-library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3.2-.9 6.1-.4 8.5 1.5v13c-2.4-1.9-5.3-2.4-8.5-1.5zM20.5 5.5c-3.2-.9-6.1-.4-8.5 1.5v13c2.4-1.9 5.3-2.4 8.5-1.5z"/><path d="M7 9h2.5M15 9h2"/></svg></span>Library</button><button class="nav-item" data-screen="saved"><span class="nav-glyph nav-saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.7c0 4.3-8.2 10-8.2 10s-8.2-5.7-8.2-10A4.2 4.2 0 0 1 12 6.4a4.2 4.2 0 0 1 8.2 2.3z"/></svg></span>Saved</button><button class="nav-item" data-screen="settings"><span class="nav-glyph nav-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.2 13.8a7.6 7.6 0 0 0 0-3.6l1.5-1.1-1.8-3.1-1.8.7a7.7 7.7 0 0 0-3.1-1.8L13.7 3h-3.5l-.3 1.9a7.7 7.7 0 0 0-3.1 1.8L5 6l-1.8 3.1 1.5 1.1a7.6 7.6 0 0 0 0 3.6l-1.5 1.1L5 18l1.8-.7a7.7 7.7 0 0 0 3.1 1.8l.3 1.9h3.5l.3-1.9a7.7 7.7 0 0 0 3.1-1.8L19 18l1.8-3.1z"/></svg></span>Settings</button>
     </nav>
   </div>
 </div>
@@ -130,5 +147,6 @@
 <dialog id="pose-dialog" class="detail-dialog"><button class="dialog-close" id="close-pose" aria-label="Close">×</button><div id="pose-detail"></div></dialog>
 <dialog id="player-dialog" class="player-dialog"><button class="dialog-close" id="close-player" aria-label="Close">×</button><div id="player-content"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="data/poses.js"></script><script src="data/sequences.js"></script><script src="app.js"></script>
+<script src="data/poses.js"></script><script src="data/sequences.js"></script>
+<script src="data/yoga-sequences.js"></script><script src="app.js"></script>
 </body></html>
