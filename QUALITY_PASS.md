@@ -1,17 +1,12 @@
-# MANAWA quality pass — content audit
+# MANAWA rebuild — quality notes
 
-## Data integrity
-- 150 unique pose IDs and 50 unique sequence IDs.
-- Every sequence pose reference resolves to a pose record.
-- Every pose links to an individual SVG asset.
-- Each pose has instructions, a modification/accessibility variation, a prop field, and descriptive alt text.
+## Changes in this build
+- Reworked the practice generator to scale the pose count with the selected duration: 4 poses for 5 minutes, 6 for 10, 9 for 15, 12 for 20, 16 for 30, 21 for 45, 26 for 60, and 30 for longer sessions.
+- Practices are assembled in an arrival, warm-up, main practice, cool-down and rest arc.
+- Pose holds are allocated to add up exactly to the selected duration.
+- The service-worker cache was versioned to v5 so returning users can receive the updated app.
 
-## Improvements in this pass
-- Added accessibility and instruction-review status fields to each pose record.
-- Added prop-option and effort metadata for future filtering.
-- Added per-pose hold durations to all 50 sequences, proportionally weighted by pose category and summing to each sequence's stated duration.
-- Updated the player to use those pose-specific durations and added pause/resume for the timer.
-- Updated sequence selection to respect excluded poses and selected props where possible.
-
-## Not yet certified
-Pose instructions, anatomical illustrations, pose-to-pose transitions, and sequence intensity still require review by a qualified yoga teacher. Automated checks cannot certify safe alignment or individual suitability. The SVGs remain draft illustrations, not final hand-drawn instructional art.
+## Important limitations
+- The current SVG pose illustrations have not yet been redrawn to match the newly supplied reference image. The reference style is now the required art direction: detailed, anatomically graceful dark-brown contour line art, warm cream ground, and a soft ochre circle.
+- The pose instructions and sequence logic remain drafts and need review by a qualified yoga teacher before being treated as an instructional product.
+- This package has passed JavaScript syntax validation, but has not had a full browser/phone end-to-end test.

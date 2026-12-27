@@ -29,16 +29,76 @@ $("#practice-duration").onchange=e=>{state.duration=+e.target.value;$("#today-du
 $("#practice-intensity").value=state.intensity;
 $("#prop-choices").addEventListener("click",e=>{const b=e.target.closest("[data-prop]");if(!b)return;const p=b.dataset.prop;state.props=state.props.includes(p)?state.props.filter(x=>x!==p):[...state.props,p];b.classList.toggle("selected",state.props.includes(p));save()});
 function generate(feeling,duration,intensity){
- const available=sequences.filter(s=>s.poses.every(id=>!state.excluded.includes(id))&&s.poses.every(id=>poses.some(p=>p.id===id)));
- const propFit=s=>s.poses.every(id=>{const p=poses.find(x=>x.id===id);return !p.prop||state.props.includes(p.prop)});
- let candidates=available.filter(s=>s.feeling.includes(feeling)&&s.intensity===intensity&&propFit(s));
- if(!candidates.length)candidates=available.filter(s=>s.feeling.includes(feeling)&&propFit(s));
- if(!candidates.length)candidates=available.filter(propFit);
- if(!candidates.length)candidates=available;
- currentSequence=candidates.sort((a,b)=>Math.abs(a.minutes-duration)-Math.abs(b.minutes-duration))[0]||null;
- if(!currentSequence)return [];
- currentPracticeSeconds=currentSequence.poseSeconds||currentSequence.poses.map(()=>Math.round(currentSequence.minutes*60/currentSequence.poses.length));
- return currentSequence.poses.map(id=>poses.find(p=>p.id===id)).filter(Boolean)
+ const available=poses.filter(p=>!state.excluded.includes(p.id));
+ const propFit=p=>!p.prop||p.prop==="mat"||state.props.includes(p.prop);
+ const usable=available.filter(propFit);
+ if(!usable.length)return [];
+ const effortRank={gentle:0,steady:1,strong:2};
+ const requested=effortRank[intensity]??1;
+ const effortFit=p=>Math.abs((effortRank[p.effort]??1)-requested)<=1;
+ const feelingOrder={
+  grounded:["seated","floor","standing","restorative"],
+  sleepy:["seated","restorative","floor","standing"],
+  tender:["restorative","seated","floor","standing"],
+  energised:["standing","floor","seated","restorative"],
+  focused:["seated","standing","floor","restorative"],
+  unsettled:["seated","floor","standing","restorative"]
+ }[feeling]||["seated","floor","standing","restorative"];
+ const candidates=sequences.filter(s=>s.feeling.includes(feeling)&&s.poses.some(id=>usable.some(p=>p.id===id)));
+ const base=[...candidates].sort((a,b)=>Math.abs(a.minutes-duration)-Math.abs(b.minutes-duration))[0]||
+   [...sequences].sort((a,b)=>Math.abs(a.minutes-duration)-Math.abs(b.minutes-duration))[0]||null;
+ const targetCount=duration<=5?4:duration<=10?6:duration<=15?9:duration<=20?12:duration<=30?16:duration<=45?21:duration<=60?26:30;
+ const chosen=[];
+ const add=p=>{if(p&&!chosen.some(x=>x.id===p.id)&&chosen.length<targetCount)chosen.push(p)};
+ // Preserve suitable poses from the closest curated sequence as the backbone.
+ (base?.poses||[]).forEach(id=>add(usable.find(p=>p.id===id)));
+ const pools={
+  arrival:usable.filter(p=>["seated","restorative"].includes(p.category)),
+  warm:usable.filter(p=>p.category==="floor"),
+  main:usable.filter(p=>p.category==="standing"||p.category==="floor"),
+  cool:usable.filter(p=>p.category==="seated"||p.category==="floor"),
+  rest:usable.filter(p=>p.category==="restorative")
+ };
+ const sorted=list=>list.filter(effortFit).sort((a,b)=>a.name.localeCompare(b.name));
+ // Select in a deliberate arc; use distinct poses and respect the selected intensity.
+ const phases=[
+  {pool:pools.arrival,count:Math.max(1,Math.round(targetCount*.17))},
+  {pool:pools.warm,count:Math.max(1,Math.round(targetCount*.20))},
+  {pool:pools.main,count:Math.max(2,Math.round(targetCount*.40))},
+  {pool:pools.cool,count:Math.max(1,Math.round(targetCount*.13))},
+  {pool:pools.rest,count:Math.max(1,targetCount)}
+ ];
+ for(const phase of phases){
+  for(const p of sorted(phase.pool)){
+   if(chosen.length>=targetCount)break;
+   if(chosen.filter(x=>phase.pool.includes(x)).length<phase.count)add(p);
+  }
+ }
+ // Fill any remaining places from the best matching category order, never by repeating a pose.
+ for(const category of feelingOrder){
+  for(const p of sorted(usable.filter(x=>x.category===category))){if(chosen.length>=targetCount)break;add(p)}
+ }
+ if(!chosen.length)return [];
+ // Re-order the selected set into arrival → warm-up → main → cool-down → rest.
+ const take=(cats)=>chosen.filter(p=>cats.includes(p.category));
+ const used=new Set();
+ const ordered=[];
+ const append=list=>list.forEach(p=>{if(!used.has(p.id)){used.add(p.id);ordered.push(p)}});
+ append(take(["seated","restorative"]).slice(0,Math.max(1,Math.round(targetCount*.17))));
+ append(take(["floor"]).slice(0,Math.max(1,Math.round(targetCount*.20))));
+ append(take(["standing","floor"]));
+ append(take(["seated","floor"]));
+ append(take(["restorative"]));
+ append(chosen);
+ currentSequence={id:base?.id||"manawa-custom",title:base?.title||"Your MANAWA practice",description:base?.description||"A balanced practice shaped around your chosen duration and energy.",minutes:duration,poses:ordered.map(p=>p.id)};
+ // Allocate the complete selected duration across the poses. More poses means shorter,
+ // realistic holds; the first and final shapes are slightly longer for settling and rest.
+ const total=duration*60;
+ const weights=ordered.map((p,i)=>i===0?1.15:(i===ordered.length-1?1.35:(p.category==="restorative"?1.2:1)));
+ const weightTotal=weights.reduce((a,b)=>a+b,0);
+ currentPracticeSeconds=weights.map(w=>Math.floor(total*w/weightTotal));
+ currentPracticeSeconds[currentPracticeSeconds.length-1]+=total-currentPracticeSeconds.reduce((a,b)=>a+b,0);
+ return ordered;
 }
 function showGenerated(){const feeling=selectedFeeling,duration=+$("#practice-duration").value,intensity=$("#practice-intensity").value;state.duration=duration;state.intensity=intensity;state.feeling=feeling;save();currentPractice=generate(feeling,duration,intensity);const box=$("#practice-result");if(!currentPractice.length){box.hidden=false;box.innerHTML="<p>No suitable poses found with your current exclusions. Restore a pose in Saved to continue.</p>";return}box.hidden=false;box.innerHTML=`<p class="eyebrow">A practice for you</p><h3>${escapeHtml(currentSequence?.title||"Your practice")}</h3><p>${currentPractice.length} poses · ${currentSequence?.minutes||duration} minutes</p><p>${escapeHtml(currentPractice[0].summary)} Begin gently and adapt each shape to your body.</p><div class="result-actions"><button class="primary-btn" id="start-generated">Start practice ↗</button><button class="secondary-btn" id="save-sequence">Save</button></div>`;$("#start-generated").onclick=()=>startPlayer();$("#save-sequence").onclick=()=>{state.savedSequence=currentPractice.map(p=>p.id);save();toast("Practice saved on this device")}}
 $("#generate-practice").onclick=showGenerated;$("#create-today").onclick=()=>{selectedFeeling=$(".choice.selected[data-feeling]")?.dataset.feeling||state.feeling;$("#practice-duration").value=$("#today-duration").value;showScreen("practice");showGenerated()};
