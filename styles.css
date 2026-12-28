@@ -546,3 +546,18 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   width: 22px;
   height: 22px;
 }
+/* Keep the whole pose visible in Library and Saved thumbnails. */
+.pose-thumb {
+  position: relative;
+}
+
+.pose-thumb > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  object-fit: contain;
+  object-position: center;
+}
