@@ -1,5 +1,75 @@
-const CACHE_NAME = "manawa-png-only-v1";
-const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./data/poses.js", "./data/sequences.js", "./data/yoga-sequences.js", "./icons/icon-192.png", "./icons/icon-512.png"];
-self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE))); self.skipWaiting(); });
-self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener("fetch", event => { const req=event.request; if(req.method!=="GET") return; event.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => { if(res.ok && new URL(req.url).origin===location.origin) { const copy=res.clone(); caches.open(CACHE_NAME).then(c=>c.put(req,copy)); } return res; }).catch(()=>caches.match("./index.html")))); });
+const CACHE_NAME = 'manawa-png-only-v2';
+
+const CORE = [
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './manifest.json',
+  './data/poses.js',
+  './data/sequences.js',
+  './data/yoga-sequences.js',
+  './data/maramataka.js',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(CORE);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+
+    await Promise.all(
+      keys
+        .filter(key => key.startsWith('manawa-png-only-') && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
+    );
+
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+
+  // Only cache GET requests for files within this app.
+  if (request.method !== 'GET' ||
+      !request.url.startsWith(self.registration.scope)) {
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(request);
+
+      if (response.ok) {
+        try {
+          await cache.put(request, response.clone());
+        } catch {
+          // A failed cache write shouldn't stop the file from loading.
+        }
+      }
+
+      return response;
+    } catch {
+      // Use the offline page for navigation, not for missing scripts or images.
+      if (request.mode === 'navigate') {
+        const page = await cache.match('./index.html');
+        if (page) return page;
+      }
+
+      return Response.error();
+    }
+  })());
+});
