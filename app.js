@@ -815,6 +815,8 @@
     const step = playing.steps[playerIndex];
     const pose = poseById.get(step.id);
     const last = playerIndex === playing.steps.length - 1;
+    const nextStep = playing.steps[playerIndex + 1];
+    const nextPose = nextStep ? poseById.get(nextStep.id) : null;
     const progress = (playerIndex + 1) / playing.steps.length * 100;
 
     leftMs = step.seconds * 1000;
@@ -822,13 +824,31 @@
 
     $('#player-content').innerHTML = `
       <p class="eyebrow">${html(step.phase)} · ${playerIndex + 1} of ${playing.steps.length}</p>
-      <div class="player-progress" aria-hidden="true"><span style="width:${progress}%"></span></div>
+      <div class="player-progress"
+         role="progressbar"
+         aria-label="Practice progress by step"
+         aria-valuemin="0"
+         aria-valuemax="${playing.steps.length}"
+         aria-valuenow="${playerIndex + 1}"
+         aria-valuetext="Step ${playerIndex + 1} of ${playing.steps.length}">
+        <span style="width:${progress}%"></span>
+      </div>
       <h2 tabindex="-1" id="player-step-title">${html(step.title || pose.name)}</h2>
       <div class="pose-art">${art(pose)}</div>
       <p>${html(step.cue)}</p>
       <div class="timer" id="timer-display">${clock(step.seconds)}</div>
       <p>Suggested time only. Move on when you’re ready.</p>
       <button type="button" class="text-btn" id="pause-timer">Pause timer</button>
+      ${nextStep && nextPose ? `
+      <div class="player-up-next">
+        <div>
+          <span>Up next</span>
+          <strong>${html(nextStep.title || nextPose.name)}</strong>
+        </div>
+        ${nextPose.illustration
+          ? `<img src="${html(nextPose.illustration)}" alt="">`
+          : ''}
+      </div>` : ''}
       <div class="player-controls">
         <button type="button" class="secondary-btn" id="prev-pose" ${playerIndex ? '' : 'disabled'}>Back</button>
         <button type="button" class="primary-btn" id="next-pose">${last ? 'Finish' : 'Next'} ↗</button>
