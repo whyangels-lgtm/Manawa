@@ -240,3 +240,119 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   margin-top: 12px;
   line-height: 1.5;
 }
+/* Practice controls: readable labels and touch-sized choices. */
+#practice-screen .form-block > label {
+  margin-bottom: 9px;
+  font: 400 16px/1.4 var(--serif);
+  color: var(--ink);
+}
+
+#practice-screen .form-block > select,
+#today-screen .duration-row select {
+  min-height: 44px;
+  padding: 9px 30px 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+#practice-screen #practice-feelings,
+#practice-screen #prop-choices {
+  max-width: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#practice-screen .choice,
+#today-screen .choice {
+  min-height: 46px;
+  white-space: normal;
+  font-size: 13px;
+}
+
+#practice-screen .choice:focus-visible,
+#today-screen .choice:focus-visible,
+#practice-screen select:focus-visible,
+#today-screen select:focus-visible,
+.sequence-details summary:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 3px;
+}
+
+/* Full sequence: keep the native expand/collapse control. */
+.sequence-details {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.sequence-details > summary {
+  min-height: 46px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sequence-details > summary span {
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.sequence-details .sequence-asana-list {
+  margin: 0;
+  padding: 0 14px 5px 38px;
+}
+
+.sequence-details .sequence-asana-list > li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sequence-details li::marker {
+  color: var(--sage-dark);
+  font-size: 12px;
+}
+
+.sequence-details .sequence-step-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.sequence-details .sequence-step-time {
+  white-space: nowrap;
+  color: var(--sage-dark);
+  font-size: 12px;
+}
+
+.sequence-details .sequence-step-phase {
+  display: block;
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sequence-details .sequence-asana-list p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  #practice-screen .form-block > select {
+    width: 100%;
+  }
+
+  #practice-screen #practice-feelings,
+  #practice-screen #prop-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
