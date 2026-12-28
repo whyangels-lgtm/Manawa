@@ -995,52 +995,58 @@
   syncSettings();
   renderLibrary();
   
-   // Maramataka wheel browser. It does not infer tonight's night from moon phase.
+  // Look up the current maramataka night using the New Zealand date.
   {
-    const picker = document.getElementById('maramataka-night');
+    const calendar = window.MANAWA_MARAMATAKA;
     const guidance = document.getElementById('maramataka-guidance');
     const onMat = document.getElementById('maramataka-on-mat');
     const intention = document.getElementById('daily-intention-text');
-    const groups = window.MANAWA_MARAMATAKA?.groups;
 
-    if (picker && guidance && onMat && intention) {
+    if (guidance && onMat && intention) {
       const defaultIntention = intention.textContent.trim();
+      const dateFormat = new Intl.DateTimeFormat('en-NZ', {
+        timeZone: 'Pacific/Auckland',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      });
 
-      if (!Array.isArray(groups) || !groups.length) {
-        picker.disabled = true;
-        guidance.textContent =
-          'Maramataka guidance couldn’t load. Check that data/maramataka.js loads before app.js.';
-      } else {
-        const nights = new Map();
+      const groups = Array.isArray(calendar?.groups) ? calendar.groups : [];
+      const byNight = new Map(
+        groups.flatMap(group => group.nights.map(night => [night, group]))
+      );
 
-        for (const group of groups) {
-          for (const night of group.nights) {
-            nights.set(night, group);
-            picker.add(new Option(night, night));
-          }
-        }
+      let lastDate;
 
-        function showMaramatakaNight() {
-          const night = picker.value;
-          const group = nights.get(night);
+      function refreshMaramataka() {
+        const parts = Object.fromEntries(
+          dateFormat.formatToParts(new Date()).map(({ type, value }) => [type, value])
+        );
+        const date = `${parts.year}-${parts.month}-${parts.day}`;
 
-          guidance.textContent = group
-            ? `${night} · ${group.guidance} (wheel guidance)`
-            : '';
-          onMat.textContent = group ? `On the mat · ${group.onMat}` : '';
-          intention.textContent = group ? group.intention : defaultIntention;
+        if (date === lastDate) return;
+        lastDate = date;
 
-          // Browsing a night is not the same as confirming today's night.
-          const heading = intention.previousElementSibling;
-          if (heading?.classList.contains('eyebrow')) {
-            heading.textContent = group ? 'Intention for this lunar night' : 'Today’s intention';
-          }
-        }
+        const night = calendar?.nightsByDate?.[date];
+        const group = byNight.get(night);
 
-        picker.value = '';
-        picker.addEventListener('change', showMaramatakaNight);
-        showMaramatakaNight();
+        guidance.textContent = group
+          ? `${night} · ${group.guidance}`
+          : 'Maramataka guidance isn’t available for this date.';
+
+        onMat.textContent = group ? `On the mat · ${group.onMat}` : '';
+        onMat.hidden = !group;
+        intention.textContent = group ? group.intention : defaultIntention;
       }
+
+      refreshMaramataka();
+      window.addEventListener('focus', refreshMaramataka);
+      window.addEventListener('pageshow', refreshMaramataka);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshMaramataka();
+      });
+      setInterval(refreshMaramataka, 60_000);
     }
   }
-})();
+})
+();
