@@ -2148,7 +2148,7 @@ window.MANAWA_POSES = [
     "modification": "Rest calves on a chair or lie on your side with cushions.",
     "prop": "bolster",
     "alt": "Original line illustration for Savasana.",
-    ""illustration": "poses/savasana.png"
+    "illustration": "poses/savasana.png"
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
     "poseFamily": "reclined",
     "accessibleVariation": "Rest calves on a chair or lie on your side with cushions.",
