@@ -994,4 +994,53 @@
   setMode('dynamic');
   syncSettings();
   renderLibrary();
+  
+   // Maramataka wheel browser. It does not infer tonight's night from moon phase.
+  {
+    const picker = document.getElementById('maramataka-night');
+    const guidance = document.getElementById('maramataka-guidance');
+    const onMat = document.getElementById('maramataka-on-mat');
+    const intention = document.getElementById('daily-intention-text');
+    const groups = window.MANAWA_MARAMATAKA?.groups;
+
+    if (picker && guidance && onMat && intention) {
+      const defaultIntention = intention.textContent.trim();
+
+      if (!Array.isArray(groups) || !groups.length) {
+        picker.disabled = true;
+        guidance.textContent =
+          'Maramataka guidance couldn’t load. Check that data/maramataka.js loads before app.js.';
+      } else {
+        const nights = new Map();
+
+        for (const group of groups) {
+          for (const night of group.nights) {
+            nights.set(night, group);
+            picker.add(new Option(night, night));
+          }
+        }
+
+        function showMaramatakaNight() {
+          const night = picker.value;
+          const group = nights.get(night);
+
+          guidance.textContent = group
+            ? `${night} · ${group.guidance} (wheel guidance)`
+            : '';
+          onMat.textContent = group ? `On the mat · ${group.onMat}` : '';
+          intention.textContent = group ? group.intention : defaultIntention;
+
+          // Browsing a night is not the same as confirming today's night.
+          const heading = intention.previousElementSibling;
+          if (heading?.classList.contains('eyebrow')) {
+            heading.textContent = group ? 'Intention for this lunar night' : 'Today’s intention';
+          }
+        }
+
+        picker.value = '';
+        picker.addEventListener('change', showMaramatakaNight);
+        showMaramatakaNight();
+      }
+    }
+  }
 })();
