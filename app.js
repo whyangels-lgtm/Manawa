@@ -662,9 +662,9 @@
         let left = available;
 
         if (useStanding) {
-          const first = standingPool.find(item =>
-            item.level === 'steady' && sum(item.steps) <= available
-          );
+          const first = standingPool.find(function (item) {
+            return item.level === 'steady' && available >= sum(item.steps);
+          });
           if (!first) continue;
 
           const standingBudget = Math.min(available, Math.max(
@@ -677,7 +677,9 @@
 
         const needsSteadyFloor = steady && !useStanding;
         const firstFloor = needsSteadyFloor
-          ? floorPool.find(item => item.level === 'steady' && sum(item.steps) <= left)
+          ? floorPool.find(function (item) {
+              return item.level === 'steady' && left >= sum(item.steps);
+            })
           : null;
 
         if (needsSteadyFloor && !firstFloor) continue;
@@ -1254,13 +1256,13 @@
     const position = (((elapsedDays % cycle) + cycle) % cycle) / cycle;
 
     const phaseName =
-      position < 0.03 || position >= 0.97 ? 'New moon'
-      : position < 0.22 ? 'Waxing crescent'
-      : position < 0.28 ? 'First quarter'
-      : position < 0.47 ? 'Waxing gibbous'
-      : position < 0.53 ? 'Full moon'
-      : position < 0.72 ? 'Waning gibbous'
-      : position < 0.78 ? 'Last quarter'
+      0.03 > position || position >= 0.97 ? 'New moon'
+      : 0.22 > position ? 'Waxing crescent'
+      : 0.28 > position ? 'First quarter'
+      : 0.47 > position ? 'Waxing gibbous'
+      : 0.53 > position ? 'Full moon'
+      : 0.72 > position ? 'Waning gibbous'
+      : 0.78 > position ? 'Last quarter'
       : 'Waning crescent';
 
     const illumination = Math.round((1 - Math.cos(2 * Math.PI * position)) * 50);
@@ -1288,9 +1290,10 @@
 
   window.addEventListener('pageshow', refreshMoonReflection);
   window.addEventListener('focus', refreshMoonReflection);
-  document.addEventListener('visibilitychange', () => {
+  document.addEventListener('visibilitychange', function () {
     if (!document.hidden) refreshMoonReflection();
   });
+
   setInterval(refreshMoonReflection, 60_000);
 
   populateCurated();
