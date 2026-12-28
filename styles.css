@@ -176,3 +176,7 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
  .sequence-symbol{width:36px;height:36px}
 }
 @media(max-width:380px){.main-column{padding-left:13px;padding-right:13px}.topbar{margin-left:-13px;margin-right:-13px;padding-left:13px;padding-right:13px}.today-heading h1{font-size:36px}}
+
+#generate-practice[hidden] {
+  display: none;
+}
