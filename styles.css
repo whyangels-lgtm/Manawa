@@ -561,3 +561,34 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   object-fit: contain;
   object-position: center;
 }
+/* Shared backdrop behind transparent pose illustrations. */
+#pose-dialog .pose-art,
+#player-dialog .pose-art {
+  background: #e8ddce !important;
+  isolation: isolate;
+}
+
+#pose-dialog .pose-art::before,
+#player-dialog .pose-art::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  opacity: 1;
+  background: radial-gradient(
+    circle at 50% 52%,
+    #e9b76e 0,
+    #e9b76e 74px,
+    #efd19a 75px,
+    #efd19a 84px,
+    transparent 85px
+  );
+  z-index: 0;
+}
+
+#pose-dialog .pose-art img,
+#player-dialog .pose-art img {
+  mix-blend-mode: normal;
+  z-index: 1;
+}
