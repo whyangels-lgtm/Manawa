@@ -995,58 +995,52 @@
   syncSettings();
   renderLibrary();
   
-  // Look up the current maramataka night using the New Zealand date.
+ // Relate the displayed Moon phase to the wheel without guessing a lunar night.
   {
-    const calendar = window.MANAWA_MARAMATAKA;
+    const phase = document.getElementById('moon-phase');
     const guidance = document.getElementById('maramataka-guidance');
     const onMat = document.getElementById('maramataka-on-mat');
-    const intention = document.getElementById('daily-intention-text');
 
-    if (guidance && onMat && intention) {
-      const defaultIntention = intention.textContent.trim();
-      const dateFormat = new Intl.DateTimeFormat('en-NZ', {
-        timeZone: 'Pacific/Auckland',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      });
+    const notes = {
+      'New moon': [
+        'The Moon is mostly out of view. The astronomical new moon is a point in the cycle; it doesn’t by itself identify the named night on the wheel.',
+        'Start with a few quiet breaths, or take a rest day.'
+      ],
+      'Waxing crescent': [
+        'A thin crescent is growing after new moon. The wheel names individual nights as the crescent grows; “waxing crescent” covers several of them.',
+        'Try a few easy half Sun Salutations if you feel like moving.'
+      ],
+      'First quarter': [
+        'The Moon looks half lit and is growing fuller. That’s an astronomical marker, while the wheel gives guidance night by night.',
+        'Try Tree Pose on both sides, with a wall nearby if you’d like support.'
+      ],
+      'Waxing gibbous': [
+        'The Moon is more than half lit and nearing full. Several named nights on the wheel fall within this broad phase.',
+        'Repeat a familiar flow and notice how the transitions feel the second time.'
+      ],
+      'Full moon': [
+        'On the East Coast setting of the Te Papa dial, Rākaunui aligns with the date of the full moon. MANAWA’s broad “Full moon” label doesn’t confirm that tonight is Rākaunui.',
+        'Try a slow Moon Salutation, or rest if that suits you better.'
+      ],
+      'Waning gibbous': [
+        'The Moon is past full but still mostly lit. This part of the cycle spans several named nights on the wheel, with different guidance.',
+        'If you feel like slowing down, try Evening Wind Down and leave time for final rest.'
+      ],
+      'Last quarter': [
+        'The Moon looks half lit again, but the lit portion is shrinking. The wheel continues to mark individual nights as the Moon wanes.',
+        'Choose a simpler version of a familiar pose and see how it feels.'
+      ],
+      'Waning crescent': [
+        'The lit crescent is thinning before new moon. This is the closing part of the cycle, not a single named night on the wheel.',
+        'Try a short restorative practice or a few minutes of comfortable rest.'
+      ]
+    };
 
-      const groups = Array.isArray(calendar?.groups) ? calendar.groups : [];
-      const byNight = new Map(
-        groups.flatMap(group => group.nights.map(night => [night, group]))
-      );
-
-      let lastDate;
-
-      function refreshMaramataka() {
-        const parts = Object.fromEntries(
-          dateFormat.formatToParts(new Date()).map(({ type, value }) => [type, value])
-        );
-        const date = `${parts.year}-${parts.month}-${parts.day}`;
-
-        if (date === lastDate) return;
-        lastDate = date;
-
-        const night = calendar?.nightsByDate?.[date];
-        const group = byNight.get(night);
-
-        guidance.textContent = group
-          ? `${night} · ${group.guidance}`
-          : 'Maramataka guidance isn’t available for this date.';
-
-        onMat.textContent = group ? `On the mat · ${group.onMat}` : '';
-        onMat.hidden = !group;
-        intention.textContent = group ? group.intention : defaultIntention;
-      }
-
-      refreshMaramataka();
-      window.addEventListener('focus', refreshMaramataka);
-      window.addEventListener('pageshow', refreshMaramataka);
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) refreshMaramataka();
-      });
-      setInterval(refreshMaramataka, 60_000);
+    const note = notes[phase?.textContent.trim()];
+    if (note && guidance && onMat) {
+      guidance.textContent = note[0];
+      onMat.textContent = `On the mat · MANAWA’s suggestion: ${note[1]}`;
+      onMat.hidden = false;
     }
   }
-})
-();
+})();
