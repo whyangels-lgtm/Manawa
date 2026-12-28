@@ -2,7 +2,8 @@
   'use strict';
 
   const $ = selector => document.querySelector(selector);
-  const $$ = selector => Array.from(document.querySelectorAll(selector));
+  const $$ = selector => [...document.querySelectorAll(selector)];
+
   const poses = window.MANAWA_POSES || [];
   const poseById = new Map(poses.map(pose => [pose.id, pose]));
   const templates = window.MANAWA_SEQUENCES || [];
@@ -13,20 +14,31 @@
   const feelings = ['grounded', 'energised', 'stiff', 'tender', 'unsettled', 'sleepy'];
   const intensities = ['gentle', 'steady'];
   const defaults = {
-    feeling: 'grounded', duration: 15, intensity: 'steady',
-    props: ['mat'], voice: false, reduceMotion: false, showRitual: true,
-    favourites: [], excluded: [], history: [], feedback: []
+    feeling: 'grounded',
+    duration: 15,
+    intensity: 'steady',
+    props: ['mat'],
+    voice: false,
+    reduceMotion: false,
+    showRitual: true,
+    favourites: [],
+    excluded: [],
+    history: [],
+    feedback: []
   };
 
   function normaliseState(data) {
     const input = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
     const next = { ...defaults, ...input };
+
     for (const key of ['props', 'favourites', 'excluded', 'history', 'feedback']) {
       if (!Array.isArray(next[key])) next[key] = [...defaults[key]];
     }
+
     next.history = next.history.filter(item =>
       item && Array.isArray(item.poses) && Number.isFinite(Date.parse(item.date))
     ).slice(0, 50);
+
     next.duration = durations.includes(Number(next.duration)) ? Number(next.duration) : 15;
     next.intensity = intensities.includes(next.intensity) ? next.intensity : 'steady';
     next.feeling = feelings.includes(next.feeling) ? next.feeling : 'grounded';
@@ -78,13 +90,17 @@
 
   function html(value) {
     return String(value ?? '').replace(/[&<>"']/g, char => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
     })[char]);
   }
 
   function scrollToResult() {
     $('#practice-result').scrollIntoView({
-      behavior: state.reduceMotion ? 'instant' : 'smooth',
+      behavior: state.reduceMotion ? 'auto' : 'smooth',
       block: 'start'
     });
   }
@@ -92,12 +108,14 @@
   function showScreen(name) {
     screen = name;
     $$('.screen').forEach(el => el.classList.toggle('active', el.id === `${name}-screen`));
+
     $$('.nav-item').forEach(button => {
       const active = button.dataset.screen === name;
       button.classList.toggle('active', active);
       if (active) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
+
     $('#app').focus({ preventScroll: true });
     if (name === 'library') renderLibrary();
     if (name === 'saved') renderSaved();
@@ -107,7 +125,7 @@
     button.onclick = () => showScreen(button.dataset.screen);
   });
 
-  // Pose library and favourites.
+  // Pose library, favourites and exclusions.
   function art(pose) {
     return pose.illustration
       ? `<img src="${html(pose.illustration)}" alt="${html(pose.alt || pose.name)}" loading="lazy">`
@@ -161,6 +179,7 @@
     state.favourites = wasSaved
       ? state.favourites.filter(value => value !== id)
       : [...state.favourites, id];
+
     if (screen === 'library') renderLibrary();
     if (screen === 'saved') renderSaved();
     if (save()) toast(wasSaved ? 'Removed from favourites' : 'Added to favourites');
@@ -205,13 +224,16 @@
     const dialog = $('#pose-dialog');
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+
     $('#detail-fav').onclick = () => {
       toggleFavourite(pose.id);
       openPose(ids, index);
     };
     $('#detail-exclude').onclick = () => {
       const excluded = state.excluded.includes(pose.id);
-      state.excluded = excluded ? state.excluded.filter(id => id !== pose.id) : [...state.excluded, pose.id];
+      state.excluded = excluded
+        ? state.excluded.filter(id => id !== pose.id)
+        : [...state.excluded, pose.id];
       refreshPreview();
       if (screen === 'saved') renderSaved();
       openPose(ids, index);
@@ -242,9 +264,13 @@
         : '<p class="empty-state">Your completed practices will appear here.</p>';
       return;
     }
+
     const ids = savedTab === 'excluded' ? state.excluded : state.favourites;
-    drawPoseList($('#saved-list'), ids.map(id => poseById.get(id)).filter(Boolean),
-      savedTab === 'excluded' ? 'You haven’t excluded any poses.' : 'Save poses you love and they’ll live here.');
+    drawPoseList(
+      box,
+      ids.map(id => poseById.get(id)).filter(Boolean),
+      savedTab === 'excluded' ? 'You haven’t excluded any poses.' : 'Save poses you love and they’ll live here.'
+    );
   }
 
   function selectSavedTab(tab) {
@@ -269,8 +295,10 @@
   function validationError(steps) {
     const missing = steps.find(step => !poseById.has(step.id));
     if (missing) return `Missing pose in the library: ${missing.id}.`;
+
     const excluded = steps.find(step => state.excluded.includes(step.id));
     if (excluded) return `This sequence includes ${poseById.get(excluded.id).name}, which you’ve excluded.`;
+
     const required = [...new Set(steps.flatMap(step => step.props || []))];
     const missingProps = required.filter(prop => !state.props.includes(prop));
     if (missingProps.length) {
@@ -310,7 +338,7 @@
     const timingNote = difference < 0
       ? '<p><strong>The shortest complete version is longer than the time you selected.</strong></p>'
       : difference >= 60
-        ? '<p>This sequence is shorter than your selected time. The cues haven’t been lengthened to fill it.</p>'
+        ? `<p>This sequence is ${cueTime(difference)} shorter than the time you selected.</p>`
         : '';
 
     box.innerHTML = `
@@ -320,41 +348,50 @@
       <p><strong>${cueTime(plan.seconds)}</strong> at the suggested pace · ${plan.steps.length} steps</p>
       ${timingNote}
       <p>Times are suggestions, not required holds. The player waits for you to choose Next.</p>
-      <details>
-        <summary>View the full sequence</summary>
+
+      <details class="sequence-details">
+        <summary>View the full sequence <span>${plan.steps.length} steps</span></summary>
         <ol class="sequence-asana-list">${plan.steps.map(step => `
           <li>
-            <strong>${html(step.title || poseById.get(step.id).name)}</strong>
-            <small> · ${html(step.phase)} · ${cueTime(step.seconds)}</small>
+            <div class="sequence-step-head">
+              <strong>${html(step.title || poseById.get(step.id).name)}</strong>
+              <span class="sequence-step-time">${cueTime(step.seconds)}</span>
+            </div>
+            <small class="sequence-step-phase">${html(step.phase)}</small>
             <p>${html(step.cue)}</p>
           </li>`).join('')}
         </ol>
       </details>
+
       <div class="result-actions">
         <button type="button" class="primary-btn" id="start-generated">Start practice ↗</button>
       </div>`;
+
     box.hidden = false;
-    $('#start-generated').onclick = startPlayer;
+    $('#start-generated').onclick = () => startPlayer(plan);
     if (scroll) scrollToResult();
   }
 
   function setMode(nextMode) {
     mode = nextMode;
     selectedCurated = null;
+
     $$('[data-practice-mode]').forEach(button => {
       const active = button.dataset.practiceMode === mode;
       button.classList.toggle('selected', active);
       button.setAttribute('aria-pressed', String(active));
     });
+
     $('#curated-practice-list').hidden = mode !== 'curated';
     $('#generate-practice').hidden = mode === 'curated';
     clearPreview();
   }
 
-  // Ready-made sequences. These are separate from the custom templates.
+  // Ready-made sequences come from data/yoga-sequences.js.
   function chooseCurated(key, scroll = true) {
     selectedCurated = key;
     const definition = catalogue[key];
+
     if (!definition) {
       showError('Sequence not loaded. Check that data/yoga-sequences.js loads before app.js.', scroll);
       return;
@@ -373,6 +410,7 @@
       definition.maxRounds || 1,
       Math.floor((budget - fixed) / sum(main))
     ));
+
     const steps = [
       ...phase(warm, 'Warm-up'),
       ...Array.from({ length: rounds }, (_, i) =>
@@ -389,35 +427,43 @@
     }[definition.status] || 'Ready-made sequence';
 
     showPlan({
-      id: `curated-${key}`, label, title: definition.title,
-      description: definition.description, steps, seconds: sum(steps), budget
+      id: `curated-${key}`,
+      label,
+      title: definition.title,
+      description: definition.description,
+      steps,
+      seconds: sum(steps),
+      budget
     }, scroll);
   }
 
   function populateCurated() {
     const grid = $('#curated-practice-list .curated-practice-grid');
     grid.replaceChildren();
+
     for (const [key, definition] of Object.entries(catalogue)) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'curated-practice';
       button.dataset.curated = key;
+
       const title = document.createElement('strong');
       title.textContent = definition.title;
       const detail = document.createElement('small');
       detail.textContent = definition.description;
+
       button.append(title, detail);
       button.onclick = () => chooseCurated(key);
       grid.append(button);
     }
+
     if (!grid.childElementCount) {
       grid.textContent = 'No ready-made sequences loaded. Check data/yoga-sequences.js.';
     }
   }
 
-  // Custom sequences: draft templates guide block selection, not timing.
-  // Standing blocks start and finish upright. Floor blocks start and finish
-  // on the back. Select whole blocks so both sides and transitions stay intact.
+  // Custom sequences: data/sequences.js guides selection, not hold times.
+  // Standing blocks return to standing; floor blocks return to the back.
   const arriveStanding = cue('mountain-pose', 25,
     'Stand with feet comfortably apart. Soften the knees and let your arms rest.');
   const warmStanding = cue('shoulder-rolls', 30,
@@ -430,9 +476,10 @@
     title: 'Transition to the floor'
   };
   const tilts = cue('pelvic-tilts', 30,
-    'With knees bent and feet grounded, tip your pelvis gently back and forth. Use a comfortable range and return to neutral.');
+    'With knees bent and feet grounded, tip your pelvis gently back and forth. Return to neutral.');
   const wipers = cue('windshield-wipers', 30,
     'With knees bent and feet a little wider, let the knees sway gently side to side. Finish with both feet grounded.');
+
   const closingRest = [
     cue('savasana', 90,
       'Rest on your back with knees bent or legs long. When you’re ready to finish, roll onto one side and sit up slowly.'),
@@ -441,6 +488,7 @@
   ];
 
   const block = (level, steps) => ({ level, steps });
+
   const standingBlocks = [
     block('gentle', [cue('standing-side-to-side-reach', 35,
       'Alternate easy reaches through the sides of your body. Keep the arms low if helpful and finish with arms at your sides.')]),
@@ -455,7 +503,7 @@
     block('steady', both('tree-pose', 20, side =>
       `Keep your ${side} foot grounded. Use the other toes as a kickstand, or bring that foot to your ankle or calf, not the knee. Use a wall if helpful. Lower the foot before moving on.`)),
     block('steady', both('triangle-pose', 25, side =>
-      `Take a wide stance and turn your ${side} foot out. Reach over that leg and rest your hand lightly on the shin or a block. Rise slowly and step your feet together.`)),
+      `Take a wide stance and turn your ${side} foot out. Rest your lower hand lightly on your shin or a block. Rise slowly and step your feet together.`)),
     block('steady', [cue('heel-raises', 35,
       'Hold a stable chair. Lift your heels a little and lower slowly. Repeat if comfortable and finish with both feet flat.', ['chair'])])
   ];
@@ -466,13 +514,17 @@
     block('gentle', [cue('supine-marching', 35,
       'With knees bent, lift and lower one foot a little at a time, alternating sides. Finish with both feet down.')]),
     block('gentle', both('knee-to-chest', 25, side =>
-      `Draw your ${side} knee gently towards you, hands behind thigh. Keep the other foot down. Return both feet to the mat.`)),
+      `Draw your ${side} knee gently towards you, holding behind your thigh. Keep the other foot down. Return both feet to the mat.`)),
     block('gentle', both('reclined-figure-four', 30, side =>
       `Cross your ${side} ankle over the opposite thigh. Keep the bottom foot down and the stretch mild. Uncross and return both feet to the mat.`)),
     block('gentle', both('supine-hamstring-stretch', 25, side =>
       `Lift your ${side} leg with a soft knee and hold behind the thigh. Keep the other foot on the mat. Lower gently before moving on.`)),
     block('gentle', [cue('reclined-butterfly-with-support', 60,
-      'Bring the soles together and support both thighs with firm cushions or bolsters. To finish, bring your knees together and return both feet to the mat.', ['bolster'])]),
+      'Bring the soles together and support both thighs with firm cushions or bolsters. To finish, bring knees together and return both feet to the mat.', ['bolster'])]),
+    block('gentle', [cue('both-knees-to-chest', 30,
+      'Draw both knees towards you gently, with hands behind the thighs. Take a few easy breaths, then return both feet to the mat.')]),
+    block('gentle', [cue('happy-baby-variation', 30,
+      'Bring bent knees a little wider and support the backs of your thighs. Keep the range easy, then bring both feet back to the mat.')]),
     block('steady', [cue('bridge-pose', 35,
       'With feet grounded, lift your hips a little and lower again. Repeat slowly if comfortable. Finish with hips on the mat.')])
   ];
@@ -489,128 +541,187 @@
     const options = templates.filter(item => item && Array.isArray(item.poses));
     const relevantCount = item =>
       new Set(item.poses.filter(id => poseById.has(id) && !state.excluded.includes(id))).size;
-    return [...options].sort((a, b) =>
-      Number(b.feeling?.includes(state.feeling)) - Number(a.feeling?.includes(state.feeling)) ||
+
+    return options.sort((a, b) =>
+      Number(Boolean(b.feeling?.includes(state.feeling))) -
+        Number(Boolean(a.feeling?.includes(state.feeling))) ||
       Number(b.intensity === state.intensity) - Number(a.intensity === state.intensity) ||
       Math.abs((a.minutes || 15) - state.duration) - Math.abs((b.minutes || 15) - state.duration) ||
       relevantCount(b) - relevantCount(a)
     )[0];
   }
 
-  function createCustom() {
+  function fillBlocks(pool, seconds, first = null) {
+    const selected = [];
+    const counts = new Map();
+    let remaining = seconds;
+
+    function add(item) {
+      const length = sum(item.steps);
+      const count = counts.get(item) || 0;
+      if (count >= 4 || length > remaining) return false;
+      selected.push(item);
+      counts.set(item, count + 1);
+      remaining -= length;
+      return true;
+    }
+
+    if (first && !add(first)) return { selected, remaining };
+
+    for (let pass = 0; pass < 4; pass++) {
+      let added = false;
+      for (const item of pool) {
+        if (pass === 0 && item === first) continue;
+        if (add(item)) added = true;
+      }
+      if (!added) break;
+    }
+
+    return { selected, remaining };
+  }
+
+  function createCustom({ startNow = false } = {}) {
+    const fail = message => {
+      if (startNow) toast(message);
+      else showError(message);
+    };
+
     if (!Array.isArray(templates) || !templates.length) {
-      showError('Custom templates aren’t loaded. Check that data/sequences.js loads before app.js.');
+      fail('Custom templates aren’t loaded. Check that data/sequences.js loads before app.js.');
       return;
     }
+
     const template = pickTemplate();
     if (!template) {
-      showError('No usable custom templates were found in data/sequences.js.');
+      fail('No usable custom templates were found in data/sequences.js.');
       return;
     }
 
     const budget = state.duration * 60;
+    const steady = state.intensity === 'steady';
     const bias = new Set(template.poses);
     const usable = steps => !validationError(steps);
+
+    const focus = new Set(state.feeling === 'stiff'
+      ? ['standing-hip-circles', 'pelvic-tilts', 'supine-hamstring-stretch']
+      : state.feeling === 'energised'
+        ? ['chair-pose', 'warrior-ii', 'bridge-pose']
+        : []);
+
+    const score = item => {
+      const ids = new Set(item.steps.map(step => step.id));
+      return [...ids].reduce((total, id) => total +
+        (bias.has(id) ? 4 : 0) + (focus.has(id) ? 2 : 0), 0) +
+        Number(item.level === state.intensity);
+    };
+
     const preferred = candidates => candidates
-      .filter(item => (state.intensity === 'steady' || item.level === 'gentle') && usable(item.steps))
-      .sort((a, b) => {
-        const score = item => {
-          const ids = [...new Set(item.steps.map(step => step.id))];
-          const focus = state.feeling === 'stiff'
-            ? ['standing-hip-circles', 'pelvic-tilts', 'supine-hamstring-stretch']
-            : state.feeling === 'energised'
-              ? ['chair-pose', 'warrior-ii', 'bridge-pose']
-              : [];
-          return ids.reduce((total, id) => total +
-            (bias.has(id) ? 4 : 0) + (focus.includes(id) ? 2 : 0), 0) +
-            Number(item.level === state.intensity);
-        };
-        return score(b) - score(a);
-      });
+      .filter(item => (steady || item.level === 'gentle') && usable(item.steps))
+      .sort((a, b) => score(b) - score(a));
 
     const finish = closingRest.find(step => usable([step]));
     const floorWarm = [arriveFloor, [tilts, wipers].find(step => usable([step]))]
-      .filter(Boolean).filter(step => usable([step]));
+      .filter(step => step && usable([step]));
     const standingWarm = [arriveStanding, warmStanding].filter(step => usable([step]));
 
-    // A standing section is optional; it never appears after floor work.
-    const buildStanding = state.intensity === 'steady' &&
+    const canStand = steady &&
       !['tender', 'sleepy'].includes(state.feeling) &&
       usable([arriveStanding, toFloor]);
 
-    if (!finish || !floorWarm.length) {
-      showError('A complete custom sequence isn’t available with these exclusions. Try restoring a warm-up or resting pose in Saved → Excluded.');
+    if (!finish || (!floorWarm.length && !canStand)) {
+      fail('A complete custom sequence isn’t available with these exclusions. Try restoring a warm-up or resting pose in Saved → Excluded.');
       return;
     }
 
     const standing = preferred(standingBlocks);
     const floor = preferred(floorBlocks);
     const cool = preferred(coolBlocks);
-    const warmFloorIds = new Set(floorWarm.map(step => step.id));
     const plans = [];
 
-    // Try a standing-to-floor arc, then a floor-only fallback. Reserve room
-    // for a complete cool-down and final rest before adding any main work.
-    for (const useStanding of buildStanding ? [true, false] : [false]) {
+    for (const useStanding of canStand ? [true, false] : [false]) {
       const warm = useStanding ? standingWarm : floorWarm;
-      const endings = cool.filter(item => !item.steps.some(step => warmFloorIds.has(step.id) && !useStanding));
-      for (const ending of endings) {
-        const fixed = sum(warm) + sum(ending.steps) + finish.seconds + (useStanding ? toFloor.seconds : 0);
-        let remaining = budget - fixed;
-        const onFeet = [];
-        const onMat = [];
-        const usedIds = new Set([...warm, ...ending.steps].map(step => step.id));
+      if (!warm.length) continue;
+      const warmIds = new Set(warm.map(step => step.id));
 
-        function addFrom(pool, target, limit) {
-          for (const item of pool) {
-            if (target.length >= limit) break;
-            if (item.steps.some(step => usedIds.has(step.id))) continue;
-            const length = sum(item.steps);
-            if (length > remaining) continue;
-            target.push(item);
-            item.steps.forEach(step => usedIds.add(step.id));
-            remaining -= length;
-          }
-        }
+      for (const ending of cool) {
+        if (ending.steps.some(step => warmIds.has(step.id))) continue;
+
+        const fixed = sum(warm) + sum(ending.steps) + finish.seconds +
+          (useStanding ? toFloor.seconds : 0);
+        const available = budget - fixed;
+        if (available <= 0) continue;
+
+        const used = new Set([...warm, ...ending.steps].map(step => step.id));
+        const availableBlocks = pool => pool.filter(item =>
+          item.steps.every(step => !used.has(step.id))
+        );
+
+        const standingPool = availableBlocks(standing);
+        const floorPool = availableBlocks(floor);
+        let onFeet = [];
+        let left = available;
 
         if (useStanding) {
-          addFrom(standing, onFeet, state.duration <= 5 ? 1 : 5);
-          if (!onFeet.length) continue;
-        }
-        addFrom(floor, onMat, state.duration <= 5 ? 2 : 6);
-        if (!onFeet.length && !onMat.length) continue;
+          const first = standingPool.find(item =>
+            item.level === 'steady' && sum(item.steps) <= available
+          );
+          if (!first) continue;
 
+          const standingBudget = Math.min(available, Math.max(
+            sum(first.steps), Math.floor(available * 0.45)
+          ));
+          const result = fillBlocks(standingPool, standingBudget, first);
+          onFeet = result.selected;
+          left -= standingBudget - result.remaining;
+        }
+
+        const needsSteadyFloor = steady && !useStanding;
+        const firstFloor = needsSteadyFloor
+          ? floorPool.find(item => item.level === 'steady' && sum(item.steps) <= left)
+          : null;
+
+        if (needsSteadyFloor && !firstFloor) continue;
+        const mat = fillBlocks(floorPool, left, firstFloor);
+        if (!onFeet.length && !mat.selected.length) continue;
+
+        // Use at most one extra minute of rest; never lengthen a movement cue.
+        const finalRest = { ...finish, seconds: finish.seconds + Math.min(60, mat.remaining) };
         const steps = [
           ...phase(warm, 'Warm-up'),
           ...phase(onFeet.flatMap(item => item.steps), 'Standing movement'),
           ...(useStanding ? phase([toFloor], 'Transition') : []),
-          ...phase(onMat.flatMap(item => item.steps), 'Floor movement'),
+          ...phase(mat.selected.flatMap(item => item.steps), 'Floor movement'),
           ...phase(ending.steps, 'Cool-down'),
-          ...phase([finish], 'Final rest')
+          ...phase([finalRest], 'Final rest')
         ];
+
         plans.push({ steps, seconds: sum(steps), useStanding });
       }
     }
 
-    // Honour the selected intensity where possible, then prefer the plan
-    // closest to the available time. Never make a longer hold to fill a gap.
     plans.sort((a, b) =>
-      Number(b.useStanding) - Number(a.useStanding) || b.seconds - a.seconds
+      b.seconds - a.seconds || Number(b.useStanding) - Number(a.useStanding)
     );
+
     const best = plans[0];
     if (!best) {
-      showError('No complete custom sequence fits these choices. Try a longer time or review your props and excluded poses.');
+      fail('No complete custom sequence fits these choices. Try Gentle, allow more time, or review your excluded poses.');
       return;
     }
 
-    showPlan({
+    const plan = {
       id: 'manawa-custom',
       templateId: template.id,
       label: 'Custom sequence',
       title: 'Your personalised MANAWA sequence',
-      description: `Built for your selections. Starting template: ${template.title}.`,
-      steps: best.steps, seconds: best.seconds, budget
-    });
+      description: `${steady ? 'Steady' : 'Gentle'} · Starting template: ${template.title}.`,
+      steps: best.steps,
+      seconds: best.seconds,
+      budget
+    };
+
+    if (startNow) startPlayer(plan);
+    else showPlan(plan);
   }
 
   function refreshPreview() {
@@ -621,18 +732,16 @@
   $$('[data-practice-mode]').forEach(button => {
     button.onclick = () => setMode(button.dataset.practiceMode);
   });
+
   $$('.sequence-card button[data-sequence]').forEach(button => {
     button.onclick = () => {
       setMode('curated');
       chooseCurated(button.dataset.sequence);
     };
   });
-  $('#generate-practice').onclick = createCustom;
-  $('#create-today').onclick = () => {
-    setMode('dynamic');
-    showScreen('practice');
-    createCustom();
-  };
+
+  $('#generate-practice').onclick = () => createCustom();
+  $('#create-today').onclick = () => createCustom({ startNow: true });
 
   // Shared self-paced player.
   const voiceAvailable = () =>
@@ -649,15 +758,18 @@
   function speak(text) {
     if (!voiceAvailable()) return;
     stopVoice();
+
     const run = voiceRun;
     utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-NZ';
+
     const finish = () => {
       if (run !== voiceRun) return;
       utterance = null;
       const button = $('#speak-pose');
       if (button) button.textContent = 'Read instructions aloud';
     };
+
     utterance.onend = finish;
     utterance.onerror = finish;
     $('#speak-pose').textContent = 'Stop voice';
@@ -678,6 +790,7 @@
     if (!paused) leftMs = Math.max(0, leftMs - (now - lastTick));
     lastTick = now;
     $('#timer-display').textContent = clock(Math.ceil(leftMs / 1000));
+
     if (leftMs === 0) {
       stopTimer();
       const button = $('#pause-timer');
@@ -686,9 +799,9 @@
     }
   }
 
-  function startPlayer() {
-    if (!preview?.steps.length) return;
-    playing = preview;
+  function startPlayer(planToPlay = preview) {
+    if (!planToPlay?.steps.length) return;
+    playing = planToPlay;
     playerIndex = 0;
     const dialog = $('#player-dialog');
     if (!dialog.open) dialog.showModal();
@@ -698,10 +811,12 @@
   function renderPlayer() {
     stopTimer();
     stopVoice();
+
     const step = playing.steps[playerIndex];
     const pose = poseById.get(step.id);
     const last = playerIndex === playing.steps.length - 1;
     const progress = (playerIndex + 1) / playing.steps.length * 100;
+
     leftMs = step.seconds * 1000;
     paused = false;
 
@@ -727,6 +842,7 @@
         renderPlayer();
       }
     };
+
     const advance = () => {
       if (last) finishPractice();
       else {
@@ -734,20 +850,26 @@
         renderPlayer();
       }
     };
+
     $('#next-pose').onclick = advance;
     const skip = $('#skip-pose');
     if (skip) skip.onclick = advance;
+
     $('#pause-timer').onclick = () => {
       tick();
       if (!leftMs) return;
       paused = !paused;
       $('#pause-timer').textContent = paused ? 'Resume timer' : 'Pause timer';
     };
+
     $('#speak-pose').onclick = () => {
       if (!voiceAvailable()) {
         $('#speak-pose').textContent = 'Voice guidance is unavailable in this browser';
-      } else if (utterance) stopVoice();
-      else speak(step.cue);
+      } else if (utterance) {
+        stopVoice();
+      } else {
+        speak(step.cue);
+      }
     };
 
     $('#player-dialog').scrollTop = 0;
@@ -760,6 +882,7 @@
   function finishPractice() {
     const completed = playing;
     if (!completed) return;
+
     stopTimer();
     stopVoice();
     state.history.unshift({
@@ -771,6 +894,7 @@
       templateId: completed.templateId || null
     });
     state.history = state.history.slice(0, 50);
+
     $('#player-dialog').close();
     const saved = save();
     selectSavedTab('history');
@@ -781,6 +905,7 @@
   for (const id of ['pose', 'player']) {
     const dialog = $(`#${id}-dialog`);
     $(`#close-${id}`).onclick = () => dialog.close();
+
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
@@ -797,9 +922,11 @@
     stopVoice();
     playing = null;
   });
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && utterance) stopVoice();
   });
+
   window.addEventListener('pagehide', () => {
     if ($('#player-dialog').open) $('#player-dialog').close();
     stopTimer();
@@ -820,6 +947,7 @@
     $('#motion-setting').checked = !!state.reduceMotion;
     $('#ritual-setting').checked = state.showRitual !== false;
     document.documentElement.style.scrollBehavior = state.reduceMotion ? 'auto' : '';
+
     $$('[data-feeling], [data-prop]').forEach(button => {
       const selected = button.dataset.feeling
         ? button.dataset.feeling === state.feeling
@@ -839,11 +967,13 @@
       refreshPreview();
     };
   }
+
   $('#practice-intensity').onchange = event => {
-    state.intensity = event.target.value;
+    state.intensity = intensities.includes(event.target.value) ? event.target.value : 'steady';
     save();
     if (mode === 'dynamic') clearPreview();
   };
+
   $$('[data-feeling]').forEach(button => {
     button.onclick = () => {
       state.feeling = button.dataset.feeling;
@@ -852,6 +982,7 @@
       if (mode === 'dynamic') clearPreview();
     };
   });
+
   $$('[data-prop]').forEach(button => {
     button.onclick = () => {
       const prop = button.dataset.prop;
@@ -869,11 +1000,13 @@
     if (!state.voice) stopVoice();
     save();
   };
+
   $('#motion-setting').onchange = event => {
     state.reduceMotion = event.target.checked;
     syncSettings();
     save();
   };
+
   $('#ritual-setting').onchange = event => {
     state.showRitual = event.target.checked;
     save();
@@ -891,9 +1024,8 @@
   };
 
   $('#export-data').onclick = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {
-      type: 'application/json'
-    }));
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
     link.download = 'manawa-backup.json';
@@ -905,18 +1037,21 @@
     const input = event.target;
     const file = input.files[0];
     if (!file) return;
+
     try {
       const data = JSON.parse(await file.text());
       if (!data || typeof data !== 'object' || Array.isArray(data) ||
           !Object.keys(defaults).some(key => Object.prototype.hasOwnProperty.call(data, key))) {
         throw new Error('Unrecognised backup');
       }
+
       const previous = state;
       state = normaliseState(data);
       if (!save()) {
         state = previous;
         return;
       }
+
       syncSettings();
       refreshPreview();
       renderSaved();
@@ -933,9 +1068,9 @@
     el.classList.toggle('offline', !navigator.onLine);
     el.title = navigator.onLine ? 'Online' : 'Offline';
   }
+
   window.addEventListener('online', onlineStatus);
   window.addEventListener('offline', onlineStatus);
-  onlineStatus();
 
   let installPrompt = null;
   window.addEventListener('beforeinstallprompt', event => {
@@ -943,11 +1078,13 @@
     installPrompt = event;
     $('#install-btn').hidden = false;
   });
+
   $('#install-btn').onclick = async () => {
     if (!installPrompt) {
       toast('Use your browser’s Add to Home Screen option.');
       return;
     }
+
     const prompt = installPrompt;
     installPrompt = null;
     try {
@@ -960,229 +1097,186 @@
   };
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('service-worker.js').catch(() => {});
-    });
+    const register = () => navigator.serviceWorker.register('service-worker.js').catch(() => {});
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
   }
 
-  function initialiseToday() {
-    const date = new Date();
-    $('#today-date').textContent = date.toLocaleDateString('en-NZ', {
-      weekday: 'long', day: 'numeric', month: 'long'
-    }).toUpperCase();
+  // The Moon phase and intention share one NZ daily reference time.
+  const reflections = {
+    'New moon': {
+      icon: '●',
+      theme: 'Presence',
+      note: 'The Moon is close to the Sun in the sky and usually out of view. When there’s little to see, there’s room to notice what’s already here.',
+      intentions: [
+        'I meet this moment as it is.',
+        'I make room to notice how I feel.',
+        'I come back to the breath I have.',
+        'I give my attention to what’s here.',
+        'I begin where I am.'
+      ]
+    },
+    'Waxing crescent': {
+      icon: '☽',
+      theme: 'Curiosity',
+      note: 'A slender crescent is growing. A little more comes into view each day, without needing the whole picture at once.',
+      intentions: [
+        'I stay open to what I notice.',
+        'I give myself permission to be a beginner.',
+        'I meet the unfamiliar with curiosity.',
+        'I listen before deciding what this moment means.',
+        'I leave room to be surprised.'
+      ]
+    },
+    'First quarter': {
+      icon: '◐',
+      theme: 'Steadiness',
+      note: 'About half the Moon’s visible face is lit, and the light is growing. It’s a reminder that being partway through doesn’t mean being behind.',
+      intentions: [
+        'I return to what steadies me.',
+        'I meet effort with an easy breath.',
+        'I trust a pace I can sustain.',
+        'I find my footing without rushing.',
+        'I stay with myself when I wobble.'
+      ]
+    },
+    'Waxing gibbous': {
+      icon: '◕',
+      theme: 'Patience',
+      note: 'The Moon is more than half lit and still growing fuller. Not everything needs a final push; some things just need time.',
+      intentions: [
+        'I give growth the time it needs.',
+        'I allow things to be unfinished.',
+        'I keep trying without getting hard on myself.',
+        'I give myself time to learn.',
+        'I make room for progress I can’t see yet.'
+      ]
+    },
+    'Full moon': {
+      icon: '○',
+      theme: 'Appreciation',
+      note: 'The Moon looks nearly or fully lit. Let the brightness draw your attention to something good you might otherwise pass by.',
+      intentions: [
+        'I notice what I’m glad is here.',
+        'I appreciate what supports me.',
+        'I make room to enjoy what’s going well.',
+        'I receive kindness without brushing it aside.',
+        'I let one ordinary good thing matter.'
+      ]
+    },
+    'Waning gibbous': {
+      icon: '◕',
+      theme: 'Ease',
+      note: 'The Moon is past full but still mostly lit. As its light recedes, consider where a little less effort might be enough.',
+      intentions: [
+        'I let steady effort be enough.',
+        'I give myself room to move at my own pace.',
+        'I make room for ease in the things I already do.',
+        'I stay with what matters without gripping it.',
+        'I settle into a pace that feels like mine.'
+      ]
+    },
+    'Last quarter': {
+      icon: '◑',
+      theme: 'Release',
+      note: 'About half the Moon’s visible face is lit again, but the light is receding. It’s a chance to notice what you’re ready to hold a little more lightly.',
+      intentions: [
+        'I loosen my grip on how things should be.',
+        'I let an imperfect moment be enough.',
+        'I give myself permission to change my mind.',
+        'I make room for things to turn out differently.',
+        'I let what’s finished be finished.'
+      ]
+    },
+    'Waning crescent': {
+      icon: '☾',
+      theme: 'Gentleness',
+      note: 'The crescent is thinning as the cycle draws to a close. Let the quieter sky remind you that care doesn’t have to be earned.',
+      intentions: [
+        'I listen to what I need with kindness.',
+        'I speak to myself as I would to a friend.',
+        'I welcome a quieter pace.',
+        'I allow myself to be cared for.',
+        'I meet my limits with respect.'
+      ]
+    }
+  };
 
+  const nzDateFormat = new Intl.DateTimeFormat('en-NZ', {
+    timeZone: 'Pacific/Auckland',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric'
+  });
+
+  const nzHeadingFormat = new Intl.DateTimeFormat('en-NZ', {
+    timeZone: 'Pacific/Auckland',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long'
+  });
+
+  let lastNzDay = null;
+
+  function refreshMoonReflection() {
+    const parts = Object.fromEntries(
+      nzDateFormat.formatToParts(new Date()).map(({ type, value }) => [type, value])
+    );
+
+    // Midnight UTC on this date is noon NZST or 1 pm NZDT.
+    const referenceMs = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+    const dayNumber = Math.floor(referenceMs / 86400000);
+    if (dayNumber === lastNzDay) return;
+
+    // Mean-cycle estimate, not an exact lunar phase time or maramataka night.
     const cycle = 29.530588853;
-    const days = (date.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
-    const lunar = (((days % cycle) + cycle) % cycle) / cycle;
-    const [name, icon] = lunar < .03 || lunar > .97 ? ['New moon', '●']
-      : lunar < .22 ? ['Waxing crescent', '☽']
-      : lunar < .28 ? ['First quarter', '◐']
-      : lunar < .47 ? ['Waxing gibbous', '◕']
-      : lunar < .53 ? ['Full moon', '○']
-      : lunar < .72 ? ['Waning gibbous', '◕']
-      : lunar < .78 ? ['Last quarter', '◑']
-      : ['Waning crescent', '☾'];
+    const elapsedDays = (referenceMs - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
+    const position = (((elapsedDays % cycle) + cycle) % cycle) / cycle;
 
-    $('#moon-visual').textContent = icon;
-    $('#moon-phase').textContent = name;
-    $('#moon-illumination').textContent =
-      `${Math.round((1 - Math.cos(2 * Math.PI * lunar)) * 50)}% illuminated`;
+    const phaseName =
+      position < 0.03 || position >= 0.97 ? 'New moon'
+      : position < 0.22 ? 'Waxing crescent'
+      : position < 0.28 ? 'First quarter'
+      : position < 0.47 ? 'Waxing gibbous'
+      : position < 0.53 ? 'Full moon'
+      : position < 0.72 ? 'Waning gibbous'
+      : position < 0.78 ? 'Last quarter'
+      : 'Waning crescent';
+
+    const illumination = Math.round((1 - Math.cos(2 * Math.PI * position)) * 50);
+    const reflection = reflections[phaseName];
+    const count = reflection.intentions.length;
+    const index = ((dayNumber % count) + count) % count;
+
+    const fields = {
+      'today-date': nzHeadingFormat.format(new Date(referenceMs)).toUpperCase(),
+      'moon-visual': reflection.icon,
+      'moon-phase': phaseName,
+      'moon-illumination': `${illumination}% illuminated`,
+      'moon-theme': `Moon theme · ${reflection.theme}`,
+      'maramataka-guidance': reflection.note,
+      'daily-intention-text': reflection.intentions[index]
+    };
+
+    for (const [id, text] of Object.entries(fields)) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = text;
+    }
+
+    lastNzDay = dayNumber;
   }
 
-  initialiseToday();
+  window.addEventListener('pageshow', refreshMoonReflection);
+  window.addEventListener('focus', refreshMoonReflection);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshMoonReflection();
+  });
+  setInterval(refreshMoonReflection, 60_000);
+
   populateCurated();
   setMode('dynamic');
   syncSettings();
   renderLibrary();
-  
-// Moon reflection and daily intention for the New Zealand calendar date.
-  {
-    const phaseEl = document.getElementById('moon-phase');
-    const lightEl = document.getElementById('moon-illumination');
-    const moonEl = document.getElementById('moon-visual');
-    const themeEl = document.getElementById('moon-theme');
-    const noteEl = document.getElementById('maramataka-guidance');
-    const intentionEl = document.getElementById('daily-intention-text');
-
-    const reflections = {
-      'New moon': {
-        icon: '●',
-        theme: 'Presence',
-        note: 'The Moon is close to the Sun in the sky and usually out of view. When there’s little to see, there’s room to notice what’s already here.',
-        intentions: [
-          'I meet this moment as it is.',
-          'I make room to notice how I feel.',
-          'I come back to the breath I have.',
-          'I give my attention to what’s here.',
-          'I begin where I am.'
-        ]
-      },
-      'Waxing crescent': {
-        icon: '☽',
-        theme: 'Curiosity',
-        note: 'A slender crescent is growing. A little more comes into view each day, without needing the whole picture at once.',
-        intentions: [
-          'I stay open to what I notice.',
-          'I give myself permission to be a beginner.',
-          'I meet the unfamiliar with curiosity.',
-          'I listen before deciding what this moment means.',
-          'I leave room to be surprised.'
-        ]
-      },
-      'First quarter': {
-        icon: '◐',
-        theme: 'Steadiness',
-        note: 'About half the Moon’s visible face is lit, and the light is growing. It’s a reminder that being partway through doesn’t mean being behind.',
-        intentions: [
-          'I return to what steadies me.',
-          'I meet effort with an easy breath.',
-          'I trust a pace I can sustain.',
-          'I find my footing without rushing.',
-          'I stay with myself when I wobble.'
-        ]
-      },
-      'Waxing gibbous': {
-        icon: '◕',
-        theme: 'Patience',
-        note: 'The Moon is more than half lit and still growing fuller. Not everything needs a final push; some things just need time.',
-        intentions: [
-          'I give growth the time it needs.',
-          'I allow things to be unfinished.',
-          'I keep trying without getting hard on myself.',
-          'I give myself time to learn.',
-          'I make room for progress I can’t see yet.'
-        ]
-      },
-      'Full moon': {
-        icon: '○',
-        theme: 'Appreciation',
-        note: 'The Moon looks nearly or fully lit. Let the brightness draw your attention to something good you might otherwise pass by.',
-        intentions: [
-          'I notice what I’m glad is here.',
-          'I appreciate what supports me.',
-          'I make room to enjoy what’s going well.',
-          'I receive kindness without brushing it aside.',
-          'I let one ordinary good thing matter.'
-        ]
-      },
-      'Waning gibbous': {
-        icon: '◕',
-        theme: 'Ease',
-        note: 'The Moon is past full but still mostly lit. As its light recedes, consider where a little less effort might be enough.',
-        intentions: [
-          'I let steady effort be enough.',
-          'I give myself room to move at my own pace.',
-          'I make room for ease in the things I already do.',
-          'I stay with what matters without gripping it.',
-          'I settle into a pace that feels like mine.'
-        ]
-      },
-      'Last quarter': {
-        icon: '◑',
-        theme: 'Release',
-        note: 'About half the Moon’s visible face is lit again, but the light is receding. It’s a chance to notice what you’re ready to hold a little more lightly.',
-        intentions: [
-          'I loosen my grip on how things should be.',
-          'I let an imperfect moment be enough.',
-          'I give myself permission to change my mind.',
-          'I make room for things to turn out differently.',
-          'I let what’s finished be finished.'
-        ]
-      },
-      'Waning crescent': {
-        icon: '☾',
-        theme: 'Gentleness',
-        note: 'The crescent is thinning as the cycle draws to a close. Let the quieter sky remind you that care doesn’t have to be earned.',
-        intentions: [
-          'I listen to what I need with kindness.',
-          'I speak to myself as I would to a friend.',
-          'I welcome a quieter pace.',
-          'I allow myself to be cared for.',
-          'I meet my limits with respect.'
-        ]
-      }
-    };
-
-    const nzDateFormat = new Intl.DateTimeFormat('en-NZ', {
-      timeZone: 'Pacific/Auckland',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric'
-    });
-
-    const nzHeadingFormat = new Intl.DateTimeFormat('en-NZ', {
-      timeZone: 'Pacific/Auckland',
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long'
-    });
-
-    let lastNzDay = null;
-
-    function refreshMoonReflection() {
-      if (!phaseEl || !lightEl || !moonEl || !themeEl || !noteEl || !intentionEl) return;
-
-      const parts = Object.fromEntries(
-        nzDateFormat.formatToParts(new Date()).map(({ type, value }) => [type, value])
-      );
-
-      // 00:00 UTC on the NZ calendar date is noon NZST or 1 pm NZDT.
-      // Using one reference time keeps the phase, theme and intention
-      // together all day, even when a phase changes during the day.
-      const referenceMs = Date.UTC(
-        Number(parts.year), Number(parts.month) - 1, Number(parts.day)
-      );
-      const dayNumber = Math.floor(referenceMs / 86400000);
-      if (dayNumber === lastNzDay) return;
-
-      // Simple mean lunar cycle: suitable for a daily reflection,
-      // not for exact phase times or named maramataka nights.
-      const cycle = 29.530588853;
-      const elapsedDays =
-        (referenceMs - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
-      const position = (((elapsedDays % cycle) + cycle) % cycle) / cycle;
-
-      const phaseName =
-        position < 0.03 || position >= 0.97 ? 'New moon'
-        : position < 0.22 ? 'Waxing crescent'
-        : position < 0.28 ? 'First quarter'
-        : position < 0.47 ? 'Waxing gibbous'
-        : position < 0.53 ? 'Full moon'
-        : position < 0.72 ? 'Waning gibbous'
-        : position < 0.78 ? 'Last quarter'
-        : 'Waning crescent';
-
-      const illumination = Math.round(
-        (1 - Math.cos(2 * Math.PI * position)) * 50
-      );
-      const reflection = reflections[phaseName];
-
-      // Rotate by calendar day, not randomly on each reload.
-      const count = reflection.intentions.length;
-      const index = ((dayNumber % count) + count) % count;
-
-      moonEl.textContent = reflection.icon;
-      phaseEl.textContent = phaseName;
-      lightEl.textContent = `${illumination}% illuminated`;
-      themeEl.textContent = `Moon theme · ${reflection.theme}`;
-      noteEl.textContent = reflection.note;
-      intentionEl.textContent = reflection.intentions[index];
-
-      const heading = document.getElementById('today-date');
-      if (heading) {
-        heading.textContent =
-          nzHeadingFormat.format(new Date(referenceMs)).toUpperCase();
-      }
-
-      lastNzDay = dayNumber;
-    }
-
-    refreshMoonReflection();
-    window.addEventListener('pageshow', refreshMoonReflection);
-    window.addEventListener('focus', refreshMoonReflection);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) refreshMoonReflection();
-    });
-    setInterval(refreshMoonReflection, 60_000);
-  }
+  onlineStatus();
+  refreshMoonReflection();
 })();
