@@ -180,3 +180,63 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 #generate-practice[hidden] {
   display: none;
 }
+/* Today — Moon card. Override the original two-column maramataka grid. */
+.maramataka-card.luna-card {
+  display: block;
+  padding: 20px clamp(16px, 3vw, 26px);
+}
+
+.luna-card > .luna-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.luna-card > .luna-header .eyebrow {
+  margin: 0 0 7px;
+}
+
+.luna-card > .luna-header .moon {
+  width: 48px;
+  height: 48px;
+  font-size: 27px;
+}
+
+.luna-card .luna-phase-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  margin: 9px 0 0;
+  font-size: 13px;
+}
+
+.luna-card #moon-illumination {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.luna-card > .luna-guidance {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.luna-card #moon-theme {
+  margin: 0 0 5px;
+}
+
+.luna-card #maramataka-guidance {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.luna-card > .luna-source {
+  display: block;
+  max-width: 68ch;
+  margin-top: 12px;
+  line-height: 1.5;
+}
