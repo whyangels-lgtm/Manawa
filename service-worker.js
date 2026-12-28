@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manawa-png-only-v8';
+const CACHE_NAME = 'manawa-png-only-v9';
 
 const CORE = [
   './',
@@ -12,6 +12,11 @@ const CORE = [
   './data/maramataka.js',
   './icons/icon-192.png',
   './icons/icon-512.png'
+  './icons/nav-today.svg',
+  './icons/nav-practice.svg',
+  './icons/nav-library.svg',
+  './icons/nav-saved.svg',
+  './icons/nav-settings.svg',
 ];
 
 self.addEventListener('install', event => {
