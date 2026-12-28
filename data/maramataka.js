@@ -88,3 +88,11 @@ window.MANAWA_MARAMATAKA = {
     }
   ]
 };
+
+// New Zealand calendar date → lunar night, using the Te Papa dial
+// alignment chosen for this app. Night names must match groups above.
+window.MANAWA_MARAMATAKA.nightsByDate = {
+  // Add confirmed entries here in this format:
+  // 'YYYY-MM-DD': 'Rakaunui',
+};
+
