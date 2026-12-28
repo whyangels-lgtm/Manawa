@@ -525,3 +525,24 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
     color: var(--action-sage);
   }
 }
+/* MANAWA — navigation artwork */
+.nav-glyph.nav-today    { --nav-icon: url("icons/nav-today.svg"); }
+.nav-glyph.nav-practice { --nav-icon: url("icons/nav-practice.svg"); }
+.nav-glyph.nav-library  { --nav-icon: url("icons/nav-library.svg"); }
+.nav-glyph.nav-saved    { --nav-icon: url("icons/nav-saved.svg"); }
+.nav-glyph.nav-settings { --nav-icon: url("icons/nav-settings.svg"); }
+
+.nav-glyph::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: var(--nav-icon) center / contain no-repeat;
+  mask: var(--nav-icon) center / contain no-repeat;
+}
+
+.bottom-nav .nav-glyph::before {
+  width: 22px;
+  height: 22px;
+}
