@@ -995,52 +995,194 @@
   syncSettings();
   renderLibrary();
   
- // Relate the displayed Moon phase to the wheel without guessing a lunar night.
+// Moon reflection and daily intention for the New Zealand calendar date.
   {
-    const phase = document.getElementById('moon-phase');
-    const guidance = document.getElementById('maramataka-guidance');
-    const onMat = document.getElementById('maramataka-on-mat');
+    const phaseEl = document.getElementById('moon-phase');
+    const lightEl = document.getElementById('moon-illumination');
+    const moonEl = document.getElementById('moon-visual');
+    const themeEl = document.getElementById('moon-theme');
+    const noteEl = document.getElementById('maramataka-guidance');
+    const intentionEl = document.getElementById('daily-intention-text');
 
-    const notes = {
-      'New moon': [
-        'The Moon is mostly out of view. The astronomical new moon is a point in the cycle; it doesn’t by itself identify the named night on the wheel.',
-        'Start with a few quiet breaths, or take a rest day.'
-      ],
-      'Waxing crescent': [
-        'A thin crescent is growing after new moon. The wheel names individual nights as the crescent grows; “waxing crescent” covers several of them.',
-        'Try a few easy half Sun Salutations if you feel like moving.'
-      ],
-      'First quarter': [
-        'The Moon looks half lit and is growing fuller. That’s an astronomical marker, while the wheel gives guidance night by night.',
-        'Try Tree Pose on both sides, with a wall nearby if you’d like support.'
-      ],
-      'Waxing gibbous': [
-        'The Moon is more than half lit and nearing full. Several named nights on the wheel fall within this broad phase.',
-        'Repeat a familiar flow and notice how the transitions feel the second time.'
-      ],
-      'Full moon': [
-        'On the East Coast setting of the Te Papa dial, Rākaunui aligns with the date of the full moon. MANAWA’s broad “Full moon” label doesn’t confirm that tonight is Rākaunui.',
-        'Try a slow Moon Salutation, or rest if that suits you better.'
-      ],
-      'Waning gibbous': [
-        'The Moon is past full but still mostly lit. This part of the cycle spans several named nights on the wheel, with different guidance.',
-        'If you feel like slowing down, try Evening Wind Down and leave time for final rest.'
-      ],
-      'Last quarter': [
-        'The Moon looks half lit again, but the lit portion is shrinking. The wheel continues to mark individual nights as the Moon wanes.',
-        'Choose a simpler version of a familiar pose and see how it feels.'
-      ],
-      'Waning crescent': [
-        'The lit crescent is thinning before new moon. This is the closing part of the cycle, not a single named night on the wheel.',
-        'Try a short restorative practice or a few minutes of comfortable rest.'
-      ]
+    const reflections = {
+      'New moon': {
+        icon: '●',
+        theme: 'Presence',
+        note: 'The Moon is close to the Sun in the sky and usually out of view. When there’s little to see, there’s room to notice what’s already here.',
+        intentions: [
+          'I meet this moment as it is.',
+          'I make room to notice how I feel.',
+          'I come back to the breath I have.',
+          'I give my attention to what’s here.',
+          'I begin where I am.'
+        ]
+      },
+      'Waxing crescent': {
+        icon: '☽',
+        theme: 'Curiosity',
+        note: 'A slender crescent is growing. A little more comes into view each day, without needing the whole picture at once.',
+        intentions: [
+          'I stay open to what I notice.',
+          'I give myself permission to be a beginner.',
+          'I meet the unfamiliar with curiosity.',
+          'I listen before deciding what this moment means.',
+          'I leave room to be surprised.'
+        ]
+      },
+      'First quarter': {
+        icon: '◐',
+        theme: 'Steadiness',
+        note: 'About half the Moon’s visible face is lit, and the light is growing. It’s a reminder that being partway through doesn’t mean being behind.',
+        intentions: [
+          'I return to what steadies me.',
+          'I meet effort with an easy breath.',
+          'I trust a pace I can sustain.',
+          'I find my footing without rushing.',
+          'I stay with myself when I wobble.'
+        ]
+      },
+      'Waxing gibbous': {
+        icon: '◕',
+        theme: 'Patience',
+        note: 'The Moon is more than half lit and still growing fuller. Not everything needs a final push; some things just need time.',
+        intentions: [
+          'I give growth the time it needs.',
+          'I allow things to be unfinished.',
+          'I keep trying without getting hard on myself.',
+          'I give myself time to learn.',
+          'I make room for progress I can’t see yet.'
+        ]
+      },
+      'Full moon': {
+        icon: '○',
+        theme: 'Appreciation',
+        note: 'The Moon looks nearly or fully lit. Let the brightness draw your attention to something good you might otherwise pass by.',
+        intentions: [
+          'I notice what I’m glad is here.',
+          'I appreciate what supports me.',
+          'I make room to enjoy what’s going well.',
+          'I receive kindness without brushing it aside.',
+          'I let one ordinary good thing matter.'
+        ]
+      },
+      'Waning gibbous': {
+        icon: '◕',
+        theme: 'Ease',
+        note: 'The Moon is past full but still mostly lit. As its light recedes, consider where a little less effort might be enough.',
+        intentions: [
+          'I let steady effort be enough.',
+          'I give myself room to move at my own pace.',
+          'I make room for ease in the things I already do.',
+          'I stay with what matters without gripping it.',
+          'I settle into a pace that feels like mine.'
+        ]
+      },
+      'Last quarter': {
+        icon: '◑',
+        theme: 'Release',
+        note: 'About half the Moon’s visible face is lit again, but the light is receding. It’s a chance to notice what you’re ready to hold a little more lightly.',
+        intentions: [
+          'I loosen my grip on how things should be.',
+          'I let an imperfect moment be enough.',
+          'I give myself permission to change my mind.',
+          'I make room for things to turn out differently.',
+          'I let what’s finished be finished.'
+        ]
+      },
+      'Waning crescent': {
+        icon: '☾',
+        theme: 'Gentleness',
+        note: 'The crescent is thinning as the cycle draws to a close. Let the quieter sky remind you that care doesn’t have to be earned.',
+        intentions: [
+          'I listen to what I need with kindness.',
+          'I speak to myself as I would to a friend.',
+          'I welcome a quieter pace.',
+          'I allow myself to be cared for.',
+          'I meet my limits with respect.'
+        ]
+      }
     };
 
-    const note = notes[phase?.textContent.trim()];
-    if (note && guidance && onMat) {
-      guidance.textContent = note[0];
-      onMat.textContent = `On the mat · MANAWA’s suggestion: ${note[1]}`;
-      onMat.hidden = false;
+    const nzDateFormat = new Intl.DateTimeFormat('en-NZ', {
+      timeZone: 'Pacific/Auckland',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric'
+    });
+
+    const nzHeadingFormat = new Intl.DateTimeFormat('en-NZ', {
+      timeZone: 'Pacific/Auckland',
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    });
+
+    let lastNzDay = null;
+
+    function refreshMoonReflection() {
+      if (!phaseEl || !lightEl || !moonEl || !themeEl || !noteEl || !intentionEl) return;
+
+      const parts = Object.fromEntries(
+        nzDateFormat.formatToParts(new Date()).map(({ type, value }) => [type, value])
+      );
+
+      // 00:00 UTC on the NZ calendar date is noon NZST or 1 pm NZDT.
+      // Using one reference time keeps the phase, theme and intention
+      // together all day, even when a phase changes during the day.
+      const referenceMs = Date.UTC(
+        Number(parts.year), Number(parts.month) - 1, Number(parts.day)
+      );
+      const dayNumber = Math.floor(referenceMs / 86400000);
+      if (dayNumber === lastNzDay) return;
+
+      // Simple mean lunar cycle: suitable for a daily reflection,
+      // not for exact phase times or named maramataka nights.
+      const cycle = 29.530588853;
+      const elapsedDays =
+        (referenceMs - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
+      const position = (((elapsedDays % cycle) + cycle) % cycle) / cycle;
+
+      const phaseName =
+        position < 0.03 || position >= 0.97 ? 'New moon'
+        : position < 0.22 ? 'Waxing crescent'
+        : position < 0.28 ? 'First quarter'
+        : position < 0.47 ? 'Waxing gibbous'
+        : position < 0.53 ? 'Full moon'
+        : position < 0.72 ? 'Waning gibbous'
+        : position < 0.78 ? 'Last quarter'
+        : 'Waning crescent';
+
+      const illumination = Math.round(
+        (1 - Math.cos(2 * Math.PI * position)) * 50
+      );
+      const reflection = reflections[phaseName];
+
+      // Rotate by calendar day, not randomly on each reload.
+      const count = reflection.intentions.length;
+      const index = ((dayNumber % count) + count) % count;
+
+      moonEl.textContent = reflection.icon;
+      phaseEl.textContent = phaseName;
+      lightEl.textContent = `${illumination}% illuminated`;
+      themeEl.textContent = `Moon theme · ${reflection.theme}`;
+      noteEl.textContent = reflection.note;
+      intentionEl.textContent = reflection.intentions[index];
+
+      const heading = document.getElementById('today-date');
+      if (heading) {
+        heading.textContent =
+          nzHeadingFormat.format(new Date(referenceMs)).toUpperCase();
+      }
+
+      lastNzDay = dayNumber;
     }
+
+    refreshMoonReflection();
+    window.addEventListener('pageshow', refreshMoonReflection);
+    window.addEventListener('focus', refreshMoonReflection);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshMoonReflection();
+    });
+    setInterval(refreshMoonReflection, 60_000);
   }
 })();
