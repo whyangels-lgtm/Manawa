@@ -561,34 +561,38 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   object-fit: contain;
   object-position: center;
 }
-/* Shared backdrop behind transparent pose illustrations. */
-#pose-dialog .pose-art,
-#player-dialog .pose-art {
+/* MANAWA — shared backdrop for all large pose illustrations */
+:is(#pose-dialog, #player-dialog) .pose-art {
   background: #e8ddce !important;
   isolation: isolate;
+  align-items: end;
+  justify-items: center;
+  padding: 10px 12px 12px;
 }
 
-#pose-dialog .pose-art::before,
-#player-dialog .pose-art::before {
+:is(#pose-dialog, #player-dialog) .pose-art::before {
   inset: 0;
   width: auto;
   height: auto;
   aspect-ratio: auto;
   border-radius: 0;
   opacity: 1;
-  background: radial-gradient(
-    circle at 50% 52%,
-    #e9b76e 0,
-    #e9b76e 74px,
-    #efd19a 75px,
-    #efd19a 84px,
-    transparent 85px
-  );
   z-index: 0;
+  background: radial-gradient(
+    circle clamp(74px, 17vw, 110px) at 50% 58%,
+    #e9b76e 0%,
+    #efd19a 70%,
+    transparent 100%
+  );
 }
 
-#pose-dialog .pose-art img,
-#player-dialog .pose-art img {
+:is(#pose-dialog, #player-dialog) .pose-art > img {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: center bottom;
   mix-blend-mode: normal;
+  transform: none;
   z-index: 1;
 }
