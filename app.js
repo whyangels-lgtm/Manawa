@@ -22,6 +22,7 @@
     guided: false,
     reduceMotion: false,
     showRitual: true,
+    theme: 'original',
     favourites: [],
     excluded: [],
     history: [],
@@ -54,6 +55,8 @@
     next.intensity = intensities.includes(next.intensity) ? next.intensity : 'steady';
     next.feeling = feelings.includes(next.feeling) ? next.feeling : 'grounded';
     next.guided = next.guided === true;
+    const themes = ['original', 'contemporary', 'soft-yoga', 'earth-soul', 'midnight-ritual'];
+    next.theme = themes.includes(next.theme) ? next.theme : 'original';
     return next;
   }
 
@@ -1178,7 +1181,19 @@
   if (!todayPicker.querySelector('option[value="60"]')) todayPicker.append(new Option('60 minutes', '60'));
   $('#practice-intensity').querySelector('option[value="strong"]')?.remove();
 
+  function applyTheme() {
+    const theme = ['original', 'contemporary', 'soft-yoga', 'earth-soul', 'midnight-ritual'].includes(state.theme)
+      ? state.theme : 'original';
+    document.documentElement.dataset.theme = theme;
+    $$('[data-theme-choice]').forEach(button => {
+      const selected = button.dataset.themeChoice === theme;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+
   function syncSettings() {
+    applyTheme();
     for (const id of pickerIds) $(`#${id}`).value = String(state.duration);
     $('#practice-intensity').value = state.intensity;
     $('#voice-setting').checked = !!state.voice;
@@ -1225,6 +1240,14 @@
       syncSettings();
       save();
       refreshPreview();
+    };
+  });
+
+  $$('[data-theme-choice]').forEach(button => {
+    button.onclick = () => {
+      state.theme = button.dataset.themeChoice;
+      applyTheme();
+      if (save()) toast(`${button.querySelector('strong').textContent} style selected`);
     };
   });
 
