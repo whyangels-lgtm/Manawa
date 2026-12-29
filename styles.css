@@ -798,7 +798,6 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 #player-dialog {
   height: min(780px, 88vh);
   height: min(780px, 88dvh);
-  overflow-y: auto;
 }
 
 @media (max-width: 680px) {
@@ -854,4 +853,38 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 #player-dialog #speak-pose {
   padding-inline: 6px;
   font-size: 13px;
+}
+
+/* MANAWA — compact mobile player content; keep the footer fixed. */
+@media (max-width: 680px) {
+  #player-dialog #player-content .player-step-body {
+    min-width: 0;
+    padding-bottom: 12px;
+  }
+
+  /* Shorten the illustration panel without cropping the pose. */
+  #player-dialog #player-content .pose-art > img {
+    height: clamp(110px, 20dvh, 165px);
+    object-fit: contain;
+  }
+
+  /* Keep cues readable, with less blank space around them. */
+  #player-dialog #player-content .player-step-body > p:not(.eyebrow) {
+    margin: 6px 0;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  /* Let long next-pose names wrap beside the thumbnail. */
+  #player-dialog .player-up-next > div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  #player-dialog .player-up-next strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
 }
