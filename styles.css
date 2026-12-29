@@ -888,3 +888,32 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
     line-height: 1.35;
   }
 }
+/* MANAWA — fixed timer and Up next preview */
+#player-dialog #player-content .player-footer .timer {
+  margin: 0 0 4px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+#player-dialog #player-content .player-footer .player-up-next {
+  height: 68px;
+  min-height: 68px;
+  margin: 0 0 8px;
+  padding: 5px 10px;
+}
+
+#player-dialog .player-up-next-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#player-dialog .player-up-next-copy strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
