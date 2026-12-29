@@ -917,3 +917,72 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   overflow-wrap: anywhere;
   line-height: 1.25;
 }
+/* MANAWA — History and saved practice actions */
+#saved-list .pose-item:has(:is([data-save-history], [data-replay])) {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 12px;
+}
+
+#saved-list .pose-item:has(:is([data-save-history], [data-replay])) > .pose-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+#saved-list .pose-item:has(:is([data-save-history], [data-replay])) p {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#saved-list .item-actions:has(:is([data-save-history], [data-replay])) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+#saved-list :is([data-save-history], [data-replay], [data-remove-practice]) {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+#saved-list [data-save-history] {
+  background: transparent;
+  color: #465442;
+  font-weight: 600;
+}
+
+#saved-list [data-replay] {
+  background: #566451;
+  color: #fff;
+  font-weight: 600;
+}
+
+#saved-list [data-remove-practice] {
+  color: #65685f;
+}
+
+#saved-list :is([data-save-history], [data-replay], [data-remove-practice]):focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  #saved-list .pose-item:has(:is([data-save-history], [data-replay])) {
+    grid-template-columns: 40px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  #saved-list .item-actions:has(:is([data-save-history], [data-replay])) {
+    grid-column: 2 / -1;
+  }
+
+  #saved-list [data-save-history] {
+    padding-inline-start: 0;
+  }
+}
