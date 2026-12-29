@@ -55,7 +55,7 @@
     next.intensity = intensities.includes(next.intensity) ? next.intensity : 'steady';
     next.feeling = feelings.includes(next.feeling) ? next.feeling : 'grounded';
     next.guided = next.guided === true;
-    const themes = ['original', 'contemporary', 'soft-yoga', 'earth-soul', 'midnight-ritual'];
+    const themes = ['original', 'contemporary', 'soft-yoga', 'earth-soul', 'midnight-ritual', 'coastal-calm'];
     next.theme = themes.includes(next.theme) ? next.theme : 'original';
     return next;
   }
@@ -1182,7 +1182,7 @@
   $('#practice-intensity').querySelector('option[value="strong"]')?.remove();
 
   function applyTheme() {
-    const theme = ['original', 'contemporary', 'soft-yoga', 'earth-soul', 'midnight-ritual'].includes(state.theme)
+    const theme = ['original', 'contemporary', 'soft-yoga', 'earth-soul', 'midnight-ritual', 'coastal-calm'].includes(state.theme)
       ? state.theme : 'original';
     document.documentElement.dataset.theme = theme;
     $$('[data-theme-choice]').forEach(button => {
@@ -1247,7 +1247,8 @@
     button.onclick = () => {
       state.theme = button.dataset.themeChoice;
       applyTheme();
-      if (save()) toast(`${button.querySelector('strong').textContent} style selected`);
+      save();
+      toast(`${button.querySelector('strong').textContent} style selected`);
     };
   });
 

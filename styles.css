@@ -1054,3 +1054,40 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 :root[data-theme="midnight-ritual"] .theme-settings {background:rgba(49,46,57,.78);}
 :root[data-theme="midnight-ritual"] .theme-option {background:rgba(255,255,255,.04);}
 @media(max-width:520px) {.theme-settings{padding:16px 13px}.theme-grid{grid-template-columns:1fr 1fr}.theme-option{padding:8px}.theme-swatch{height:48px}}
+
+
+/* MANAWA theme refinements: practice cards, pose stages and Coastal Calm. */
+.theme-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.theme-option { min-height:132px; }
+.practice-card { position:relative; overflow:hidden; border-radius:22px; }
+.practice-card::after { content:""; position:absolute; width:150px; height:150px; right:-58px; top:-72px; border-radius:50%; background:var(--mist); opacity:.16; pointer-events:none; }
+.practice-card-head,.practice-card > * { position:relative; z-index:1; }
+.pose-thumb { background:var(--pose-stage,#e8ddce)!important; border-radius:16px; }
+.pose-art { background:var(--pose-stage,#e8ddce)!important; border-radius:22px; }
+.pose-art::before { background:var(--pose-orbit,#efd19a)!important; opacity:.68; }
+:root[data-theme="original"] { --pose-stage:#e8ddce; --pose-orbit:#efd19a; }
+:root[data-theme="contemporary"] { --pose-stage:#dce9e7; --pose-orbit:#b5d0cb; }
+:root[data-theme="soft-yoga"] { --pose-stage:#f0e4e9; --pose-orbit:#d8cdea; }
+:root[data-theme="earth-soul"] { --pose-stage:#e5d5bd; --pose-orbit:#c78c68; }
+:root[data-theme="midnight-ritual"] { --pose-stage:#514957; --pose-orbit:#a88a70; }
+:root[data-theme="coastal-calm"] { --ivory:#f2f6f3; --paper:#fbfdfb; --sage:#719b98; --sage-dark:#4e7775; --clay:#c18f72; --mist:#a9c9c6; --ink:#2d4142; --gold:#c6a778; --muted:#687d7c; --line:rgba(45,65,66,.14); --shadow:0 18px 46px rgba(51,91,91,.09); --pose-stage:#dcebe8; --pose-orbit:#a9cfca; }
+:root[data-theme="coastal-calm"] body { background:radial-gradient(ellipse at 12% 0%,rgba(191,220,214,.55),transparent 40%),radial-gradient(ellipse at 90% 12%,rgba(220,229,226,.65),transparent 36%),#f2f6f3; }
+:root[data-theme="coastal-calm"] .practice-card,:root[data-theme="coastal-calm"] .form-card,:root[data-theme="coastal-calm"] .settings-card,:root[data-theme="coastal-calm"] .result-panel,:root[data-theme="coastal-calm"] .pose-item { background:rgba(251,253,251,.9); border:1px solid rgba(78,119,117,.18); border-radius:24px; }
+:root[data-theme="coastal-calm"] .maramataka-card,:root[data-theme="coastal-calm"] .sequence-card { background:linear-gradient(120deg,#dcebe7,#f7f4ec); border-radius:20px; }
+:root[data-theme="coastal-calm"] .primary-btn,:root[data-theme="coastal-calm"] .choice.selected,:root[data-theme="coastal-calm"] .filter.active { background:#527d7a; border-color:#527d7a; }
+:root[data-theme="coastal-calm"] .theme-settings { background:rgba(251,253,251,.65); }
+.swatch-coastal { background:linear-gradient(120deg,#f2f6f3,#a9cfca,#719b98,#d8c4a7); }
+
+/* Midnight Ritual: keep controls, copy and pose art legible in low light. */
+:root[data-theme="midnight-ritual"] .practice-card { background:linear-gradient(135deg,#393440,#302d36 72%); border-color:rgba(198,166,109,.28); box-shadow:0 18px 48px rgba(0,0,0,.28); }
+:root[data-theme="midnight-ritual"] .practice-card .eyebrow,:root[data-theme="midnight-ritual"] .practice-card .card-sprig { color:#d0b77f; }
+:root[data-theme="midnight-ritual"] .practice-card .choice { color:#e8dfe5; border-color:rgba(230,218,224,.22); }
+:root[data-theme="midnight-ritual"] .practice-card .choice.selected { background:#88758e; border-color:#aa91ad; color:#fff; }
+:root[data-theme="midnight-ritual"] .practice-card .duration-row,:root[data-theme="midnight-ritual"] .practice-card .practice-sub,:root[data-theme="midnight-ritual"] .practice-card .feeling-line small { color:#c2b8c2; }
+:root[data-theme="midnight-ritual"] .practice-card select { color:#f1e9e4; border-color:#a996b0; }
+:root[data-theme="midnight-ritual"] .pose-thumb { background:#514957!important; }
+:root[data-theme="midnight-ritual"] .pose-art { background:#514957!important; }
+:root[data-theme="midnight-ritual"] .pose-art::before { background:#a88a70!important; opacity:.48; }
+:root[data-theme="midnight-ritual"] .pose-art::after { background:linear-gradient(90deg,rgba(81,73,87,.94),rgba(81,73,87,0)); }
+:root[data-theme="midnight-ritual"] .theme-option { color:var(--ink); }
+@media(max-width:680px) { .theme-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
