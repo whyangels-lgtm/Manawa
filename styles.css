@@ -807,3 +807,51 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
     height: calc(92dvh - env(safe-area-inset-top, 0px));
   }
 }
+/* MANAWA — scroll the pose, not the player controls. */
+#player-dialog {
+  overflow: hidden;
+}
+
+#player-dialog #player-content {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+}
+
+#player-dialog .player-step-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 8px;
+}
+
+#player-dialog .player-footer {
+  min-width: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  background: var(--ivory);
+}
+
+#player-dialog #player-content .player-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+
+#player-dialog #player-content #next-pose {
+  grid-row: auto;
+  grid-column: 3;
+  justify-content: center;
+}
+
+#player-dialog .player-footer button {
+  min-height: 44px;
+}
+
+#player-dialog #player-pace,
+#player-dialog #speak-pose {
+  padding-inline: 6px;
+  font-size: 13px;
+}
