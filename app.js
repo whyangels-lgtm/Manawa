@@ -751,6 +751,13 @@
 
   function stopVoice() {
     voiceRun++;
+    const welcomeAudio = $('#practice-welcome-audio');
+    if (welcomeAudio) {
+      welcomeAudio.onended = null;
+      welcomeAudio.onerror = null;
+      welcomeAudio.pause();
+      welcomeAudio.currentTime = 0;
+    }
     if (voiceAvailable()) window.speechSynthesis.cancel();
     utterance = null;
     const button = $('#speak-pose');
