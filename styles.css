@@ -617,3 +617,119 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   transform: none;
   z-index: 2;
 }
+
+
+/* MANAWA — compact pose detail */
+#pose-dialog .detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0 0;
+}
+
+#pose-dialog .detail-actions button {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+}
+
+#pose-dialog #detail-fav {
+  color: #465442;
+  font-weight: 600;
+}
+
+#pose-dialog #detail-exclude {
+  color: #65685f;
+}
+
+#pose-dialog .detail-actions + .pose-art {
+  margin-top: 2px;
+}
+
+#pose-dialog .pose-quick-guide {
+  margin: 0 0 12px;
+}
+
+#pose-dialog .pose-quick-guide h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+#pose-dialog .pose-quick-guide p,
+#pose-dialog .pose-detail-row-content p,
+#pose-dialog .pose-safety {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+#pose-dialog .pose-quick-guide p {
+  margin: 0;
+}
+
+#pose-dialog .pose-quick-guide .pose-safety {
+  margin-top: 8px;
+}
+
+#pose-dialog .pose-detail-rows {
+  border-top: 1px solid var(--line);
+}
+
+#pose-dialog .pose-detail-row {
+  border-bottom: 1px solid var(--line);
+}
+
+#pose-dialog .pose-detail-row > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 4px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#pose-dialog .pose-detail-row > summary::-webkit-details-marker {
+  display: none;
+}
+
+#pose-dialog .pose-detail-row > summary::after {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  margin-right: 3px;
+  border-right: 1.5px solid var(--sage-dark);
+  border-bottom: 1.5px solid var(--sage-dark);
+  transform: rotate(45deg);
+}
+
+#pose-dialog .pose-detail-row[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+#pose-dialog .pose-detail-row-content {
+  padding: 0 4px 12px;
+}
+
+#pose-dialog .pose-detail-row-content p {
+  margin: 0 0 10px;
+}
+
+#pose-dialog .pose-detail-row-content p:last-child {
+  margin-bottom: 0;
+}
+
+#pose-dialog .detail-actions button:focus-visible,
+#pose-dialog .pose-detail-row > summary:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 2px;
+}
