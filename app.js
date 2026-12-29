@@ -385,13 +385,30 @@
     }
     if (savedTab === 'history') {
       box.innerHTML = state.history.length
-        ? state.history.map(item => `<article class="pose-item">
-            <div class="pose-thumb" aria-hidden="true">◌</div>
-            <div><h3>${html(item.title || 'Practice completed')}</h3>
-              <p>${new Date(item.date).toLocaleDateString('en-NZ')} · ${html(item.minutes)} planned min · ${item.poses.length} steps</p>
-            </div>
-          </article>`).join('')
+        ? state.history.map((item, index) => {
+            const steps = item.practice?.steps;
+            const canSave = Array.isArray(steps) &&
+              steps.length > 0 && steps.every(validStep);
+
+            return `<article class="pose-item">
+              <div class="pose-thumb" aria-hidden="true">◌</div>
+              <div>
+                <h3>${html(item.title || 'Practice completed')}</h3>
+                <p>${new Date(item.date).toLocaleDateString('en-NZ')} · ${html(item.minutes)} planned min · ${item.poses.length} steps</p>
+              </div>
+              ${canSave ? `<div class="item-actions">
+                <button type="button" class="secondary-btn" data-save-history="${index}">Save for later</button>
+              </div>` : ''}
+            </article>`;
+          }).join('')
         : '<p class="empty-state">Your completed practices will appear here.</p>';
+
+      box.querySelectorAll('[data-save-history]').forEach(button => {
+        button.onclick = () => {
+          const item = state.history[Number(button.dataset.saveHistory)];
+          if (item?.practice) savePractice(item.practice);
+        };
+      });
       return;
     }
 
@@ -467,12 +484,10 @@
       </details>
       <div class="result-actions">
         <button type="button" class="primary-btn" id="start-generated">Start practice ↗</button>
-        <button type="button" class="secondary-btn" id="save-practice">Save this practice</button>
       </div>`;
 
     box.hidden = false;
     $('#start-generated').onclick = () => startPlayer(plan);
-    $('#save-practice').onclick = () => savePractice(plan);
     if (scroll) scrollToResult();
   }
 
@@ -1098,8 +1113,14 @@
       title: completed.title,
       poses: completed.steps.map(step => step.id),
       minutes: Math.max(1, Math.round(completed.seconds / 60)),
-      sequence: completed.id,
-      templateId: completed.templateId || null
+     sequence: completed.id,
+      templateId: completed.templateId || null,
+      practice: {
+        id: completed.id,
+        templateId: completed.templateId || null,
+        title: completed.title,
+        steps: completed.steps
+      }
     });
     state.history = state.history.slice(0, 50);
     $('#player-dialog').close();
