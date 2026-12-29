@@ -916,15 +916,20 @@
     $('#timer-display').textContent = clock(Math.ceil(leftMs / 1000));
     if (paused || leftMs > 0) return;
 
-    if (playerIndex === playing.steps.length - 1) {
-      stopTimer();
+    const isFinalStep = playerIndex === playing.steps.length - 1;
+
+    if (isFinalStep || !state.guided) {
       const button = $('#pause-timer');
       button.disabled = true;
       button.textContent = 'Done';
+      button.setAttribute('aria-label', 'Timer complete');
+
+      // Keep checking on other steps so switching to Guided at zero works.
+      if (isFinalStep) stopTimer();
       return;
     }
 
-    if (!allowAdvance || !state.guided || utterance || welcomePlaying) return;
+    if (!allowAdvance || utterance || welcomePlaying) return;
     playerIndex++;
     renderPlayer();
   }
