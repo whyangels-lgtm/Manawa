@@ -189,32 +189,80 @@
     const pose = poseById.get(ids[index]);
     if (!pose) return;
 
-    const sections = [
-      ['About this pose', pose.summary],
-      ['Benefits', pose.benefits],
-      ['How to practise', pose.steps],
-      ['Breathing', pose.breathing],
-      ['Alignment cues', pose.alignment],
-      ['Make it your own', pose.modification],
-      ['Prop options', pose.propOptions?.join(', ') || pose.prop],
-      ['Suggested hold in the pose library', pose.recommendedHold],
-      ['Coming out of the pose', pose.entryExit],
-      ['Safety and comfort', pose.safety]
+    const saved = state.favourites.includes(pose.id);
+    const excluded = state.excluded.includes(pose.id);
+    const props = pose.propOptions?.join(', ') || pose.prop;
+
+    // Show pose-specific safety advice beside the cue. Keep the standard
+    // warning available in the expandable details without repeating it.
+    const standardSafety =
+      'Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.';
+    const safety = pose.safety?.trim();
+    const specificSafety = safety && safety !== standardSafety;
+
+    const groups = [
+      ['Alignment & breathing', [
+        ['Alignment', pose.alignment],
+        ['Breathing', pose.breathing]
+      ]],
+      ['Options & props', [
+        ['Make it your own', pose.modification || pose.accessibleVariation],
+        ['Prop options', props]
+      ]],
+      ['More about this pose', [
+        ['Benefits', pose.benefits],
+        ['Suggested hold', pose.recommendedHold],
+        ['Coming out of the pose', pose.entryExit],
+        ['Safety & comfort', specificSafety ? '' : safety]
+      ]]
     ];
+
+    const guidanceRows = groups.map(([title, entries]) => {
+      const items = entries.filter(([, text]) => text);
+      if (!items.length) return '';
+
+      return `
+        <details class="pose-detail-row">
+          <summary>${html(title)}</summary>
+          <div class="pose-detail-row-content">
+            ${items.map(([label, text]) => `
+              <p><strong>${html(label)}</strong><br>${html(text)}</p>
+            `).join('')}
+          </div>
+        </details>`;
+    }).join('');
 
     $('#pose-detail').innerHTML = `
       <p class="eyebrow">${html(pose.categoryLabel)}</p>
       <h2>${html(pose.name)}</h2>
-      ${pose.sanskritName ? `<p class="sanskrit-name">${html(pose.sanskritName)} <span>${html(pose.sanskritPronunciation)}</span></p>` : ''}
+      ${pose.sanskritName ? `
+        <p class="sanskrit-name">
+          ${html(pose.sanskritName)}
+          ${pose.sanskritPronunciation ? `<span>${html(pose.sanskritPronunciation)}</span>` : ''}
+        </p>` : ''}
       ${pose.alternateName ? `<p class="alternate-name">Also known as: ${html(pose.alternateName)}</p>` : ''}
-      <div class="pose-art">${art(pose)}</div>
-      ${sections.filter(([, text]) => text).map(([heading, text]) =>
-        `<section class="pose-info"><h3>${heading}</h3><p>${html(text)}</p></section>`
-      ).join('')}
+
       <div class="detail-actions">
-        <button type="button" class="secondary-btn" id="detail-fav">${state.favourites.includes(pose.id) ? '♥ Saved' : '♡ Save pose'}</button>
-        <button type="button" class="secondary-btn" id="detail-exclude">${state.excluded.includes(pose.id) ? 'Restore pose' : 'Exclude pose'}</button>
+        <button type="button" class="secondary-btn" id="detail-fav" aria-pressed="${saved}">
+          ${saved ? '♥ Saved' : '♡ Save'}
+        </button>
+        <button type="button" class="secondary-btn" id="detail-exclude">
+          ${excluded ? 'Restore pose' : 'Exclude'}
+        </button>
       </div>
+
+      <div class="pose-art">${art(pose)}</div>
+
+      ${pose.steps || pose.summary ? `
+        <section class="pose-quick-guide">
+          <h3>How to practise</h3>
+          <p>${html(pose.steps || pose.summary)}</p>
+          ${specificSafety ? `<p class="pose-safety"><strong>Take care:</strong> ${html(safety)}</p>` : ''}
+        </section>` : specificSafety ? `
+          <p class="pose-safety"><strong>Take care:</strong> ${html(safety)}</p>` : ''}
+
+      <div class="pose-detail-rows">${guidanceRows}</div>
+
       <div class="pose-browse-controls">
         <button type="button" class="secondary-btn" id="pose-prev" ${index === 0 ? 'disabled' : ''}>← Previous pose</button>
         <span>${index + 1} / ${ids.length}</span>
@@ -228,21 +276,24 @@
     $('#detail-fav').onclick = () => {
       toggleFavourite(pose.id);
       openPose(ids, index);
+      $('#detail-fav').focus({ preventScroll: true });
     };
+
     $('#detail-exclude').onclick = () => {
-      const excluded = state.excluded.includes(pose.id);
       state.excluded = excluded
         ? state.excluded.filter(id => id !== pose.id)
         : [...state.excluded, pose.id];
+
       refreshPreview();
       if (screen === 'saved') renderSaved();
       openPose(ids, index);
+      $('#detail-exclude').focus({ preventScroll: true });
       if (save()) toast(excluded ? 'Pose restored' : 'Pose excluded from future practices');
     };
+
     $('#pose-prev').onclick = () => openPose(ids, index - 1);
     $('#pose-next').onclick = () => openPose(ids, index + 1);
   }
-
   $('#pose-search').oninput = renderLibrary;
   $$('.filter[data-filter]').forEach(button => {
     button.onclick = () => {
