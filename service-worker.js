@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manawa-png-only-v19';
+const CACHE_NAME = 'manawa-png-only-v20';
 
 const CORE = [
   './',
