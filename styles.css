@@ -1091,3 +1091,72 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 :root[data-theme="midnight-ritual"] .pose-art::after { background:linear-gradient(90deg,rgba(81,73,87,.94),rgba(81,73,87,0)); }
 :root[data-theme="midnight-ritual"] .theme-option { color:var(--ink); }
 @media(max-width:680px) { .theme-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Midnight Ritual — improve contrast throughout the Practice screen. */
+:root[data-theme="midnight-ritual"] #practice-screen .form-card,
+:root[data-theme="midnight-ritual"] #practice-screen .sequence-library-block,
+:root[data-theme="midnight-ritual"] #practice-screen .sequence-details {
+  background: #302d36;
+  color: #f1e9e4;
+  border-color: rgba(230,218,224,.18);
+}
+:root[data-theme="midnight-ritual"] #practice-screen .form-block > label,
+:root[data-theme="midnight-ritual"] #practice-screen .section-heading h2,
+:root[data-theme="midnight-ritual"] #practice-screen .sequence-card h3,
+:root[data-theme="midnight-ritual"] #practice-screen .practice-mode strong,
+:root[data-theme="midnight-ritual"] #practice-screen .curated-practice strong {
+  color: #f5eee9;
+}
+:root[data-theme="midnight-ritual"] #practice-screen .sequence-intro,
+:root[data-theme="midnight-ritual"] #practice-screen .sequence-card p,
+:root[data-theme="midnight-ritual"] #practice-screen .practice-mode small,
+:root[data-theme="midnight-ritual"] #practice-screen .curated-practice small {
+  color: #c9beca;
+}
+:root[data-theme="midnight-ritual"] #practice-screen .sequence-card {
+  background: linear-gradient(110deg,#49414f,#3a3541);
+  border-color: rgba(230,218,224,.16);
+}
+:root[data-theme="midnight-ritual"] #practice-screen .sequence-card button {
+  color: #e3c58c;
+  font-weight: 600;
+}
+:root[data-theme="midnight-ritual"] #practice-screen .practice-mode,
+:root[data-theme="midnight-ritual"] #practice-screen .curated-practice {
+  color: #f1e9e4;
+  background: #403a47;
+  border-color: rgba(230,218,224,.2);
+}
+:root[data-theme="midnight-ritual"] #practice-screen .practice-mode.selected,
+:root[data-theme="midnight-ritual"] #practice-screen .curated-practice:focus-visible {
+  background: #55465d;
+  border-color: #c6a66d;
+}
+:root[data-theme="midnight-ritual"] #practice-screen .choice {
+  background: #393440;
+  color: #eee6ed;
+  border-color: rgba(230,218,224,.25);
+}
+:root[data-theme="midnight-ritual"] #practice-screen .choice.selected {
+  background: #88758e;
+  color: #fff;
+  border-color: #c0a9c5;
+}
+:root[data-theme="midnight-ritual"] #practice-screen select {
+  background-color: #393440;
+  color: #f5eee9;
+  border-color: #a996b0;
+  color-scheme: dark;
+}
+:root[data-theme="midnight-ritual"] #practice-screen .primary-btn {
+  background: #a18aa8;
+  color: #211e26;
+  font-weight: 700;
+}
+:root[data-theme="midnight-ritual"] #practice-screen .primary-btn span {
+  color: #211e26;
+}
+:root[data-theme="midnight-ritual"] #practice-screen .result-panel {
+  background: #393440;
+  color: #f1e9e4;
+}
