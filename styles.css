@@ -794,3 +794,16 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   margin: 4px 0;
   font-size: 13px;
 }
+/* Keep the practice window the same height between poses. */
+#player-dialog {
+  height: min(780px, 88vh);
+  height: min(780px, 88dvh);
+  overflow-y: auto;
+}
+
+@media (max-width: 680px) {
+  #player-dialog {
+    height: 92vh;
+    height: calc(92dvh - env(safe-area-inset-top, 0px));
+  }
+}
