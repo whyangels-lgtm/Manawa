@@ -588,13 +588,15 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   z-index: 0;
 }
 
-/* Softer tonal square with a smaller, slightly lower orange disc. */
+/* Tonal square flush with the top and bottom of the pose frame. */
 :is(#pose-dialog, #player-dialog) .pose-art::after {
   content: "";
   position: absolute;
   top: 0;
   left: 50%;
-  width: clamp(130px, 44vw, 230px);
+  height: 100%;
+  width: auto;
+  max-width: 100%;
   aspect-ratio: 1 / 1;
   transform: translateX(-50%);
   background:
@@ -607,6 +609,7 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   pointer-events: none;
   z-index: 1;
 }
+
 /* The transparent PNG sits above every backdrop layer. */
 :is(#pose-dialog, #player-dialog) .pose-art > img {
   position: relative;
