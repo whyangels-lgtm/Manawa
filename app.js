@@ -1209,7 +1209,9 @@
   };
 
   const welcome = $('#welcome-dialog');
-  if (welcome.open) welcome.close();
+  if (welcome && !welcome.open && state.showRitual !== false) {
+    welcome.showModal();
+  }
   $('#enter-quietly').onclick = () => {
     if ($('#skip-ritual').checked) {
       state.showRitual = false;
