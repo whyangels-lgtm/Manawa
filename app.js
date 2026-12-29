@@ -986,10 +986,7 @@
     const nextPose = nextStep ? poseById.get(nextStep.id) : null;
     const progress = (playerIndex + 1) / playing.steps.length * 100;
     const paceLabel = () => state.guided ? 'Pace: Guided' : 'Pace: Self-paced';
-    const paceNote = () => last
-      ? 'Tap Finish when you’re ready.'
-      : state.guided ? 'Auto-advances after the timer and voice cue.' : 'Tap Next when you’re ready.';
-
+    
     leftMs = step.seconds * 1000;
     paused = false;
 
@@ -1010,17 +1007,22 @@
           <em>${html(practiceIntention)}</em>
         </p>` : ''}
       <p>${html(step.cue)}</p>
-      <div class="timer" id="timer-display">${clock(step.seconds)}</div>
-      <p id="player-pace-note">${paceNote()}</p>
-      ${nextStep ? `
-        <div class="player-up-next">
-          <div><span>Up next</span>
-            <strong>${html(nextStep.title || nextPose?.name || 'Next step')}</strong>
-          </div>
-          ${nextPose?.illustration ? `<img src="${html(nextPose.illustration)}" alt="">` : ''}
-        </div>` : ''}
-        </div>
+      </div>
+
       <div class="player-footer">
+        <div class="timer" id="timer-display">${clock(step.seconds)}</div>
+
+        <div class="player-up-next">
+          <div class="player-up-next-copy">
+            <span>${last ? 'Final rest' : 'Up next'}</span>
+            <strong>${last
+              ? 'Finish when you’re ready'
+              : html(nextStep?.title || nextPose?.name || 'Next step')}</strong>
+          </div>
+          ${nextPose?.illustration
+            ? `<img src="${html(nextPose.illustration)}" alt="">`
+            : ''}
+        </div>
       <div class="player-controls">
         <button type="button" class="secondary-btn" id="prev-pose" ${playerIndex ? '' : 'disabled'}>Back</button>
         <button type="button" class="text-btn" id="pause-timer" aria-label="Pause timer">Pause</button>
@@ -1057,7 +1059,6 @@
       const button = $('#player-pace');
       button.setAttribute('aria-pressed', String(state.guided));
       button.textContent = paceLabel();
-      $('#player-pace-note').textContent = paceNote();
       save();
     };
     $('#speak-pose').onclick = () => {
