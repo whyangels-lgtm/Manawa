@@ -1,9 +1,27 @@
-MANAWA — PNG-only replacement package
+# MANAWA 🌿
 
-1. Keep your existing GitHub poses folder exactly as it is. Do not upload it again.
-2. Extract this ZIP on your computer.
-3. Upload the contents of the extracted folder to the ROOT of your GitHub repository (not inside a new folder).
-4. If GitHub asks, replace existing files. Do not delete the poses folder.
-5. Wait for GitHub Pages to publish, then open your Pages URL on your phone.
+### A mindful personal yoga practice
 
-Artwork references use only exact PNG filenames from your supplied flat poses-folder inventory. SVG artwork is not used or included. Some poses intentionally have no illustration where no exact PNG filename match was available.
+**Make space for movement.**
+
+MANAWA is a personal yoga app designed to make movement accessible, enjoyable and adaptable to your body, ability and everyday life.
+
+### Features
+
+- Library of 150 illustrated yoga poses.
+- 50 curated yoga sequences.
+- Flexible practice durations.
+- Pose modifications and prop options.
+- Guided practices with voice support.
+- Saved poses and favourite sequences.
+- Six selectable visual themes.
+
+### Our philosophy
+
+Movement without pressure. Yoga without perfection. A practice that meets you where you are.
+
+### Design
+
+A calming, editorial aesthetic with beautiful pose illustrations and six distinct visual styles, from natural and earthy to soft, contemporary and coastal.
+
+**MANAWA — Make space for movement.**
