@@ -814,10 +814,10 @@
     playerIndex = 0;
     const dialog = $('#player-dialog');
     if (!dialog.open) dialog.showModal();
-    renderPlayer();
+    renderPlayer(true);
   }
 
-  function renderPlayer() {
+  function renderPlayer(playWelcome = false) {
     stopTimer();
     stopVoice();
 
@@ -905,7 +905,26 @@
     $('#player-step-title').focus({ preventScroll: true });
     lastTick = performance.now();
     timerId = setInterval(tick, 200);
-    if (state.voice) speak(step.cue);
+    if (state.voice) {
+      const welcomeAudio = playWelcome
+        ? $('#practice-welcome-audio')
+        : null;
+
+      if (!welcomeAudio) {
+        speak(step.cue);
+      } else {
+        const run = voiceRun;
+        const readFirstCue = () => {
+          if (run !== voiceRun || !$('#player-dialog').open || !state.voice) return;
+          speak(step.cue);
+        };
+
+        welcomeAudio.onended = readFirstCue;
+        welcomeAudio.onerror = readFirstCue;
+        welcomeAudio.play().catch(readFirstCue);
+      }
+    }
+
   }
 
   function finishPractice() {
