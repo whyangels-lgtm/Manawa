@@ -398,7 +398,7 @@
       <p>${html(plan.description)}</p>
       <p><strong>${cueTime(plan.seconds)}</strong> at the suggested pace · ${plan.steps.length} steps</p>
       ${timingNote}
-      <p>Times are suggestions, not required holds. The player waits for you to choose Next.</p>
+      <p>The player moves on when the timer and any voice cue finish. You can pause the timer or skip a step. Final rest stays open until you tap Finish.</p>
 
       <details class="sequence-details">
         <summary>View the full sequence <span>${plan.steps.length} steps</span></summary>
@@ -845,27 +845,85 @@
     timerId = null;
   }
 
-  function tick() {
+   function tick(allowAdvance = true) {
     const now = performance.now();
+    if (!playing || !$('#player-dialog').open) return;
+    if (document.hidden) {
+      lastTick = now;
+      return;
+    }
     if (!paused) leftMs = Math.max(0, leftMs - (now - lastTick));
     lastTick = now;
     $('#timer-display').textContent = clock(Math.ceil(leftMs / 1000));
 
-    if (leftMs === 0) {
+    if (paused || leftMs > 0) return;
+
+    const last = playerIndex === playing.steps.length - 1;
+    if (last) {
       stopTimer();
       const button = $('#pause-timer');
       button.disabled = true;
       button.textContent = 'Timer complete';
+      return;
+    }
+
+    // Don't cut off a welcome recording or a spoken pose cue.
+    const recordingPlaying = [
+      '#practice-welcome-audio',
+      '#recorded-pose-audio'
+    ].some(selector => {
+      const audio = $(selector);
+      return audio && !audio.paused && !audio.ended;
+    });
+
+    if (!allowAdvance || utterance || recordingPlaying || document.hidden) return;
+
+    playerIndex++;
+    renderPlayer();
+  }
+
+  let practiceWakeLock = null;
+  let wakeRequest = 0;
+
+  async function keepPracticeScreenAwake() {
+    if (!navigator.wakeLock || document.hidden ||
+        !$('#player-dialog').open) return;
+    if (practiceWakeLock && !practiceWakeLock.released) return;
+
+    const request = ++wakeRequest;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+
+      // The player may have closed while the phone was granting the lock.
+      if (request !== wakeRequest || !$('#player-dialog').open || document.hidden) {
+        await lock.release();
+        return;
+      }
+
+      practiceWakeLock = lock;
+    } catch {
+      // The practice still works if the phone doesn't grant a wake lock.
     }
   }
 
+  function releasePracticeScreen() {
+    wakeRequest++;
+    if (practiceWakeLock) {
+      practiceWakeLock.release().catch(() => {});
+      practiceWakeLock = null;
+    }
+  }
+
+  let practiceIntention = '';
   function startPlayer(planToPlay = preview) {
     if (!planToPlay?.steps.length) return;
     playing = planToPlay;
+    practiceIntention = $('#daily-intention-text')?.textContent.trim() || '';
     playerIndex = 0;
     const dialog = $('#player-dialog');
     if (!dialog.open) dialog.showModal();
     renderPlayer(true);
+    keepPracticeScreenAwake();
   }
 
   function renderPlayer(playWelcome = false) {
@@ -895,9 +953,16 @@
       </div>
       <h2 tabindex="-1" id="player-step-title">${html(step.title || pose.name)}</h2>
       <div class="pose-art">${art(pose)}</div>
+       ${practiceIntention && (playerIndex === 0 || last) ? `
+        <p class="player-intention">
+          <strong>${last ? 'Return to your intention' : 'Today’s intention'}</strong><br>
+          <em>${html(practiceIntention)}</em>
+        </p>` : ''}
       <p>${html(step.cue)}</p>
       <div class="timer" id="timer-display">${clock(step.seconds)}</div>
-      <p>Suggested time only. Move on when you’re ready.</p>
+      <p>${last
+        ? 'Rest at your own pace. Tap Finish when you’re ready.'
+        : 'Moves on when the timer and voice cue finish.'}</p>
       <button type="button" class="text-btn" id="pause-timer">Pause timer</button>
       ${nextStep && nextPose ? `
       <div class="player-up-next">
@@ -936,8 +1001,9 @@
     if (skip) skip.onclick = advance;
 
     $('#pause-timer').onclick = () => {
-      tick();
-      if (!leftMs) return;
+      tick(false);
+      if ($('#pause-timer').disabled) return;
+
       paused = !paused;
       $('#pause-timer').textContent = paused ? 'Resume timer' : 'Pause timer';
     };
@@ -1023,7 +1089,14 @@
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && utterance) stopVoice();
+    lastTick = performance.now();
+
+    if (document.hidden) {
+      releasePracticeScreen();
+      if (utterance) stopVoice();
+    } else {
+      keepPracticeScreenAwake();
+    }
   });
 
   window.addEventListener('pagehide', () => {
