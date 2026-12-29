@@ -601,7 +601,7 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   transform: translateX(-50%);
   background:
     radial-gradient(
-      circle closest-side at 50% 55%,
+      circle closest-side at 50% 48%,
       #dfa354 0 70%,
       transparent 72%
     ),
