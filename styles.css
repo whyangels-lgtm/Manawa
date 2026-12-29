@@ -404,7 +404,7 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 }
 
 @media (max-width: 680px) {
-  .player-dialog #player-content > p:not(.eyebrow) {
+  .player-dialog #player-content .player-step-body > p:not(.eyebrow) {
     font-size: 15px;
   }
 
@@ -467,7 +467,7 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 }
 
 .luna-card #maramataka-guidance,
-.player-dialog #player-content > p:not(.eyebrow) {
+.player-dialog #player-content .player-step-body > p:not(.eyebrow) {
   color: var(--ink);
   font-size: 15px;
   line-height: 1.55;
