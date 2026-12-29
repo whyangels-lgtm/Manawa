@@ -994,6 +994,7 @@
     paused = false;
 
     $('#player-content').innerHTML = `
+     <div class="player-step-body">
       <p class="eyebrow">${html(step.phase || 'Practice')} · ${playerIndex + 1} of ${playing.steps.length}</p>
       <div class="player-progress" role="progressbar" aria-label="Practice progress by step"
            aria-valuemin="0" aria-valuemax="${playing.steps.length}"
@@ -1018,6 +1019,8 @@
           </div>
           ${nextPose?.illustration ? `<img src="${html(nextPose.illustration)}" alt="">` : ''}
         </div>` : ''}
+        </div>
+      <div class="player-footer">
       <div class="player-controls">
         <button type="button" class="secondary-btn" id="prev-pose" ${playerIndex ? '' : 'disabled'}>Back</button>
         <button type="button" class="text-btn" id="pause-timer" aria-label="Pause timer">Pause</button>
@@ -1025,7 +1028,8 @@
       </div>
       <button type="button" class="text-btn" id="player-pace"
               aria-label="Guided pace" aria-pressed="${state.guided}">${paceLabel()}</button>
-      <button type="button" class="text-btn" id="speak-pose">Read aloud</button>`;
+      <button type="button" class="text-btn" id="speak-pose">Read aloud</button>
+      </div>`;
 
     $('#prev-pose').onclick = () => {
       if (playerIndex > 0) {
@@ -1065,7 +1069,7 @@
       }
     };
 
-    $('#player-dialog').scrollTop = 0;
+    $('#player-content .player-step-body').scrollTop = 0;
     $('#player-step-title').focus({ preventScroll: true });
     lastTick = performance.now();
     playerLoop();
