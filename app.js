@@ -293,7 +293,10 @@
   const phase = (steps, name) => steps.map(step => ({ ...step, phase: name }));
   const cue = (id, seconds, text, props = []) => ({ id, seconds, cue: text, props });
   const both = (id, seconds, text, props = []) =>
-    ['right', 'left'].map(side => cue(id, seconds, text(side), props));
+    ['right', 'left'].map(side => ({
+      ...cue(id, seconds, text(side), props),
+      title: `${poseById.get(id)?.name || id} · ${side === 'right' ? 'Right' : 'Left'}`
+    }));
 
   function cueTime(seconds) {
     const minutes = Math.floor(seconds / 60);
@@ -670,7 +673,8 @@
     function add(item) {
       const length = sum(item.steps);
       const count = counts.get(item) || 0;
-      if (count >= 4 || length > remaining) return false;
+      const previous = selected[selected.length - 1];
+      if (previous === item || count >= 4 || length > remaining) return false;
       selected.push(item);
       counts.set(item, count + 1);
       remaining -= length;
