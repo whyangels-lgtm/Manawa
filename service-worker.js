@@ -11,7 +11,7 @@ const CORE = [
   './data/yoga-sequences.js',
   './data/maramataka.js',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
   './icons/nav-today.svg',
   './icons/nav-practice.svg',
   './icons/nav-library.svg',
@@ -53,7 +53,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
-    if (cached) return cached;
+    if (cached && !/\.(?:js|css|html|png)$/i.test(new URL(request.url).pathname) && request.mode !== 'navigate') return cached;
 
     try {
       const response = await fetch(request);
@@ -74,7 +74,7 @@ self.addEventListener('fetch', event => {
         if (page) return page;
       }
 
-      return Response.error();
+      return cached || Response.error();
     }
   })());
 });
