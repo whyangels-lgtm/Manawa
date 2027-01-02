@@ -22,7 +22,6 @@
     guided: false,
     reduceMotion: false,
     showRitual: true,
-    theme: 'original',
     favourites: [],
     excluded: [],
     history: [],
@@ -55,8 +54,6 @@
     next.intensity = intensities.includes(next.intensity) ? next.intensity : 'steady';
     next.feeling = feelings.includes(next.feeling) ? next.feeling : 'grounded';
     next.guided = next.guided === true;
-    const themes = ['original', 'contemporary', 'soft-yoga', 'earth-soul', 'midnight-ritual', 'coastal-calm'];
-    next.theme = themes.includes(next.theme) ? next.theme : 'original';
     return next;
   }
 
@@ -83,8 +80,10 @@
   let lastTick = 0;
   let paused = false;
   let voiceRun = 0;
-  let utterance = null;
-  let welcomePlaying = false;
+  let narrating = false;
+  let closing = false;
+  let reminderPlayed = false;
+  const voicePlayer = $('#practice-welcome-audio');
   let practiceWakeLock = null;
   let wakeRequest = 0;
   let wakePending = false;
@@ -296,10 +295,7 @@
   const phase = (steps, name) => steps.map(step => ({ ...step, phase: name }));
   const cue = (id, seconds, text, props = []) => ({ id, seconds, cue: text, props });
   const both = (id, seconds, text, props = []) =>
-    ['right', 'left'].map(side => ({
-      ...cue(id, seconds, text(side), props),
-      title: `${poseById.get(id)?.name || id} · ${side === 'right' ? 'Right' : 'Left'}`
-    }));
+    ['right', 'left'].map(side => cue(id, seconds, text(side), props));
 
   function cueTime(seconds) {
     const minutes = Math.floor(seconds / 60);
@@ -676,8 +672,7 @@
     function add(item) {
       const length = sum(item.steps);
       const count = counts.get(item) || 0;
-      const previous = selected[selected.length - 1];
-      if (previous === item || count >= 4 || length > remaining) return false;
+      if (count >= 4 || length > remaining) return false;
       selected.push(item);
       counts.set(item, count + 1);
       remaining -= length;
@@ -847,75 +842,57 @@
   $('#create-today').onclick = () => createCustom({ startNow: true });
 
   // Voice, timer and screen wake lock.
-  const voiceAvailable = () =>
-    'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-
-  function setVoiceButton(active) {
-    const button = $('#speak-pose');
-    if (button) button.textContent = active ? 'Stop voice' : 'Read aloud';
-  }
-
   function stopVoice() {
     voiceRun++;
-    welcomePlaying = false;
-    const audio = $('#practice-welcome-audio');
-    if (audio) {
-      audio.onended = null;
-      audio.onerror = null;
-      audio.pause();
-      try { audio.currentTime = 0; } catch {}
-    }
-    if (voiceAvailable()) window.speechSynthesis.cancel();
-    utterance = null;
-    setVoiceButton(false);
+    narrating = false;
+    voicePlayer.onended = voicePlayer.onerror = null;
+    voicePlayer.pause();
+    voicePlayer.removeAttribute('src');
+    voicePlayer.load();
+    lastTick = performance.now();
+    const button = $('#speak-pose');
+    if (button) button.textContent = 'Replay guidance';
   }
 
-  function speak(text) {
+  function guide(files, complete, hold = true) {
     stopVoice();
-    if (!text || !voiceAvailable()) return;
-
     const run = voiceRun;
-    utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-NZ';
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-    utterance.volume = 0.85;
-
-    const finish = () => {
-      if (run !== voiceRun) return;
-      utterance = null;
-      setVoiceButton(false);
-    };
-    utterance.onend = finish;
-    utterance.onerror = finish;
-    setVoiceButton(true);
-    try {
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      finish();
+    narrating = hold;
+    function next() {
+      if (run !== voiceRun || !$('#player-dialog').open) return;
+      if (!files.length) {
+        stopVoice();
+        complete?.();
+        return;
+      }
+      const path = files.shift();
+      const button = $('#speak-pose');
+      button.textContent = path.startsWith('intros/') ? 'Skip welcome' : 'Stop voice';
+      let done = false;
+      function finish(failed) {
+        if (done || run !== voiceRun) return;
+        done = true;
+        if (failed) toast('Recording unavailable. Follow the on-screen cues.');
+        next();
+      }
+      voicePlayer.onended = () => finish(false);
+      voicePlayer.onerror = () => finish(true);
+      voicePlayer.src = 'audio/' + path + '.mp3';
+      if (!paused) voicePlayer.play().catch(err => {
+        if (err.name !== 'AbortError') finish(true);
+      });
     }
+    next();
   }
 
-  function playStepVoice(step, playWelcome) {
-    if (!state.voice) return;
-    const audio = playWelcome ? $('#practice-welcome-audio') : null;
-    if (!audio) {
-      speak(step.cue);
-      return;
-    }
-
-    const run = voiceRun;
-    welcomePlaying = true;
-    setVoiceButton(true);
-    const readFirstCue = () => {
-      if (run !== voiceRun || !welcomePlaying) return;
-      welcomePlaying = false;
-      if ($('#player-dialog').open && !document.hidden && state.voice) speak(step.cue);
-      else stopVoice();
-    };
-    audio.onended = readFirstCue;
-    audio.onerror = readFirstCue;
-    audio.play().catch(readFirstCue);
+  function playPoseVoice(step, welcome = false) {
+    const previous = playing.steps[playerIndex - 1];
+    const side = item => item?.cue?.match(/\b(left|right)\b/i)?.[1].toLowerCase();
+    const switching = previous?.id === step.id && side(previous) && side(step)
+      && side(previous) !== side(step);
+    const tracks = welcome ? ['intros/welcome'] : [];
+    tracks.push(switching ? 'transitions/change-sides' : 'poses/' + encodeURIComponent(step.id));
+    guide(tracks);
   }
 
   function clock(seconds) {
@@ -934,8 +911,13 @@
     lastTick = now;
     if (document.hidden) return;
 
-    if (!paused) leftMs = Math.max(0, leftMs - elapsed);
+    if (!paused && !narrating) leftMs = Math.max(0, leftMs - elapsed);
     $('#timer-display').textContent = clock(Math.ceil(leftMs / 1000));
+    if (state.voice && !paused && !reminderPlayed && !voicePlayer.hasAttribute('src')
+        && playing.steps[playerIndex].seconds >= 45 && leftMs <= 25000 && leftMs > 20000) {
+      reminderPlayed = true;
+      guide([playerIndex % 2 ? 'encouragement/soften' : 'breathing/easy-breath'], null, false);
+    }
     if (paused || leftMs > 0) return;
 
     const isFinalStep = playerIndex === playing.steps.length - 1;
@@ -951,7 +933,7 @@
       return;
     }
 
-    if (!allowAdvance || utterance || welcomePlaying) return;
+    if (!allowAdvance || narrating) return;
     playerIndex++;
     renderPlayer();
   }
@@ -1014,6 +996,7 @@
     const progress = (playerIndex + 1) / playing.steps.length * 100;
     const paceLabel = () => state.guided ? 'Pace: Guided' : 'Pace: Self-paced';
     
+    closing = reminderPlayed = false;
     leftMs = step.seconds * 1000;
     paused = false;
 
@@ -1067,7 +1050,15 @@
       }
     };
     $('#next-pose').onclick = () => {
-      if (last) finishPractice();
+      if (last && state.voice && !closing) {
+        stopTimer();
+        paused = false;
+        closing = true;
+        $('#next-pose').textContent = 'Skip closing';
+        $('#pause-timer').disabled = true;
+        $('#speak-pose').hidden = true;
+        guide(['transitions/release', 'closing/finish'], finishPractice);
+      } else if (last) finishPractice();
       else {
         playerIndex++;
         renderPlayer();
@@ -1078,6 +1069,15 @@
       const button = $('#pause-timer');
       if (button.disabled) return;
       paused = !paused;
+      if (voicePlayer.hasAttribute('src')) {
+        if (paused) voicePlayer.pause();
+        else {
+          const run = voiceRun;
+          voicePlayer.play().catch(err => {
+            if (run === voiceRun && err.name !== 'AbortError') stopVoice();
+          });
+        }
+      }
       button.textContent = paused ? 'Resume' : 'Pause';
       button.setAttribute('aria-label', paused ? 'Resume timer' : 'Pause timer');
     };
@@ -1089,19 +1089,16 @@
       save();
     };
     $('#speak-pose').onclick = () => {
-      if (utterance || welcomePlaying) stopVoice();
-      else if (!voiceAvailable()) {
-        $('#speak-pose').textContent = 'Voice unavailable';
-      } else {
-        speak(step.cue);
-      }
+      if (voicePlayer.getAttribute('src') === 'audio/intros/welcome.mp3') playPoseVoice(step);
+      else if (voicePlayer.hasAttribute('src')) stopVoice();
+      else playPoseVoice(step);
     };
 
     $('#player-content .player-step-body').scrollTop = 0;
     $('#player-step-title').focus({ preventScroll: true });
     lastTick = performance.now();
     playerLoop();
-    playStepVoice(step, playWelcome);
+    if (state.voice) playPoseVoice(step, playWelcome);
   }
 
   function playerLoop() {
@@ -1161,8 +1158,14 @@
     lastTick = performance.now();
     if (document.hidden) {
       releasePracticeScreen();
-      stopVoice();
+      voicePlayer.pause();
     } else {
+      if (!paused && voicePlayer.hasAttribute('src')) {
+        const run = voiceRun;
+        voicePlayer.play().catch(() => {
+          if (run === voiceRun) closing ? finishPractice() : stopVoice();
+        });
+      }
       keepPracticeScreenAwake();
     }
   });
@@ -1181,19 +1184,7 @@
   if (!todayPicker.querySelector('option[value="60"]')) todayPicker.append(new Option('60 minutes', '60'));
   $('#practice-intensity').querySelector('option[value="strong"]')?.remove();
 
-  function applyTheme() {
-    const theme = ['original', 'contemporary', 'soft-yoga', 'earth-soul', 'midnight-ritual', 'coastal-calm'].includes(state.theme)
-      ? state.theme : 'original';
-    document.documentElement.dataset.theme = theme;
-    $$('[data-theme-choice]').forEach(button => {
-      const selected = button.dataset.themeChoice === theme;
-      button.classList.toggle('selected', selected);
-      button.setAttribute('aria-pressed', String(selected));
-    });
-  }
-
   function syncSettings() {
-    applyTheme();
     for (const id of pickerIds) $(`#${id}`).value = String(state.duration);
     $('#practice-intensity').value = state.intensity;
     $('#voice-setting').checked = !!state.voice;
@@ -1240,15 +1231,6 @@
       syncSettings();
       save();
       refreshPreview();
-    };
-  });
-
-  $$('[data-theme-choice]').forEach(button => {
-    button.onclick = () => {
-      state.theme = button.dataset.themeChoice;
-      applyTheme();
-      save();
-      toast(`${button.querySelector('strong').textContent} style selected`);
     };
   });
 
