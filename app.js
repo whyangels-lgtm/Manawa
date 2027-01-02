@@ -581,8 +581,8 @@
   // Custom practice: templates guide the selection of timed movement blocks.
   const arriveStanding = cue('mountain-pose', 25,
     'Stand with feet comfortably apart. Soften the knees and let your arms rest.');
-  const warmStanding = cue('shoulder-rolls', 30,
-    'Standing comfortably, circle your shoulders slowly in each direction.');
+  const warmStanding = cue('mountain-with-overhead-reach', 30,
+    'From Mountain, inhale and reach both arms comfortably overhead; exhale and lower them.');
   const arriveFloor = cue('constructive-rest', 25,
     'Lie on your back with knees bent and feet on the mat. Let your breathing settle.');
   const toFloor = {
@@ -622,6 +622,14 @@
       'Hold a stable chair. Lift your heels a little and lower slowly. Repeat if comfortable and finish with both feet flat.', ['chair'])])
   ];
 
+  // A connected, accessible standing flow; keep the whole pattern together.
+  const standingFlow = block('steady', [
+    cue('mountain-with-overhead-reach', 20, 'Inhale, reach both arms comfortably overhead.'),
+    cue('standing-forward-fold', 20, 'Exhale, soften your knees and fold with hands supported on your thighs.'),
+    cue('half-lift', 20, 'Inhale, lengthen your spine with hands on your shins.'),
+    cue('standing-forward-fold', 20, 'Exhale, soften the knees and fold again.'),
+    cue('mountain-pose', 20, 'Press through your feet and rise slowly to standing.')
+  ]);
   const floorBlocks = [
     block('gentle', [cue('pelvic-tilts', 35, tilts.cue)]),
     block('gentle', [cue('windshield-wipers', 35, wipers.cue)]),
@@ -672,7 +680,7 @@
     function add(item) {
       const length = sum(item.steps);
       const count = counts.get(item) || 0;
-      if (count >= 4 || length > remaining) return false;
+      if (count >= 1 || length > remaining) return false;
       selected.push(item);
       counts.set(item, count + 1);
       remaining -= length;
@@ -680,7 +688,7 @@
     }
 
     if (first && !add(first)) return { selected, remaining };
-    for (let pass = 0; 4 > pass; pass++) {
+    for (let pass = 0; 1 > pass; pass++) {
       let added = false;
       for (const item of pool) {
         if (pass === 0 && item === first) continue;
@@ -740,7 +748,14 @@
       return;
     }
 
+    const flowing = steady && state.feeling === 'energised';
     const standing = preferred(standingBlocks);
+    if (flowing && usable(standingFlow.steps)) standing.unshift(standingFlow);
+    // Scores choose the poses; movement order is determined separately.
+    const orderBlocks = (items, order) => [...items].sort((a, b) => {
+      const rank = item => item === standingFlow ? -1 : order.indexOf(item.steps[0].id);
+      return rank(a) - rank(b);
+    });
     const floor = preferred(floorBlocks);
     const cool = preferred(coolBlocks);
     const plans = [];
@@ -759,7 +774,7 @@
 
         const used = new Set([...warm, ...ending.steps].map(step => step.id));
         const availableBlocks = pool => pool.filter(item =>
-          item.steps.every(step => !used.has(step.id))
+          item === standingFlow || item.steps.every(step => !used.has(step.id))
         );
         const standingPool = availableBlocks(standing);
         const floorPool = availableBlocks(floor);
@@ -788,21 +803,34 @@
         const mat = fillBlocks(floorPool, left, firstFloor);
         if (!onFeet.length && !mat.selected.length) continue;
 
+        // Distribute spare time across existing gentle movement blocks rather than repeating them.
         const finalRest = { ...finish, seconds: finish.seconds + Math.min(60, mat.remaining) };
         const steps = [
           ...phase(warm, 'Warm-up'),
-          ...phase(onFeet.flatMap(item => item.steps), 'Standing movement'),
+          ...phase(orderBlocks(onFeet, ['standing-side-to-side-reach','standing-hip-circles','wide-stance-sway','chair-pose','warrior-ii','triangle-pose','heel-raises','tree-pose']).flatMap(item => item.steps), 'Standing movement'),
           ...(useStanding ? phase([toFloor], 'Transition') : []),
-          ...phase(mat.selected.flatMap(item => item.steps), 'Floor movement'),
+          ...phase(orderBlocks(mat.selected, ['pelvic-tilts','windshield-wipers','supine-marching','bridge-pose','knee-to-chest','supine-hamstring-stretch','reclined-figure-four','both-knees-to-chest','happy-baby-variation','reclined-butterfly-with-support']).flatMap(item => item.steps), 'Floor movement'),
           ...phase(ending.steps, 'Cool-down'),
           ...phase([finalRest], 'Final rest')
         ];
+        let spare = budget - sum(steps);
+        // Extend paired holds equally; do not add repeated or incompatible poses.
+        for (let i = 0; i < steps.length && spare > 0; i++) {
+          const item = steps[i];
+          if (!['Standing movement', 'Floor movement'].includes(item.phase)) continue;
+          const paired = steps[i + 1]?.id === item.id;
+          const n = paired ? 2 : 1;
+          const extra = Math.min(30, Math.floor(spare / n));
+          item.seconds += extra;
+          if (paired) steps[++i].seconds += extra;
+          spare -= extra * n;
+        }
         plans.push({ steps, seconds: sum(steps), useStanding });
       }
     }
 
     plans.sort((a, b) =>
-      b.seconds - a.seconds || Number(b.useStanding) - Number(a.useStanding)
+      Number(b.useStanding) - Number(a.useStanding) || b.seconds - a.seconds
     );
     const best = plans[0];
     if (!best) {
@@ -815,7 +843,7 @@
       templateId: template.id,
       label: 'Custom sequence',
       title: 'Your personalised MANAWA sequence',
-      description: `${steady ? 'Steady' : 'Gentle'} · Starting template: ${template.title}.`,
+      description: `${flowing && best.steps.some(step => step.id === 'half-lift') ? 'Gentle standing flow' : steady ? 'Steady · Hatha-inspired' : 'Gentle · Floor-based'} · Starting template: ${template.title}.`,
       steps: best.steps,
       seconds: best.seconds,
       budget

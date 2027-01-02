@@ -156,7 +156,7 @@ const TRACKS = [
   "./audio/transitions/change-sides.mp3",
   "./audio/transitions/release.mp3"
 ];
-const CACHE_NAME = 'manawa-png-only-v25';
+const CACHE_NAME = 'manawa-png-only-v27';
 
 const CORE = [
   './',
