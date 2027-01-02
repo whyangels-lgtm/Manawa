@@ -185,10 +185,32 @@ const TRACKS = [
   "./audio/poses/supported-pigeon-preparation.mp3",
   "./audio/poses/seated-cow-face-arms-preparation.mp3",
   "./audio/poses/reclined-crescent.mp3",
+  "./audio/poses/revolved-chair-preparation.mp3",
+  "./audio/poses/standing-calf-stretch.mp3",
+  "./audio/poses/standing-knee-hug-balance.mp3",
+  "./audio/poses/knees-down-high-plank.mp3",
+  "./audio/poses/dolphin-preparation.mp3",
+  "./audio/poses/low-lunge-twist-preparation.mp3",
+  "./audio/poses/kneeling-toe-stretch.mp3",
+  "./audio/poses/extended-puppy-mat.mp3",
+  "./audio/poses/seated-neck-release-mat.mp3",
+  "./audio/poses/bharadvaja-twist.mp3",
+  "./audio/poses/deer-pose.mp3",
+  "./audio/poses/seated-figure-four-mat.mp3",
+  "./audio/poses/butterfly-forward-fold.mp3",
+  "./audio/poses/revolved-head-to-knee-preparation.mp3",
+  "./audio/poses/seated-wide-leg-side-bend.mp3",
+  "./audio/poses/reclined-butterfly-mat.mp3",
+  "./audio/poses/supine-twist-mat.mp3",
+  "./audio/poses/half-happy-baby.mp3",
+  "./audio/poses/reclined-strap-side-stretch.mp3",
+  "./audio/poses/dead-bug-preparation.mp3",
+  "./audio/poses/supported-belly-twist.mp3",
+  "./audio/poses/side-lying-quad-strap.mp3",
   "./audio/transitions/flow-right.mp3",
   "./audio/transitions/flow-left.mp3"
 ];
-const CACHE_NAME = 'manawa-png-only-v32';
+const CACHE_NAME = 'manawa-png-only-v33';
 
 const POSE_ART = [
   "./poses/mountain-pose.png",
@@ -367,7 +389,29 @@ const POSE_ART = [
   "./poses/marichi-twist-preparation.png",
   "./poses/supported-pigeon-preparation.png",
   "./poses/seated-cow-face-arms-preparation.png",
-  "./poses/reclined-crescent.png"
+  "./poses/reclined-crescent.png",
+  "./poses/revolved-chair-preparation.png",
+  "./poses/standing-calf-stretch.png",
+  "./poses/standing-knee-hug-balance.png",
+  "./poses/knees-down-high-plank.png",
+  "./poses/dolphin-preparation.png",
+  "./poses/low-lunge-twist-preparation.png",
+  "./poses/kneeling-toe-stretch.png",
+  "./poses/extended-puppy-mat.png",
+  "./poses/seated-neck-release-mat.png",
+  "./poses/bharadvaja-twist.png",
+  "./poses/deer-pose.png",
+  "./poses/seated-figure-four-mat.png",
+  "./poses/butterfly-forward-fold.png",
+  "./poses/revolved-head-to-knee-preparation.png",
+  "./poses/seated-wide-leg-side-bend.png",
+  "./poses/reclined-butterfly-mat.png",
+  "./poses/supine-twist-mat.png",
+  "./poses/half-happy-baby.png",
+  "./poses/reclined-strap-side-stretch.png",
+  "./poses/dead-bug-preparation.png",
+  "./poses/supported-belly-twist.png",
+  "./poses/side-lying-quad-strap.png"
 ];
 
 const CORE = [

@@ -1,0 +1,107 @@
+MANAWA v33 — expanded mat practice
+Cumulative update from v25. Includes all v26–v32 flow, image, timing, icon and mat-library refinements. Do not install the intervening ZIPs separately.
+
+INSTALL
+1. Export a MANAWA backup from Settings as a precaution.
+2. Extract this ZIP into the existing GitHub repository, replacing matching files and MERGING folders. Do not delete your existing poses or audio folders: unchanged assets are not duplicated in this patch.
+3. Commit and wait for GitHub Pages to publish. Reload online. Settings should show MANAWA · v33 · Expanded mat practice.
+4. Your stored preferences, favourites, excluded poses, themes and history are retained; no reset is required.
+5. The companion v33 recording scripts include all outstanding scripts from v32 plus 22 new pose recordings. Record only files you do not already have, using exactly the named paths. Two optional transition recordings are included. Until the recordings exist, guided personalised practice uses the recorded pool; all 145 poses remain available in the library and voice-off mode.
+6. Keep archived legacy images and audio files: older saved and ready-made sequences may reference them. No CHAIR or WALL equipment poses appear in new personalised sessions. Traditional Chair Pose and Revolved Chair Preparation use no chair.
+
+CHANGES
+145 active mat-based poses (121 in v32 + 22 new + 2 restored). 54 archived legacy entries remain for backwards compatibility.
+Restored: Supported Child's Pose and Standing Prayer Twist. Corrected illustrations; their existing pose recordings and IDs are reused.
+New: standing mobility and balance, gentle strength preparations, lunge twist, mat puppy, seated mobility and hip release, restorative floor poses, and reclined strap work.
+Every v33 illustration is a transparent 768 × 768 PNG in matching warm beige/brown style. Four proposed poses were rejected rather than including unsuitable artwork or unnecessary variants.
+Ready-made yoga-sequences.js is byte-identical to v25. Only the personalised sequence generator has changed.
+Connected energised steady practices mirror the entire right-side block on the left. Independent Hatha-style poses are paired right then left, with equal hold durations. Alternating movement (Dead Bug Preparation) is counted as one alternating exercise.
+Voice intro and pose instruction clips do not consume the planned hold time. Actual total wall-clock session is longer by narration/transitions.
+All 199 data entries have a referenced PNG and matching service-worker paths; 145 are active.
+3,360 generated practice tests across moods, durations, intensities, props and random exclusions: all exact durations, no invalid references, no unexpected repetitions, no chair/wall equipment, balanced sides. 496 mirrored flow blocks. 840 tests using the recorded-pose pool passed; timer simulation passed.
+Current staged audio inventory: 93 of 145 active poses have MP3 files; 52 awaiting recordings (30 previously pending + 22 additions). Your repository may contain additional recordings.
+Artwork and instructions were reviewed against the pose description, not certified by a yoga teacher. Real-device and qualified instructor review are still recommended before public release.
+
+NEW POSE IDS
+revolved-chair-preparation
+standing-calf-stretch
+standing-knee-hug-balance
+knees-down-high-plank
+dolphin-preparation
+low-lunge-twist-preparation
+kneeling-toe-stretch
+extended-puppy-mat
+seated-neck-release-mat
+bharadvaja-twist
+deer-pose
+seated-figure-four-mat
+butterfly-forward-fold
+revolved-head-to-knee-preparation
+seated-wide-leg-side-bend
+reclined-butterfly-mat
+supine-twist-mat
+half-happy-baby
+reclined-strap-side-stretch
+dead-bug-preparation
+supported-belly-twist
+side-lying-quad-strap
+
+RESTORED IDS
+supported-child-s-pose
+standing-prayer-twist
+
+ARCHIVED IDS (do not delete legacy files)
+legs-supported-on-chair
+standing-figure-four
+calf-stretch-at-wall
+ankle-circles
+seated-neck-release
+seated-eagle-arms
+seated-forward-reach
+seated-side-reach
+seated-pigeon-variation
+seated-hamstring-stretch
+legs-up-the-wall
+standing-supported-balance
+heel-raises
+supported-side-lunge
+high-lunge-with-support
+standing-knee-lift
+standing-forward-reach-at-wall
+wall-down-dog
+wall-chest-opener
+wall-calf-raise
+chair-supported-warrior-ii
+chair-supported-triangle
+chair-pose-at-wall
+supported-half-moon-preparation
+standing-quad-stretch-with-chair
+standing-side-leg-lift
+standing-back-leg-reach
+seated-chair-twist
+chair-forward-fold
+chair-side-bend
+chair-eagle-arms
+chair-figure-four
+chair-seated-pigeon-fold
+chair-hamstring-extension
+chair-ankle-to-knee-mobility
+chair-seated-march
+chair-shoulder-opener
+chair-side-twist-reach
+chair-supported-forward-reach
+chair-seated-bound-angle
+chair-seated-cat-cow
+chair-seated-side-stretch
+chair-seated-wrist-stretch
+chair-seated-neck-turns
+chair-seated-breath-posture
+supported-gate-pose
+puppy-at-wall
+down-dog-at-chair
+standing-fold-at-chair
+wall-supported-tree
+standing-heel-to-toe-rock
+supported-half-forward-fold
+legs-on-chair-with-breath
+standing-breath-with-wall
