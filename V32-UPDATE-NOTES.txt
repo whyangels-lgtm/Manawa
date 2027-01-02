@@ -1,0 +1,99 @@
+MANAWA v32 — bilateral flow edition
+Cumulative update from v25, including all v31 mat-practice, icons, artwork and timing refinements. No need to upload v26–31 separately.
+
+INSTALL
+1. Export a MANAWA backup from Settings as a precaution.
+2. Extract this ZIP into your existing GitHub repository, replacing files with matching paths. Merge folders (especially poses); keep the entire existing audio folder and any other unchanged files.
+3. Commit and wait for GitHub Pages to publish. Open/reload online. Settings should show MANAWA · v32 · Bilateral flow edition.
+4. Existing local storage is preserved. No reset or cache clear is necessary.
+5. The companion v32 recording scripts supersede v31. Create any outstanding pose MP3s and the two optional flow transition MP3s at their specified paths. Publish to GitHub. Newly present recordings are detected automatically on app startup or enabling voice. Before they exist, voice-enabled personalised sessions choose from recorded poses; the new poses are still available in the library and voice-off practice. The optional side announcements fall back to on-screen cues and the existing change-sides clip.
+6. Do not delete the archived legacy artwork or recordings: existing favourites and saved/ready-made practices may still refer to them.
+
+V32 REFINEMENTS
+- Energised + Steady generates a gentle Vinyasa-inspired practice, when complete, compatible bilateral blocks are possible. Standing warrior and kneeling lunge chains each complete every selected shape on the right before mirroring the left in the same order and for the same hold duration.
+- Follow-on shapes vary where possible; compatible chains retain their starting pose and intentional movement order. A whole block is omitted if prerequisites are unavailable, rather than creating an incomplete side. Hatha-style steady, gentle and resting practices retain individual right/left pairs.
+- Ready-made sequences are unchanged. Flow metadata is retained in new saved practices. Side-specific on-screen cues remain usable without voice.
+- Optional flow-right and flow-left spoken announcements are followed by the full pose recording. Existing change-sides audio is used as fallback on the left-side start. Welcome and setup narration still do not consume planned holds.
+- Added a corrected Reclined Crescent (Bananasana) with a top-down transparent PNG showing the entire body supported on the mat and arms/feet curving to the same side. The rejected floating artwork is not included.
+- 121 active mat-oriented poses, 56 retired legacy entries, 27 new illustrated poses since v25, 177 total references. 30 pose recordings pending (27 new and three revised) plus two optional flow transition clips.
+- Traditional Utkatasana (Chair Pose, performed without a chair) remains active. Ready-made Restorative Reset may still refer to Legs on Chair with Breath; other saved references remain intact.
+
+CHECKS
+- All 177 referenced PNGs resolve and are 768 × 768 with alpha channels. The new artwork was visually matched against the requested grounded crescent shape.
+- 3,360 simulated personalised practices across six feelings, seven durations, two intensities, five prop combinations and random exclusions: all exact planned hold totals; 280 Vinyasa-inspired plans with 504 complete balanced mirrored flow blocks, no accidental repeats.
+- 840 further voice-ready practices with only available recordings; timer simulation and flow announcement/fallback and saved-practice metadata tests passed.
+- JavaScript syntax checks, referenced asset and ready-made ID checks passed; ready-made definitions unchanged byte-for-byte.
+- Real-phone playback and independent qualified yoga-teacher review remain outstanding. The ZIP does not deploy the site. Setup narration adds to actual elapsed time; the requested duration refers to pose holds.
+- New recordings are not included; use the companion scripts for your chosen soft NZ instructor voice.
+
+ARCHIVED IDS (keep media for existing saved references)
+supported-child-s-pose
+legs-supported-on-chair
+standing-figure-four
+calf-stretch-at-wall
+ankle-circles
+seated-neck-release
+seated-eagle-arms
+seated-forward-reach
+seated-side-reach
+seated-pigeon-variation
+seated-hamstring-stretch
+legs-up-the-wall
+standing-supported-balance
+heel-raises
+supported-side-lunge
+high-lunge-with-support
+standing-knee-lift
+standing-forward-reach-at-wall
+wall-down-dog
+wall-chest-opener
+wall-calf-raise
+chair-supported-warrior-ii
+chair-supported-triangle
+chair-pose-at-wall
+supported-half-moon-preparation
+standing-quad-stretch-with-chair
+standing-side-leg-lift
+standing-back-leg-reach
+seated-chair-twist
+chair-forward-fold
+chair-side-bend
+chair-eagle-arms
+chair-figure-four
+chair-seated-pigeon-fold
+chair-hamstring-extension
+chair-ankle-to-knee-mobility
+chair-seated-march
+chair-shoulder-opener
+chair-side-twist-reach
+chair-supported-forward-reach
+chair-seated-bound-angle
+chair-seated-cat-cow
+chair-seated-side-stretch
+chair-seated-wrist-stretch
+chair-seated-neck-turns
+chair-seated-breath-posture
+supported-gate-pose
+puppy-at-wall
+down-dog-at-chair
+standing-fold-at-chair
+wall-supported-tree
+standing-heel-to-toe-rock
+supported-half-forward-fold
+standing-prayer-twist
+legs-on-chair-with-breath
+standing-breath-with-wall
+
+UNREFERENCED IMAGE FILES FOUND IN V25 (optional cleanup, not required)
+poses/Restorative Legs-on-Chair Yoga Pose.png
+poses/Seated Forward Reach on Wooden Chair.png
+poses/Serene Yoga Pose Illustration Sheet.png
+poses/Warm Neutral Yoga Pose Infographic.png
+poses/Yoga Pose Illustration Sheet.png
+poses/Yoga and Fitness Pose Illustration Collage.png
+poses/a_clean_vector_illustration_on_a_transparent_check.png
+poses/chair-seated-twist.png
+poses/seated-wrist-circles (1).png
+poses/side-lying-twist (1).png
+poses/wrist-flexor-stretch (1).png
+poses/wrist-flexor-stretch.png.png

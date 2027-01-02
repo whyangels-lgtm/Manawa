@@ -83,6 +83,7 @@
   let narrating = false;
   let closing = false;
   let reminderPlayed = false;
+  let missingAudioNotice = false;
   const voicePlayer = $('#practice-welcome-audio');
   let practiceWakeLock = null;
   let wakeRequest = 0;
@@ -170,7 +171,7 @@
   function renderLibrary() {
     const query = $('#pose-search').value.trim().toLowerCase();
     const list = poses.filter(pose =>
-      (activeFilter === 'all' || pose.category === activeFilter) &&
+      !pose.archived && (activeFilter === 'all' || pose.category === activeFilter) &&
       [pose.name, pose.summary, pose.categoryLabel, pose.sanskritName, pose.alternateName]
         .join(' ').toLowerCase().includes(query)
     );
@@ -334,7 +335,10 @@
         phase: step.phase || '',
         seconds: step.seconds,
         cue: step.cue,
-        props: [...(step.props || [])]
+        props: [...(step.props || [])],
+        ...(step.side === 'right' || step.side === 'left' ? {side:step.side} : {}),
+        ...(step.flowBlock && ['start','switch','continue'].includes(step.flowEdge)
+          ? {flowBlock:step.flowBlock,flowEdge:step.flowEdge} : {})
       }))
     };
 
@@ -578,278 +582,58 @@
     }
   }
 
-  // Custom practice: templates guide the selection of timed movement blocks.
-  const arriveStanding = cue('mountain-pose', 25,
-    'Stand with feet comfortably apart. Soften the knees and let your arms rest.');
-  const warmStanding = cue('mountain-with-overhead-reach', 30,
-    'From Mountain, inhale and reach both arms comfortably overhead; exhale and lower them.');
-  const arriveFloor = cue('constructive-rest', 25,
-    'Lie on your back with knees bent and feet on the mat. Let your breathing settle.');
-  const toFloor = {
-    ...cue('constructive-rest', 25,
-      'Take your time coming down to sit, then roll onto your back with knees bent and feet on the mat.'),
-    title: 'Transition to the floor'
-  };
-  const tilts = cue('pelvic-tilts', 30,
-    'With knees bent and feet grounded, tip your pelvis gently back and forth. Return to neutral.');
-  const wipers = cue('windshield-wipers', 30,
-    'With knees bent and feet a little wider, let the knees sway gently side to side. Finish with both feet grounded.');
-
-  const closingRest = [
-    cue('savasana', 90,
-      'Rest on your back with knees bent or legs long. When you’re ready to finish, roll onto one side and sit up slowly.'),
-    cue('constructive-rest', 90,
-      'Rest on your back with knees bent and feet down. When you’re ready to finish, roll onto one side and sit up slowly.')
-  ];
-  const block = (level, steps) => ({ level, steps });
-
-  const standingBlocks = [
-    block('gentle', [cue('standing-side-to-side-reach', 35,
-      'Alternate easy reaches through the sides of your body. Keep the arms low if helpful and finish with arms at your sides.')]),
-    block('gentle', [cue('standing-hip-circles', 30,
-      'Stand with soft knees and draw small circles with your hips in both directions. Return to centre.')]),
-    block('gentle', [cue('wide-stance-sway', 35,
-      'Step your feet wide and shift your weight gently side to side. Keep the knees soft, then step back in.')]),
-    block('steady', [cue('chair-pose', 35,
-      'Bend the knees a little and send the hips back, then stand again. Repeat slowly if comfortable. Finish upright.')]),
-    block('steady', both('warrior-ii', 25, side =>
-      `Take a wide stance and turn your ${side} foot out. Bend that knee a little and open your arms. Straighten and step feet together before moving on.`)),
-    block('steady', both('tree-pose', 20, side =>
-      `Keep your ${side} foot grounded. Use the other toes as a kickstand, or bring that foot to your ankle or calf, not the knee. Use a wall if helpful. Lower the foot before moving on.`)),
-    block('steady', both('triangle-pose', 25, side =>
-      `Take a wide stance and turn your ${side} foot out. Rest your lower hand lightly on your shin or a block. Rise slowly and step your feet together.`)),
-    block('steady', [cue('heel-raises', 35,
-      'Hold a stable chair. Lift your heels a little and lower slowly. Repeat if comfortable and finish with both feet flat.', ['chair'])])
-  ];
-
-  // A connected, accessible standing flow; keep the whole pattern together.
-  const standingFlow = block('steady', [
-    cue('mountain-with-overhead-reach', 20, 'Inhale, reach both arms comfortably overhead.'),
-    cue('standing-forward-fold', 20, 'Exhale, soften your knees and fold with hands supported on your thighs.'),
-    cue('half-lift', 20, 'Inhale, lengthen your spine with hands on your shins.'),
-    cue('standing-forward-fold', 20, 'Exhale, soften the knees and fold again.'),
-    cue('mountain-pose', 20, 'Press through your feet and rise slowly to standing.')
-  ]);
-  const floorBlocks = [
-    block('gentle', [cue('pelvic-tilts', 35, tilts.cue)]),
-    block('gentle', [cue('windshield-wipers', 35, wipers.cue)]),
-    block('gentle', [cue('supine-marching', 35,
-      'With knees bent, lift and lower one foot a little at a time, alternating sides. Finish with both feet down.')]),
-    block('gentle', both('knee-to-chest', 25, side =>
-      `Draw your ${side} knee gently towards you, holding behind your thigh. Keep the other foot down. Return both feet to the mat.`)),
-    block('gentle', both('reclined-figure-four', 30, side =>
-      `Cross your ${side} ankle over the opposite thigh. Keep the bottom foot down and the stretch mild. Uncross and return both feet to the mat.`)),
-    block('gentle', both('supine-hamstring-stretch', 25, side =>
-      `Lift your ${side} leg with a soft knee and hold behind the thigh. Keep the other foot on the mat. Lower gently before moving on.`)),
-    block('gentle', [cue('reclined-butterfly-with-support', 60,
-      'Bring the soles together and support both thighs with firm cushions or bolsters. To finish, bring knees together and return both feet to the mat.', ['bolster'])]),
-    block('gentle', [cue('both-knees-to-chest', 30,
-      'Draw both knees towards you gently, with hands behind the thighs. Take a few easy breaths, then return both feet to the mat.')]),
-    block('gentle', [cue('happy-baby-variation', 30,
-      'Bring bent knees a little wider and support the backs of your thighs. Keep the range easy, then bring both feet back to the mat.')]),
-    block('steady', [cue('bridge-pose', 35,
-      'With feet grounded, lift your hips a little and lower again. Repeat slowly if comfortable. Finish with hips on the mat.')])
-  ];
-
-  const coolBlocks = [
-    block('gentle', both('supine-twist', 25, side =>
-      `Let your bent knees drift a little to the ${side}. Keep it easy and bring knees back to centre before moving on.`)),
-    block('gentle', [wipers]),
-    block('gentle', [cue('legs-supported-on-chair', 60,
-      'Rest your calves on a stable chair. Breathe naturally, then bring one foot at a time back to the mat when ready.', ['chair'])])
-  ];
-
-  function pickTemplate() {
-    const options = templates.filter(item => item && Array.isArray(item.poses));
-    const relevantCount = item =>
-      new Set(item.poses.filter(id => poseById.has(id) && !state.excluded.includes(id))).size;
-    return options.sort((a, b) =>
-      Number(Boolean(b.feeling?.includes(state.feeling))) -
-        Number(Boolean(a.feeling?.includes(state.feeling))) ||
-      Number(b.intensity === state.intensity) - Number(a.intensity === state.intensity) ||
-      Math.abs((a.minutes || 15) - state.duration) - Math.abs((b.minutes || 15) - state.duration) ||
-      relevantCount(b) - relevantCount(a)
-    )[0];
+  // Personalised practices use the audited mat-only movement catalogue.
+  let recordingCheck = null;
+  let verifiedFlowGuidance = new Set();
+  let verifiedRecordings = new Set(poses.filter(p => !p.recordingStatus && !p.audioFile).map(p => p.id));
+  async function availableRecordings() {
+    // Existing recordings ship with MANAWA. New uploads become eligible for voice
+    // practice automatically after the file is detected; no extra JS changes.
+    if (recordingCheck) return recordingCheck;
+    recordingCheck = (async () => {
+      const pending = poses.filter(p => !p.archived && (p.recordingStatus || p.audioFile));
+      const ready = new Set(poses.filter(p => !p.recordingStatus && !p.audioFile).map(p => p.id));
+      const exists = async path => {
+        const url=new URL(path, location.href);
+        try {
+          if ('caches' in window && await caches.match(url.href)) return true;
+          const abort=new AbortController();
+          const timeout=setTimeout(()=>abort.abort(),3500);
+          try {
+            const response=await fetch(url,{method:'HEAD',cache:'no-store',signal:abort.signal});
+            return response.ok && !response.headers.get('content-type')?.includes('text/html');
+          } finally { clearTimeout(timeout); }
+        } catch { return false; }
+      };
+      await Promise.allSettled([
+        ...pending.map(async p => {
+          const id=p.audioFile||p.id;
+          if(await exists('audio/poses/'+encodeURIComponent(id)+'.mp3'))ready.add(id);
+        }),
+        ...['flow-right','flow-left'].map(async id=>{
+          if(await exists('audio/transitions/'+id+'.mp3'))verifiedFlowGuidance.add(id);
+        })
+      ]);
+      verifiedRecordings=ready;
+      return ready;
+    })();
+    return recordingCheck;
   }
-
-  function fillBlocks(pool, seconds, first = null) {
-    const selected = [];
-    const counts = new Map();
-    let remaining = seconds;
-
-    function add(item) {
-      const length = sum(item.steps);
-      const count = counts.get(item) || 0;
-      if (count >= 1 || length > remaining) return false;
-      selected.push(item);
-      counts.set(item, count + 1);
-      remaining -= length;
-      return true;
-    }
-
-    if (first && !add(first)) return { selected, remaining };
-    for (let pass = 0; 1 > pass; pass++) {
-      let added = false;
-      for (const item of pool) {
-        if (pass === 0 && item === first) continue;
-        if (add(item)) added = true;
-      }
-      if (!added) break;
-    }
-    return { selected, remaining };
-  }
-
-  function createCustom({ startNow = false } = {}) {
-    const fail = message => {
-      if (startNow) toast(message);
-      else showError(message);
-    };
-
-    if (!templates.length) {
-      fail('Custom templates aren’t loaded. Check that data/sequences.js loads before app.js.');
+  function createCustom({startNow=false}={}) {
+    // Never await network activity between a user's tap and audio playback.
+    // Original tracks are ready immediately; verified new ones join on refresh.
+    if (state.voice) availableRecordings();
+    const recordings=state.voice?verifiedRecordings:null;
+    const previous=Array.isArray(state.lastCustomIds)?state.lastCustomIds:[];
+    const plan=window.MANAWA_PERSONALISED?.build({state,poses,templates,previous,recordings});
+    if(!plan || validationError(plan.steps)){
+      const msg='Not enough suitable poses with these choices. Try restoring excluded mat poses or adjusting your available props.';
+      if(startNow)toast(msg);else showError(msg);
       return;
     }
-    const template = pickTemplate();
-    if (!template) {
-      fail('No usable custom templates were found in data/sequences.js.');
-      return;
-    }
-
-    const budget = state.duration * 60;
-    const steady = state.intensity === 'steady';
-    const bias = new Set(template.poses);
-    const usable = steps => !validationError(steps);
-    const focus = new Set(state.feeling === 'stiff'
-      ? ['standing-hip-circles', 'pelvic-tilts', 'supine-hamstring-stretch']
-      : state.feeling === 'energised'
-        ? ['chair-pose', 'warrior-ii', 'bridge-pose']
-        : []);
-
-    const score = item => {
-      const ids = new Set(item.steps.map(step => step.id));
-      return [...ids].reduce((total, id) => total +
-        (bias.has(id) ? 4 : 0) + (focus.has(id) ? 2 : 0), 0) +
-        Number(item.level === state.intensity);
-    };
-    const preferred = candidates => candidates
-      .filter(item => (steady || item.level === 'gentle') && usable(item.steps))
-      .sort((a, b) => score(b) - score(a));
-
-    const finish = closingRest.find(step => usable([step]));
-    const floorWarm = [arriveFloor, [tilts, wipers].find(step => usable([step]))]
-      .filter(step => step && usable([step]));
-    const standingWarm = [arriveStanding, warmStanding].filter(step => usable([step]));
-    const canStand = steady &&
-      !['tender', 'sleepy'].includes(state.feeling) &&
-      usable([arriveStanding, toFloor]);
-
-    if (!finish || (!floorWarm.length && !canStand)) {
-      fail('A complete custom sequence isn’t available with these exclusions. Try restoring a warm-up or resting pose in Saved → Excluded.');
-      return;
-    }
-
-    const flowing = steady && state.feeling === 'energised';
-    const standing = preferred(standingBlocks);
-    if (flowing && usable(standingFlow.steps)) standing.unshift(standingFlow);
-    // Scores choose the poses; movement order is determined separately.
-    const orderBlocks = (items, order) => [...items].sort((a, b) => {
-      const rank = item => item === standingFlow ? -1 : order.indexOf(item.steps[0].id);
-      return rank(a) - rank(b);
-    });
-    const floor = preferred(floorBlocks);
-    const cool = preferred(coolBlocks);
-    const plans = [];
-
-    for (const useStanding of canStand ? [true, false] : [false]) {
-      const warm = useStanding ? standingWarm : floorWarm;
-      if (!warm.length) continue;
-      const warmIds = new Set(warm.map(step => step.id));
-
-      for (const ending of cool) {
-        if (ending.steps.some(step => warmIds.has(step.id))) continue;
-        const fixed = sum(warm) + sum(ending.steps) + finish.seconds +
-          (useStanding ? toFloor.seconds : 0);
-        const available = budget - fixed;
-        if (0 >= available) continue;
-
-        const used = new Set([...warm, ...ending.steps].map(step => step.id));
-        const availableBlocks = pool => pool.filter(item =>
-          item === standingFlow || item.steps.every(step => !used.has(step.id))
-        );
-        const standingPool = availableBlocks(standing);
-        const floorPool = availableBlocks(floor);
-        let onFeet = [];
-        let left = available;
-
-        if (useStanding) {
-          const first = standingPool.find(item =>
-            item.level === 'steady' && available >= sum(item.steps)
-          );
-          if (!first) continue;
-          const standingBudget = Math.min(available, Math.max(
-            sum(first.steps), Math.floor(available * 0.45)
-          ));
-          const result = fillBlocks(standingPool, standingBudget, first);
-          onFeet = result.selected;
-          left -= standingBudget - result.remaining;
-        }
-
-        const needsSteadyFloor = steady && !useStanding;
-        const firstFloor = needsSteadyFloor
-          ? floorPool.find(item => item.level === 'steady' && left >= sum(item.steps))
-          : null;
-        if (needsSteadyFloor && !firstFloor) continue;
-
-        const mat = fillBlocks(floorPool, left, firstFloor);
-        if (!onFeet.length && !mat.selected.length) continue;
-
-        // Distribute spare time across existing gentle movement blocks rather than repeating them.
-        const finalRest = { ...finish, seconds: finish.seconds + Math.min(60, mat.remaining) };
-        const steps = [
-          ...phase(warm, 'Warm-up'),
-          ...phase(orderBlocks(onFeet, ['standing-side-to-side-reach','standing-hip-circles','wide-stance-sway','chair-pose','warrior-ii','triangle-pose','heel-raises','tree-pose']).flatMap(item => item.steps), 'Standing movement'),
-          ...(useStanding ? phase([toFloor], 'Transition') : []),
-          ...phase(orderBlocks(mat.selected, ['pelvic-tilts','windshield-wipers','supine-marching','bridge-pose','knee-to-chest','supine-hamstring-stretch','reclined-figure-four','both-knees-to-chest','happy-baby-variation','reclined-butterfly-with-support']).flatMap(item => item.steps), 'Floor movement'),
-          ...phase(ending.steps, 'Cool-down'),
-          ...phase([finalRest], 'Final rest')
-        ];
-        let spare = budget - sum(steps);
-        // Extend paired holds equally; do not add repeated or incompatible poses.
-        for (let i = 0; i < steps.length && spare > 0; i++) {
-          const item = steps[i];
-          if (!['Standing movement', 'Floor movement'].includes(item.phase)) continue;
-          const paired = steps[i + 1]?.id === item.id;
-          const n = paired ? 2 : 1;
-          const extra = Math.min(30, Math.floor(spare / n));
-          item.seconds += extra;
-          if (paired) steps[++i].seconds += extra;
-          spare -= extra * n;
-        }
-        plans.push({ steps, seconds: sum(steps), useStanding });
-      }
-    }
-
-    plans.sort((a, b) =>
-      Number(b.useStanding) - Number(a.useStanding) || b.seconds - a.seconds
-    );
-    const best = plans[0];
-    if (!best) {
-      fail('No complete custom sequence fits these choices. Try Gentle, allow more time, or review your excluded poses.');
-      return;
-    }
-
-    const plan = {
-      id: 'manawa-custom',
-      templateId: template.id,
-      label: 'Custom sequence',
-      title: 'Your personalised MANAWA sequence',
-      description: `${flowing && best.steps.some(step => step.id === 'half-lift') ? 'Gentle standing flow' : steady ? 'Steady · Hatha-inspired' : 'Gentle · Floor-based'} · Starting template: ${template.title}.`,
-      steps: best.steps,
-      seconds: best.seconds,
-      budget
-    };
-    if (startNow) startPlayer(plan);
-    else showPlan(plan);
+    state.lastCustomIds=[...new Set(plan.steps.map(s=>s.id))];
+    save();
+    if(startNow)startPlayer(plan);else showPlan(plan);
   }
 
   function refreshPreview() {
@@ -880,6 +664,8 @@
     lastTick = performance.now();
     const button = $('#speak-pose');
     if (button) button.textContent = 'Replay guidance';
+    const status = $('#guidance-status');
+    if (status) status.textContent = '';
   }
 
   function guide(files, complete, hold = true) {
@@ -896,11 +682,13 @@
       const path = files.shift();
       const button = $('#speak-pose');
       button.textContent = path.startsWith('intros/') ? 'Skip welcome' : 'Stop voice';
+      const status = $('#guidance-status');
+      if (status && hold) status.textContent = path.startsWith('intros/') ? 'Welcome · hold starts afterwards' : 'Listening · hold starts afterwards';
       let done = false;
       function finish(failed) {
         if (done || run !== voiceRun) return;
         done = true;
-        if (failed) toast('Recording unavailable. Follow the on-screen cues.');
+        if (failed && !missingAudioNotice) { missingAudioNotice = true; toast('Some recordings are unavailable. Follow the on-screen cues.'); }
         next();
       }
       voicePlayer.onended = () => finish(false);
@@ -915,11 +703,21 @@
 
   function playPoseVoice(step, welcome = false) {
     const previous = playing.steps[playerIndex - 1];
-    const side = item => item?.cue?.match(/\b(left|right)\b/i)?.[1].toLowerCase();
+    const side = item => item?.side || item?.cue?.match(/\b(left|right)\b/i)?.[1].toLowerCase();
     const switching = previous?.id === step.id && side(previous) && side(step)
       && side(previous) !== side(step);
     const tracks = welcome ? ['intros/welcome'] : [];
-    tracks.push(switching ? 'transitions/change-sides' : 'poses/' + encodeURIComponent(step.id));
+    const poseTrack='poses/' + encodeURIComponent(poseById.get(step.id)?.audioFile || step.id);
+    // Flow changes must announce the side and then guide the FIRST pose of
+    // the mirrored chain, not substitute a generic change-sides clip for it.
+    if(step.flowBlock){
+      if(step.flowEdge==='start'||step.flowEdge==='switch'){
+        const clip=step.flowEdge==='start'?'flow-right':'flow-left';
+        if(verifiedFlowGuidance.has(clip)) tracks.push('transitions/'+clip);
+        else if(step.flowEdge==='switch') tracks.push('transitions/change-sides');
+      }
+      tracks.push(poseTrack);
+    }else tracks.push(switching ? 'transitions/change-sides' : poseTrack);
     guide(tracks);
   }
 
@@ -1003,6 +801,7 @@
 
     refreshMoonReflection();
     playing = plan;
+    missingAudioNotice = false;
     practiceIntention = $('#daily-intention-text')?.textContent.trim() || '';
     playerIndex = 0;
 
@@ -1049,6 +848,7 @@
 
       <div class="player-footer">
         <div class="timer" id="timer-display">${clock(step.seconds)}</div>
+        <p class="guidance-status" id="guidance-status" aria-live="polite"></p>
 
         <div class="player-up-next">
           <div class="player-up-next-copy">
@@ -1266,6 +1066,7 @@
   $('#voice-setting').onchange = event => {
     state.voice = event.target.checked;
     if (!state.voice) stopVoice();
+    else availableRecordings();
     save();
   };
   $('#motion-setting').onchange = event => {
@@ -1493,6 +1294,7 @@
   });
   setInterval(refreshMoonReflection, 60_000);
 
+  if (state.voice) availableRecordings();
   populateCurated();
   setMode('dynamic');
   syncSettings();
