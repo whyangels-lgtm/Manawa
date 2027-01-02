@@ -527,7 +527,7 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 }
 /* MANAWA — navigation artwork */
 .nav-glyph.nav-today    { --nav-icon: url("icons/nav-today.svg"); }
-.nav-glyph.nav-practice { --nav-icon: url("icons/nav-practice.svg"); }
+.nav-glyph.nav-practice { --nav-icon: url("icons/nav-practice.svg?v=28"); }
 .nav-glyph.nav-library  { --nav-icon: url("icons/nav-library.svg"); }
 .nav-glyph.nav-saved    { --nav-icon: url("icons/nav-saved.svg"); }
 .nav-glyph.nav-settings { --nav-icon: url("icons/nav-settings.svg"); }

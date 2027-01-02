@@ -156,7 +156,7 @@ const TRACKS = [
   "./audio/transitions/change-sides.mp3",
   "./audio/transitions/release.mp3"
 ];
-const CACHE_NAME = 'manawa-png-only-v27';
+const CACHE_NAME = 'manawa-png-only-v28';
 
 const CORE = [
   './',
@@ -173,6 +173,7 @@ const CORE = [
   './icons/icon-512.png',
   './icons/nav-today.svg',
   './icons/nav-practice.svg',
+  './icons/nav-practice.svg?v=28',
   './icons/nav-library.svg',
   './icons/nav-saved.svg',
   './icons/nav-settings.svg',
