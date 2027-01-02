@@ -210,7 +210,7 @@ const TRACKS = [
   "./audio/transitions/flow-right.mp3",
   "./audio/transitions/flow-left.mp3"
 ];
-const CACHE_NAME = 'manawa-png-only-v35';
+const CACHE_NAME = 'manawa-png-only-v36';
 
 const POSE_ART = [
   "./poses/mountain-pose.png",

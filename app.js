@@ -13,6 +13,8 @@
   const durations = [5, 10, 15, 20, 30, 45, 60];
   const feelings = ['grounded', 'energised', 'stiff', 'tender', 'unsettled', 'sleepy'];
   const intensities = ['gentle', 'steady'];
+  const themeColours = Object.freeze({original:'#F3EFE6',contemporary:'#f6f7f5','soft-yoga':'#fbf5f0','earth-soul':'#f1e8d9','midnight-ritual':'#24232a','coastal-calm':'#f2f6f3'});
+  const themes = Object.keys(themeColours);
   const defaults = {
     feeling: 'grounded',
     duration: 15,
@@ -22,6 +24,7 @@
     guided: false,
     reduceMotion: false,
     showRitual: true,
+    theme: 'original',
     favourites: [],
     excluded: [],
     history: [],
@@ -54,6 +57,7 @@
     next.intensity = intensities.includes(next.intensity) ? next.intensity : 'steady';
     next.feeling = feelings.includes(next.feeling) ? next.feeling : 'grounded';
     next.guided = next.guided === true;
+    next.theme = themes.includes(next.theme) ? next.theme : 'original';
     return next;
   }
 
@@ -1069,7 +1073,21 @@
   if (!todayPicker.querySelector('option[value="60"]')) todayPicker.append(new Option('60 minutes', '60'));
   $('#practice-intensity').querySelector('option[value="strong"]')?.remove();
 
+  // Restore the six-theme preference using the original manawa-state.theme
+  // key. Existing choices and backups are retained, without a data reset.
+  function applyTheme() {
+    const theme = themes.includes(state.theme) ? state.theme : 'original';
+    document.documentElement.dataset.theme = theme;
+    $('meta[name="theme-color"]')?.setAttribute('content', themeColours[theme]);
+    $$('[data-theme-choice]').forEach(button => {
+      const selected = button.dataset.themeChoice === theme;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+
   function syncSettings() {
+    applyTheme();
     for (const id of pickerIds) $(`#${id}`).value = String(state.duration);
     $('#practice-intensity').value = state.intensity;
     $('#voice-setting').checked = !!state.voice;
@@ -1116,6 +1134,16 @@
       syncSettings();
       save();
       refreshPreview();
+    };
+  });
+
+  $$('[data-theme-choice]').forEach(button => {
+    button.onclick = () => {
+      const theme = button.dataset.themeChoice;
+      if (!themes.includes(theme)) return;
+      state.theme = theme;
+      applyTheme();
+      if (save()) toast(`${button.querySelector('strong').textContent} style selected`);
     };
   });
 

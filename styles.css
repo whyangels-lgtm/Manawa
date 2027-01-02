@@ -1202,3 +1202,47 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
   --pose-halo-color: var(--pose-orbit,#efd19a);
   --pose-halo-opacity: .58;
 }
+
+/* MANAWA v36 — keep v35's measured fit, but leave a little more breathing
+   room around the large illustration. Library thumbnails stay unchanged. */
+:is(#pose-dialog,#player-dialog) .pose-art > .pose-art-fit {
+  transform: scale(.90);
+  transform-origin: center;
+}
+/* Match the existing theme-specific thumbnail colours in the detail/player
+   stage as well. Earlier hardcoded important rules overrode these colours. */
+:root[data-theme="soft-yoga"] { --pose-stage:#f0e2eb; --pose-orbit:#d8c8e8; }
+:root[data-theme="earth-soul"] { --pose-stage:#e7d7bd; --pose-orbit:#c98e68; }
+:root[data-theme="coastal-calm"] { --pose-stage:#d5e9e5; --pose-orbit:#a5cec7; }
+:is(#pose-dialog,#player-dialog) .pose-art {
+  background: var(--pose-stage,#e8ddce) !important;
+}
+/* Midnight readability: existing dark palette, fewer inherited light cards
+   or dark-on-dark labels. No changes to Original or other theme designs. */
+:root[data-theme="midnight-ritual"] { --secondary-ink:var(--muted); }
+:root[data-theme="midnight-ritual"] :is(.choice,.filter,.nav-item) { color:var(--muted); }
+:root[data-theme="midnight-ritual"] :is(.choice.selected,.filter.active,.nav-item.active) {
+  color:#fff; background:#67566f; border-color:#88758e;
+}
+:root[data-theme="midnight-ritual"] .nav-item.active .nav-glyph { color:#fff; }
+:root[data-theme="midnight-ritual"] :is(.practice-mode,.curated-practice) {
+  color:var(--ink); background:var(--paper); border-color:var(--line);
+}
+:root[data-theme="midnight-ritual"] .practice-mode.selected {
+  color:var(--ink); background:#49404e; border-color:#a99ab3;
+}
+:root[data-theme="midnight-ritual"] :is(.practice-mode,.curated-practice) small { color:var(--muted); }
+:root[data-theme="midnight-ritual"] .sequence-card {
+  background:linear-gradient(120deg,#49404e,#35313c); border-color:var(--line);
+}
+:root[data-theme="midnight-ritual"] .sequence-card p { color:var(--muted); }
+:root[data-theme="midnight-ritual"] .sequence-card small { color:var(--clay); }
+:root[data-theme="midnight-ritual"] .sequence-symbol { background:#302d36; color:var(--gold); }
+:root[data-theme="midnight-ritual"] .search-wrap input {
+  color:var(--ink); background:var(--paper); border-color:var(--line);
+}
+:root[data-theme="midnight-ritual"] .search-wrap input::placeholder { color:var(--muted); }
+:root[data-theme="midnight-ritual"] .safety-note { background:#39343e; color:var(--ink); }
+:root[data-theme="midnight-ritual"] #pose-dialog #detail-fav { color:var(--sage-dark); }
+:root[data-theme="midnight-ritual"] #pose-dialog #detail-exclude { color:var(--muted); }
+:root[data-theme="midnight-ritual"] #player-dialog .text-btn { color:var(--sage-dark); }
