@@ -210,7 +210,7 @@ const TRACKS = [
   "./audio/transitions/flow-right.mp3",
   "./audio/transitions/flow-left.mp3"
 ];
-const CACHE_NAME = 'manawa-png-only-v36';
+const CACHE_NAME = 'manawa-png-only-v37';
 
 const POSE_ART = [
   "./poses/mountain-pose.png",
@@ -429,6 +429,10 @@ const CORE = [
   './data/maramataka.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/icon-192.png?v=37',
+  './icons/icon-512.png?v=37',
+  './icons/icon-maskable-512.png?v=37',
   './icons/nav-today.svg',
   './icons/nav-practice.svg',
   './icons/nav-practice.svg?v=28',
