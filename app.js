@@ -470,7 +470,7 @@
       <p>${html(plan.description)}</p>
       <p><strong>${cueTime(plan.seconds)}</strong> at the suggested pace · ${plan.steps.length} steps</p>
       ${timingNote}
-      <p>Choose Self-paced or Guided in the player. Final rest always waits for Finish.</p>
+      <p>Choose Self-paced or Guided in the player. Spoken setup guidance adds time to the suggested practice duration. Final rest always waits for Finish.</p>
       <details class="sequence-details">
         <summary>View the full sequence <span>${plan.steps.length} steps</span></summary>
         <ol class="sequence-asana-list">${plan.steps.map(step => `
@@ -918,7 +918,7 @@
       reminderPlayed = true;
       guide([playerIndex % 2 ? 'encouragement/soften' : 'breathing/easy-breath'], null, false);
     }
-    if (paused || leftMs > 0) return;
+    if (paused || narrating || leftMs > 0) return;
 
     const isFinalStep = playerIndex === playing.steps.length - 1;
 
@@ -1069,6 +1069,7 @@
       const button = $('#pause-timer');
       if (button.disabled) return;
       paused = !paused;
+      lastTick = performance.now();
       if (voicePlayer.hasAttribute('src')) {
         if (paused) voicePlayer.pause();
         else {
