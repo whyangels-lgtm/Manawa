@@ -47,13 +47,39 @@
   add('supine',0,false,['blocks'],90,'supported-bridge');
   add('supine',1,false,[],60,'supine-marching bridge-pose');
   add('supine',0,false,[],300,'savasana');
+
+  // v33: visually checked mat-based additions and restored poses.
+  add("kneeling",0,false,["bolster"],150,"supported-child-s-pose");
+  add("standing",0,true,[],65,"standing-prayer-twist");
+  add("standing",1,true,[],40,"revolved-chair-preparation");
+  add("standing",0,true,[],75,"standing-calf-stretch");
+  add("standing",1,true,[],40,"standing-knee-hug-balance");
+  add("kneeling",1,false,[],35,"knees-down-high-plank");
+  add("kneeling",1,false,[],35,"dolphin-preparation");
+  add("kneeling",1,true,["blocks"],55,"low-lunge-twist-preparation");
+  add("kneeling",0,false,[],35,"kneeling-toe-stretch");
+  add("kneeling",0,false,[],90,"extended-puppy-mat");
+  add("seated",0,true,[],65,"seated-neck-release-mat");
+  add("seated",0,true,[],85,"bharadvaja-twist");
+  add("seated",0,true,[],100,"deer-pose");
+  add("seated",0,true,[],90,"seated-figure-four-mat");
+  add("seated",0,false,[],110,"butterfly-forward-fold");
+  add("seated",0,true,[],80,"revolved-head-to-knee-preparation");
+  add("seated",0,true,[],80,"seated-wide-leg-side-bend");
+  add("supine",0,false,[],150,"reclined-butterfly-mat");
+  add("supine",0,true,[],120,"supine-twist-mat");
+  add("supine",0,true,[],100,"half-happy-baby");
+  add("supine",0,true,["strap"],90,"reclined-strap-side-stretch");
+  add("supine",1,false,[],40,"dead-bug-preparation");
+  add("seated",0,true,["bolster"],150,"supported-belly-twist");
+  add("side",0,true,["strap"],65,"side-lying-quad-strap");
   const byId=new Map(defs.map(d=>[d.id,d]));
   // Only these compatible, ordered chains are repeated side-by-side. Balance
   // poses, independent mobility exercises and cooling holds remain separate.
   const flowChains=[
     {key:'warrior-chain',position:'standing',ids:['warrior-ii','reverse-warrior','extended-side-angle','triangle-pose'],
       reset:'Ease out, straighten the knees, return your feet to a stable neutral stance, then set up the opposite side.'},
-    {key:'lunge-chain',position:'kneeling',ids:['low-lunge','low-lunge-side-reach','half-split'],
+    {key:'lunge-chain',position:'kneeling',ids:['low-lunge','low-lunge-side-reach','low-lunge-twist-preparation','half-split'],
       reset:'Bring your hands to the mat, gently return to hands and knees, then bring the other foot forward.'}
   ];
   const flowMembers=new Set(flowChains.flatMap(c=>c.ids));
@@ -65,12 +91,12 @@
   };
   // Selection within each position follows this intentional progression.
   const order={
-    standing:'mountain-pose mountain-with-overhead-reach standing-arm-circles standing-shoulder-stretch standing-triceps-stretch standing-chest-opener standing-side-to-side-reach standing-side-stretch standing-crescent-side-bend standing-hip-circles wide-stance-sway standing-hip-hinge star-pose chair-pose goddess-pose skandasana-preparation warrior-i crescent-lunge warrior-ii reverse-warrior extended-side-angle triangle-pose triangle-hand-on-hip revolved-lunge-preparation humble-warrior-preparation tree-pose warrior-iii-preparation pyramid-pose wide-leg-forward-fold supported-squat supported-garland-squat standing-forward-fold half-lift',
-    kneeling:'high-kneeling kneeling-seat hero-pose-supported kneeling-chest-opener tabletop-pose cat-cow tabletop-rock-back downward-facing-dog bird-dog kneeling-open-twist thread-the-needle forearm-tabletop knees-down-plank forearm-plank-preparation kneeling-side-plank low-lunge low-lunge-hands-on-thigh low-lunge-side-reach half-split lizard-pose-preparation gate-pose supported-pigeon-preparation puppy-pose puppy-prayer-variation side-child-s-pose wide-knee-child-s-pose supported-child-s-pose child-s-pose',
+    standing:'mountain-pose mountain-with-overhead-reach standing-arm-circles standing-shoulder-stretch standing-triceps-stretch standing-chest-opener standing-prayer-twist standing-side-to-side-reach standing-side-stretch standing-crescent-side-bend standing-hip-circles wide-stance-sway standing-hip-hinge standing-calf-stretch star-pose chair-pose revolved-chair-preparation goddess-pose skandasana-preparation warrior-i crescent-lunge warrior-ii reverse-warrior extended-side-angle triangle-pose triangle-hand-on-hip revolved-lunge-preparation humble-warrior-preparation tree-pose standing-knee-hug-balance warrior-iii-preparation pyramid-pose wide-leg-forward-fold supported-squat supported-garland-squat standing-forward-fold half-lift',
+    kneeling:'high-kneeling kneeling-seat kneeling-toe-stretch hero-pose-supported kneeling-chest-opener tabletop-pose cat-cow tabletop-rock-back downward-facing-dog dolphin-preparation bird-dog kneeling-open-twist thread-the-needle forearm-tabletop knees-down-plank knees-down-high-plank forearm-plank-preparation kneeling-side-plank low-lunge low-lunge-hands-on-thigh low-lunge-side-reach low-lunge-twist-preparation half-split lizard-pose-preparation gate-pose supported-pigeon-preparation puppy-pose extended-puppy-mat puppy-prayer-variation side-child-s-pose wide-knee-child-s-pose supported-child-s-pose child-s-pose',
     prone:'crocodile-rest sphinx-pose sphinx-with-bolster cobra-pose prone-shoulder-extension locust-preparation gentle-locust prone-bent-knee-leg-lift prone-quad-stretch half-frog-rest prone-savasana',
-    seated:'easy-seat seated-meditation-with-support shoulder-rolls seated-wrist-circles wrist-flexor-stretch seated-cat-cow seated-side-bend seated-twist bharadvaja-twist marichi-twist-preparation seated-cow-face-arms-preparation seated-knees-hug boat-preparation reverse-tabletop staff-pose seated-half-butterfly head-to-knee-pose bound-angle seated-wide-angle seated-wide-leg-fold seated-forward-fold seated-cross-leg-fold',
-    side:'side-lying-clam side-lying-leg-lift side-lying-twist supported-side-bend-on-bolster side-lying-rest seated-side-lying-rest side-lying-savasana',
-    supine:'constructive-rest pelvic-tilts windshield-wipers supine-marching bridge-pose supported-bridge knee-to-chest supported-knee-hug both-knees-to-chest reclined-figure-four supine-hamstring-stretch reclined-hand-to-big-toe happy-baby-variation reclined-crescent crossed-ankle-twist supine-twist supported-supine-twist reclined-butterfly-mat reclined-bound-angle reclined-butterfly-with-support reclined-cactus-arms reclined-chest-opener supported-fish constructive-rest-with-breath calves-on-bolster supported-corpse-pose-with-eye-pillow supported-savasana-with-bolster savasana'
+    seated:'easy-seat seated-meditation-with-support shoulder-rolls seated-neck-release-mat seated-wrist-circles wrist-flexor-stretch seated-cat-cow seated-side-bend seated-twist bharadvaja-twist marichi-twist-preparation seated-cow-face-arms-preparation seated-knees-hug seated-figure-four-mat boat-preparation reverse-tabletop staff-pose deer-pose seated-half-butterfly head-to-knee-pose revolved-head-to-knee-preparation bound-angle butterfly-forward-fold seated-wide-angle seated-wide-leg-side-bend seated-wide-leg-fold seated-forward-fold seated-cross-leg-fold supported-belly-twist',
+    side:'side-lying-clam side-lying-leg-lift side-lying-quad-strap side-lying-twist supported-side-bend-on-bolster side-lying-rest seated-side-lying-rest side-lying-savasana',
+    supine:'constructive-rest pelvic-tilts windshield-wipers supine-marching dead-bug-preparation bridge-pose supported-bridge knee-to-chest supported-knee-hug both-knees-to-chest reclined-figure-four supine-hamstring-stretch reclined-hand-to-big-toe reclined-strap-side-stretch happy-baby-variation half-happy-baby reclined-crescent crossed-ankle-twist supine-twist supine-twist-mat supported-supine-twist reclined-butterfly-mat reclined-bound-angle reclined-butterfly-with-support reclined-cactus-arms reclined-chest-opener supported-fish constructive-rest-with-breath calves-on-bolster supported-corpse-pose-with-eye-pillow supported-savasana-with-bolster savasana'
   };
   const positionCue = {
     'standing>kneeling':'Soften your knees, hinge forward and lower one knee at a time onto the mat, using your hands for support.',
@@ -99,19 +125,26 @@
     'kneeling-seat hero-pose-supported',
     'low-lunge low-lunge-hands-on-thigh',
     'child-s-pose supported-child-s-pose wide-knee-child-s-pose',
-    'puppy-pose puppy-prayer-variation',
+    'puppy-pose puppy-prayer-variation extended-puppy-mat',
     'sphinx-pose sphinx-with-bolster cobra-pose',
     'locust-preparation gentle-locust prone-shoulder-extension',
     'side-lying-rest seated-side-lying-rest side-lying-savasana',
-    'seated-wide-angle seated-wide-leg-fold',
-    'seated-half-butterfly head-to-knee-pose',
+    'seated-wide-angle seated-wide-leg-fold seated-wide-leg-side-bend',
+    'seated-half-butterfly head-to-knee-pose revolved-head-to-knee-preparation',
     'seated-twist bharadvaja-twist marichi-twist-preparation',
     'constructive-rest constructive-rest-with-breath',
     'knee-to-chest supported-knee-hug',
-    'supine-hamstring-stretch reclined-hand-to-big-toe',
-    'supine-twist supported-supine-twist crossed-ankle-twist',
+    'supine-hamstring-stretch reclined-hand-to-big-toe reclined-strap-side-stretch',
+    'supine-twist supported-supine-twist crossed-ankle-twist supine-twist-mat',
     'reclined-bound-angle reclined-butterfly-with-support reclined-butterfly-mat',
     'savasana supported-savasana-with-bolster supported-corpse-pose-with-eye-pillow calves-on-bolster',
+    'bound-angle butterfly-forward-fold',
+    'happy-baby-variation half-happy-baby',
+    'reclined-figure-four seated-figure-four-mat',
+    'prone-quad-stretch side-lying-quad-strap',
+    'forearm-plank-preparation knees-down-high-plank',
+    'supine-marching dead-bug-preparation',
+    'standing-prayer-twist revolved-chair-preparation',
     'bridge-pose supported-bridge'
   ];
   const alias=new Map();aliases.forEach((s,i)=>s.split(' ').forEach(id=>alias.set(id,'family-'+i)));
