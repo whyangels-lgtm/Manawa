@@ -90,7 +90,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Illustration does not show the required bolster; plain Child’s Pose replaces this in new practices."
   },
   {
     "id": "cat-cow",
@@ -193,7 +195,7 @@ window.MANAWA_POSES = [
     "summary": "A broad, steady standing shape.",
     "steps": "Step feet wide, turn front toes out, bend the front knee within a comfortable range, and extend arms at shoulder height.",
     "modification": "Use a shorter stance, soften the front knee, and practise beside a wall.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "MANAWA yoga illustration of Warrior II",
     "illustration": "poses/warrior-ii.png",
     "illustrationStyle": "MANAWA warm cream and ochre editorial line illustration",
@@ -201,7 +203,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Use a shorter stance, soften the front knee, and practise beside a wall.",
     "illustrationReview": "filename and pose name matched; visual anatomy still requires yoga-teacher review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Use a shorter stance, soften the front knee, and practise beside a wall.",
@@ -276,7 +278,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "reclined-bound-angle",
@@ -441,7 +445,7 @@ window.MANAWA_POSES = [
     "summary": "A balance practice with options for support.",
     "steps": "Stand tall and place one foot at the ankle or lower leg, avoiding the knee. Use a wall if helpful.",
     "modification": "Keep toes on the floor as a kickstand and hold a chair.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "MANAWA yoga illustration of Tree Pose",
     "illustration": "poses/tree-pose.png",
     "illustrationStyle": "MANAWA warm cream and ochre editorial line illustration",
@@ -449,7 +453,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Keep toes on the floor as a kickstand and hold a chair.",
     "illustrationReview": "filename and pose name matched; visual anatomy still requires yoga-teacher review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Keep toes on the floor as a kickstand and hold a chair.",
@@ -562,10 +566,10 @@ window.MANAWA_POSES = [
     "name": "Chair Pose",
     "category": "standing",
     "categoryLabel": "Standing",
-    "summary": "A supported, adaptable standing strength shape.",
+    "summary": "Traditional standing Utkatasana — no chair required.",
     "steps": "Stand with feet hip-width, bend knees slightly and send hips back as if toward a chair.",
     "modification": "Practise sitting and standing from a real chair or keep the bend very small.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Chair Pose.",
     "illustration": "poses/chair-pose.png",
     "illustrationStyle": "MANAWA warm cream and ochre editorial line illustration",
@@ -573,7 +577,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Practise sitting and standing from a real chair or keep the bend very small.",
     "illustrationReview": "needs human yoga-instructor review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Practise sitting and standing from a real chair or keep the bend very small.",
@@ -658,7 +662,7 @@ window.MANAWA_POSES = [
     "summary": "A grounded stance with a gentle upward reach.",
     "steps": "Step feet apart, turn the back foot slightly in, bend front knee modestly and raise arms only as comfortable.",
     "modification": "Shorten stance, keep hands at hips, and hold a chair for balance.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Warrior I.",
     "illustration": "poses/warrior-i.png",
     "illustrationStyle": "MANAWA warm cream and ochre editorial line illustration",
@@ -666,7 +670,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Shorten stance, keep hands at hips, and hold a chair for balance.",
     "illustrationReview": "caption and depicted pose match catalogue pose name; alignment/anatomy still requires qualified yoga-teacher review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Shorten stance, keep hands at hips, and hold a chair for balance.",
@@ -689,7 +693,7 @@ window.MANAWA_POSES = [
     "summary": "A side-body opening from a supported lunge.",
     "steps": "From Warrior II, turn front palm up and reach gently overhead while keeping the front knee comfortable.",
     "modification": "Rest lower hand on thigh and keep upper hand at hip.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "MANAWA yoga illustration of Reverse Warrior",
     "illustration": "poses/reverse-warrior.png",
     "illustrationStyle": "MANAWA warm cream and ochre editorial line illustration",
@@ -697,7 +701,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Rest lower hand on thigh and keep upper hand at hip.",
     "illustrationReview": "Batch 5 visual reviewed; pose shape is a clear catalogue match; anatomical detail still merits yoga-teacher review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Rest lower hand on thigh and keep upper hand at hip.",
@@ -751,7 +755,7 @@ window.MANAWA_POSES = [
     "summary": "A simple standing reach through the side ribs.",
     "steps": "Stand comfortably and reach one arm overhead, leaning gently to the opposite side.",
     "modification": "Keep hand on hip and stay upright if balance is uncertain.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "MANAWA illustration of Standing Side Stretch",
     "illustration": "poses/standing-side-stretch.png",
     "illustrationStyle": "MANAWA editorial botanical line art",
@@ -759,7 +763,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Keep hand on hip and stay upright if balance is uncertain.",
     "illustrationReview": "pose name and visual form matched to catalogue; anatomy requires yoga-teacher review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Keep hand on hip and stay upright if balance is uncertain.",
@@ -834,7 +838,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "supported-squat",
@@ -842,9 +848,9 @@ window.MANAWA_POSES = [
     "category": "standing",
     "categoryLabel": "Standing",
     "summary": "A grounded squat with support for balance.",
-    "steps": "Stand with feet a little wider than hips and lower only as far as comfortable, holding a stable support.",
+    "steps": "Stand with feet comfortably wide and lower your hips towards a stable block, only as far as comfortable.",
     "modification": "Sit onto a chair or place a bolster beneath hips.",
-    "prop": "chair",
+    "prop": "blocks",
     "alt": "MANAWA illustration of Supported Squat",
     "illustration": "poses/supported-squat.png",
     "illustrationStyle": "MANAWA editorial botanical line art",
@@ -852,7 +858,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Sit onto a chair or place a bolster beneath hips.",
     "illustrationReview": "pose name and visual form matched to catalogue; anatomy requires yoga-teacher review",
     "propOptions": [
-      "chair"
+      "blocks"
     ],
     "effort": "steady",
     "accessibilityNote": "Sit onto a chair or place a bolster beneath hips.",
@@ -865,7 +871,8 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "audioFile": "supported-squat-mat"
   },
   {
     "id": "calf-stretch-at-wall",
@@ -896,7 +903,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "ankle-circles",
@@ -927,7 +936,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "seated-neck-release",
@@ -958,7 +969,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "shoulder-rolls",
@@ -968,15 +981,15 @@ window.MANAWA_POSES = [
     "summary": "A simple movement to ease shoulder tension.",
     "steps": "Sit or stand and slowly circle shoulders up, back and down, then reverse.",
     "modification": "Make the circles smaller or move one shoulder at a time.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Shoulder Rolls.",
     "illustration": "poses/shoulder-rolls.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
     "poseFamily": "seated",
     "accessibleVariation": "Make the circles smaller or move one shoulder at a time.",
-    "illustrationReview": "matched to mobility illustration sheet; exact movement and anatomical alignment still require yoga-teacher review",
+    "illustrationReview": "New matched mat illustration, visually reviewed; qualified yoga teacher review outstanding.",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "gentle",
     "accessibilityNote": "Make the circles smaller or move one shoulder at a time.",
@@ -1020,7 +1033,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "seated-twist",
@@ -1030,7 +1045,7 @@ window.MANAWA_POSES = [
     "summary": "A gentle upright rotation through the torso.",
     "steps": "Sit tall, place one hand behind you and the other on opposite thigh; turn softly from the ribs.",
     "modification": "Keep both hands on thighs and rotate only a little.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Seated Twist.",
     "illustration": "poses/seated-twist.png",
     "illustrationStyle": "MANAWA editorial botanical line art",
@@ -1038,7 +1053,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Keep both hands on thighs and rotate only a little.",
     "illustrationReview": "needs human yoga-instructor review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "gentle",
     "accessibilityNote": "Keep both hands on thighs and rotate only a little.",
@@ -1058,18 +1073,18 @@ window.MANAWA_POSES = [
     "name": "Seated Cat–Cow",
     "category": "seated",
     "categoryLabel": "Seated",
-    "summary": "A spine movement accessible from a chair.",
-    "steps": "Sit with feet grounded. Inhale to lift chest; exhale to round gently through the back.",
+    "summary": "Gentle spinal movement seated on the mat.",
+    "steps": "Sit cross-legged comfortably, hands resting on knees. Inhale to lift the chest; exhale to round gently through the back.",
     "modification": "Keep hands on thighs and use a smaller movement.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Seated Cat–Cow.",
     "illustration": "poses/seated-cat-cow.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
     "poseFamily": "seated",
     "accessibleVariation": "Keep hands on thighs and use a smaller movement.",
-    "illustrationReview": "matched to mobility illustration sheet; exact movement and anatomical alignment still require yoga-teacher review",
+    "illustrationReview": "New matched mat illustration, visually reviewed; qualified yoga teacher review outstanding.",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "gentle",
     "accessibilityNote": "Keep hands on thighs and use a smaller movement.",
@@ -1082,7 +1097,8 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "audioFile": "seated-cat-cow-mat"
   },
   {
     "id": "seated-forward-reach",
@@ -1113,7 +1129,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "seated-wide-leg-fold",
@@ -1185,15 +1203,15 @@ window.MANAWA_POSES = [
     "summary": "A one-sided seated fold with an easy range.",
     "steps": "Extend one leg, bend the other knee comfortably and fold toward the extended leg.",
     "modification": "Bend the extended knee and rest hands on a chair or bolster.",
-    "prop": "strap",
+    "prop": "mat",
     "alt": "Original line illustration for Head-to-Knee Pose.",
     "illustration": "poses/head-to-knee-pose.png",
     "illustrationStyle": "MANAWA warm cream and ochre editorial line illustration",
-    "poseFamily": "reclined",
+    "poseFamily": "seated",
     "accessibleVariation": "Bend the extended knee and rest hands on a chair or bolster.",
-    "illustrationReview": "caption and depicted pose match catalogue pose name; alignment/anatomy still requires qualified yoga-teacher review",
+    "illustrationReview": "New matched mat illustration, visually reviewed; qualified yoga teacher review outstanding.",
     "propOptions": [
-      "strap"
+      "mat"
     ],
     "effort": "gentle",
     "accessibilityNote": "Bend the extended knee and rest hands on a chair or bolster.",
@@ -1268,7 +1286,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "seated-pigeon-variation",
@@ -1299,7 +1319,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "seated-hamstring-stretch",
@@ -1330,7 +1352,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "seated-wrist-circles",
@@ -1366,8 +1390,8 @@ window.MANAWA_POSES = [
   {
     "id": "wrist-flexor-stretch",
     "name": "Wrist Flexor Stretch",
-    "category": "floor",
-    "categoryLabel": "On the floor",
+    "category": "seated",
+    "categoryLabel": "Seated",
     "summary": "A gentle forearm stretch with adjustable pressure.",
     "steps": "Extend one arm, palm up, and use the other hand to ease fingers back slightly.",
     "modification": "Keep elbow bent and use very light pressure, or simply open and close hands.",
@@ -1375,9 +1399,9 @@ window.MANAWA_POSES = [
     "alt": "Original line illustration for Wrist Flexor Stretch.",
     "illustration": "poses/wrist-flexor-stretch.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
-    "poseFamily": "kneeling",
+    "poseFamily": "seated",
     "accessibleVariation": "Keep elbow bent and use very light pressure, or simply open and close hands.",
-    "illustrationReview": "matched to mobility illustration sheet; exact movement and anatomical alignment still require yoga-teacher review",
+    "illustrationReview": "New matched mat illustration, visually reviewed; qualified yoga teacher review outstanding.",
     "propOptions": [
       "mat"
     ],
@@ -2105,7 +2129,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "constructive-rest",
@@ -2198,7 +2224,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "heel-raises",
@@ -2229,7 +2257,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "supported-side-lunge",
@@ -2260,7 +2290,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "goddess-pose",
@@ -2270,7 +2302,7 @@ window.MANAWA_POSES = [
     "summary": "A wide, grounded stance with gentle leg strength.",
     "steps": "Stand wide, turn toes slightly out and bend knees modestly, keeping torso upright.",
     "modification": "Use a chair behind you and keep the knee bend shallow.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "MANAWA yoga illustration of Goddess Pose",
     "illustration": "poses/goddess-pose.png",
     "illustrationStyle": "MANAWA warm cream and ochre editorial line illustration",
@@ -2278,7 +2310,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Use a chair behind you and keep the knee bend shallow.",
     "illustrationReview": "Batch 5 visual reviewed; pose shape is a clear catalogue match; anatomical detail still merits yoga-teacher review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Use a chair behind you and keep the knee bend shallow.",
@@ -2332,7 +2364,7 @@ window.MANAWA_POSES = [
     "summary": "A tall lunge with room to adjust balance.",
     "steps": "Step one foot back, bend front knee modestly and lift torso, using a wall or chair as needed.",
     "modification": "Lower back knee onto padding or keep hands on chair.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Crescent Lunge.",
     "illustration": "poses/crescent-lunge.png",
     "illustrationStyle": "MANAWA warm cream and ochre editorial line illustration",
@@ -2340,7 +2372,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Lower back knee onto padding or keep hands on chair.",
     "illustrationReview": "Batch 06 visual checked against pose catalogue; exact or close catalogue match; anatomy and Sanskrit still require qualified yoga-teacher review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Lower back knee onto padding or keep hands on chair.",
@@ -2384,7 +2416,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "pyramid-pose",
@@ -2477,7 +2511,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "standing-hip-circles",
@@ -2487,7 +2523,7 @@ window.MANAWA_POSES = [
     "summary": "A gentle mobility movement for the hips.",
     "steps": "Stand with hands on hips and draw small, comfortable circles through pelvis.",
     "modification": "Keep circles very small and hold a chair.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "MANAWA illustration of Standing Hip Circles",
     "illustration": "poses/standing-hip-circles.png",
     "illustrationStyle": "MANAWA editorial botanical line art",
@@ -2495,7 +2531,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Keep circles very small and hold a chair.",
     "illustrationReview": "pose name and visual form matched to catalogue; anatomy requires yoga-teacher review",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Keep circles very small and hold a chair.",
@@ -2539,7 +2575,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "wall-down-dog",
@@ -2570,7 +2608,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "wall-chest-opener",
@@ -2601,7 +2641,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "wall-calf-raise",
@@ -2632,7 +2674,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-supported-warrior-ii",
@@ -2663,7 +2707,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-supported-triangle",
@@ -2694,7 +2740,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-pose-at-wall",
@@ -2725,7 +2773,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "supported-half-moon-preparation",
@@ -2756,7 +2806,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "standing-quad-stretch-with-chair",
@@ -2787,7 +2839,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "standing-side-leg-lift",
@@ -2818,7 +2872,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "standing-back-leg-reach",
@@ -2849,7 +2905,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "seated-chair-twist",
@@ -2880,7 +2938,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-forward-fold",
@@ -2911,7 +2971,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-side-bend",
@@ -2942,7 +3004,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-eagle-arms",
@@ -2973,7 +3037,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-figure-four",
@@ -3004,7 +3070,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-seated-pigeon-fold",
@@ -3035,7 +3103,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-hamstring-extension",
@@ -3066,7 +3136,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-ankle-to-knee-mobility",
@@ -3097,7 +3169,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-seated-march",
@@ -3128,7 +3202,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-shoulder-opener",
@@ -3159,7 +3235,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-side-twist-reach",
@@ -3190,7 +3268,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-supported-forward-reach",
@@ -3221,7 +3301,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-seated-bound-angle",
@@ -3252,7 +3334,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-seated-cat-cow",
@@ -3283,7 +3367,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-seated-side-stretch",
@@ -3314,7 +3400,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-seated-wrist-stretch",
@@ -3345,7 +3433,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-seated-neck-turns",
@@ -3376,7 +3466,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "chair-seated-breath-posture",
@@ -3407,7 +3499,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "prone-shoulder-extension",
@@ -3593,7 +3687,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "half-split",
@@ -3779,7 +3875,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "down-dog-at-chair",
@@ -3810,7 +3908,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "standing-fold-at-chair",
@@ -3841,7 +3941,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "wide-stance-sway",
@@ -3851,7 +3953,7 @@ window.MANAWA_POSES = [
     "summary": "A gentle lateral weight shift in a broad stance.",
     "steps": "Stand with feet wide and knees soft; shift weight slowly side to side.",
     "modification": "Hold a chair and reduce the width of stance.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Wide Stance Sway.",
     "illustration": "poses/wide-stance-sway.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
@@ -3859,7 +3961,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Hold a chair and reduce the width of stance.",
     "illustrationReview": "matched to pose-specific panel in batch 19; review movement detail before instructional use",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Hold a chair and reduce the width of stance.",
@@ -3880,9 +3982,9 @@ window.MANAWA_POSES = [
     "category": "standing",
     "categoryLabel": "Standing",
     "summary": "A low squat variation with support and height options.",
-    "steps": "Hold a stable support and lower hips only as far as knees and ankles feel comfortable.",
+    "steps": "Take a comfortably wide stance and lower your hips towards a stable block. Keep chest comfortably upright and knees tracking toward toes.",
     "modification": "Sit on a chair or stack cushions beneath hips.",
-    "prop": "chair",
+    "prop": "blocks",
     "alt": "Original line illustration for Supported Garland Squat.",
     "illustration": "poses/supported-garland-squat.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
@@ -3890,7 +3992,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Sit on a chair or stack cushions beneath hips.",
     "illustrationReview": "matched to pose-specific panel in batch 19; review movement detail before instructional use",
     "propOptions": [
-      "chair"
+      "blocks"
     ],
     "effort": "steady",
     "accessibilityNote": "Sit on a chair or stack cushions beneath hips.",
@@ -3903,7 +4005,8 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "audioFile": "supported-garland-squat-mat"
   },
   {
     "id": "wall-supported-tree",
@@ -3934,7 +4037,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "mountain-with-overhead-reach",
@@ -4006,7 +4111,7 @@ window.MANAWA_POSES = [
     "summary": "A small shoulder mobility sequence.",
     "steps": "Stand or sit and make slow, comfortable circles with arms.",
     "modification": "Keep elbows bent and circles small.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Standing Arm Circles.",
     "illustration": "poses/standing-arm-circles.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
@@ -4014,7 +4119,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Keep elbows bent and circles small.",
     "illustrationReview": "matched to pose-specific panel in batch 19; review movement detail before instructional use",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Keep elbows bent and circles small.",
@@ -4058,7 +4163,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair-assisted mobility cue retired; retained for existing saved practices."
   },
   {
     "id": "standing-hip-hinge",
@@ -4068,7 +4175,7 @@ window.MANAWA_POSES = [
     "summary": "A simple hinge pattern to explore the back of the legs.",
     "steps": "Stand with knees soft, hands on hips and send hips back while keeping spine long.",
     "modification": "Place hands on a wall or chair and make a smaller hinge.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Standing Hip Hinge.",
     "illustration": "poses/standing-hip-hinge.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
@@ -4076,7 +4183,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Place hands on a wall or chair and make a smaller hinge.",
     "illustrationReview": "matched to pose-specific panel in batch 19; review movement detail before instructional use",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Place hands on a wall or chair and make a smaller hinge.",
@@ -4120,7 +4227,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "standing-prayer-twist",
@@ -4130,7 +4239,7 @@ window.MANAWA_POSES = [
     "summary": "A mild standing rotation with a stable base.",
     "steps": "Stand hip-width, hands at heart and rotate gently from ribs.",
     "modification": "Keep arms by sides and turn head and chest only slightly.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Standing Prayer Twist.",
     "illustration": "poses/standing-prayer-twist.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
@@ -4138,7 +4247,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Keep arms by sides and turn head and chest only slightly.",
     "illustrationReview": "matched to pose-specific panel in batch 19; review movement detail before instructional use",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Keep arms by sides and turn head and chest only slightly.",
@@ -4151,7 +4260,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Illustration and instruction mismatch; retained by ID for existing saved practices."
   },
   {
     "id": "standing-shoulder-stretch",
@@ -4161,7 +4272,7 @@ window.MANAWA_POSES = [
     "summary": "A gentle cross-body shoulder stretch.",
     "steps": "Bring one arm across chest and support it above elbow with other hand.",
     "modification": "Keep arm lower and reduce pressure.",
-    "prop": "chair",
+    "prop": "mat",
     "alt": "Original line illustration for Standing Shoulder Stretch.",
     "illustration": "poses/standing-shoulder-stretch.png",
     "illustrationStyle": "MANAWA warm cream, ochre and muted earthy editorial illustration",
@@ -4169,7 +4280,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Keep arm lower and reduce pressure.",
     "illustrationReview": "matched to pose-specific panel in batch 19; review movement detail before instructional use",
     "propOptions": [
-      "chair"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Keep arm lower and reduce pressure.",
@@ -4192,7 +4303,7 @@ window.MANAWA_POSES = [
     "summary": "A shoulder and upper-arm stretch with options.",
     "steps": "Raise one arm and bend elbow, resting hand near upper back if comfortable.",
     "modification": "Hold a strap between hands or keep hand on shoulder.",
-    "prop": "strap",
+    "prop": "mat",
     "alt": "Original line illustration for Standing Triceps Stretch.",
     "illustration": "poses/standing-triceps-stretch.png",
     "illustrationStyle": "MANAWA warm cream, ochre halo and detailed earthy editorial illustration",
@@ -4200,7 +4311,7 @@ window.MANAWA_POSES = [
     "accessibleVariation": "Hold a strap between hands or keep hand on shoulder.",
     "illustrationReview": "matched to restorative pose panel; review anatomy and prop placement before instructional use",
     "propOptions": [
-      "strap"
+      "mat"
     ],
     "effort": "steady",
     "accessibilityNote": "Hold a strap between hands or keep hand on shoulder.",
@@ -4461,7 +4572,9 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–5 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
   },
   {
     "id": "supported-side-bend-on-bolster",
@@ -4647,6 +4760,873 @@ window.MANAWA_POSES = [
     "recommendedHold": "3–6 relaxed breaths",
     "alignment": "Choose a range that feels steady and comfortable. Avoid forcing joints or holding tension; use support to make the shape feel sustainable.",
     "safety": "Come out of the pose if you feel sharp pain, numbness, dizziness or unusual discomfort. Adapt or skip the pose when it does not suit your body.",
-    "entryExit": "Move into and out of the position slowly, using your hands or available props for support."
+    "entryExit": "Move into and out of the position slowly, using your hands or available props for support.",
+    "archived": true,
+    "archiveReason": "Chair or wall variant retired from new practices; retained for existing saved and ready-made practices."
+  },
+  {
+    "id": "cobra-pose",
+    "name": "Cobra Pose",
+    "category": "floor",
+    "categoryLabel": "On the floor",
+    "summary": "Stay low or choose Sphinx Pose if more comfortable.",
+    "steps": "Lie on your front. Place palms below shoulders, keep elbows softly bent, and lift the chest a little using your back muscles. Keep hips and legs grounded.",
+    "modification": "Stay low or choose Sphinx Pose if more comfortable.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Cobra Pose",
+    "illustration": "poses/cobra-pose.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "prone",
+    "accessibleVariation": "Stay low or choose Sphinx Pose if more comfortable.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Stay low or choose Sphinx Pose if more comfortable.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Bhujangasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "boat-preparation",
+    "name": "Boat Pose Preparation",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Keep toes on the mat or hold behind the thighs.",
+    "steps": "Sit with knees bent and feet on the mat. Lift the chest, lean back slightly, then float one or both feet if steady. Reach hands forward.",
+    "modification": "Keep toes on the mat or hold behind the thighs.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Boat Pose Preparation",
+    "illustration": "poses/boat-preparation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "seated",
+    "accessibleVariation": "Keep toes on the mat or hold behind the thighs.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep toes on the mat or hold behind the thighs.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Navasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "reverse-tabletop",
+    "name": "Reverse Tabletop",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Keep hips low or skip if wrists or shoulders feel strained.",
+    "steps": "Sit with knees bent and feet flat. Place hands behind you and gently lift hips, keeping the neck long and looking forward.",
+    "modification": "Keep hips low or skip if wrists or shoulders feel strained.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Reverse Tabletop",
+    "illustration": "poses/reverse-tabletop.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "seated",
+    "accessibleVariation": "Keep hips low or skip if wrists or shoulders feel strained.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep hips low or skip if wrists or shoulders feel strained.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Ardha Purvottanasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "hero-pose-supported",
+    "name": "Supported Hero Pose",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Use a higher cushion or choose Easy Seat if the knees or ankles feel uncomfortable.",
+    "steps": "Kneel with a stable low block between your feet. Lower your hips onto the block only as far as comfortable and rest hands on thighs.",
+    "modification": "Use a higher cushion or choose Easy Seat if the knees or ankles feel uncomfortable.",
+    "prop": "blocks",
+    "alt": "MANAWA illustration of Supported Hero Pose",
+    "illustration": "poses/hero-pose-supported.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Use a higher cushion or choose Easy Seat if the knees or ankles feel uncomfortable.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "blocks"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Use a higher cushion or choose Easy Seat if the knees or ankles feel uncomfortable.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Virasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "kneeling-seat",
+    "name": "Kneeling Seat",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Place a folded blanket between thighs and calves or choose Easy Seat.",
+    "steps": "Kneel and sit back towards your heels, resting hands on thighs with a comfortably tall spine.",
+    "modification": "Place a folded blanket between thighs and calves or choose Easy Seat.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Kneeling Seat",
+    "illustration": "poses/kneeling-seat.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Place a folded blanket between thighs and calves or choose Easy Seat.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Place a folded blanket between thighs and calves or choose Easy Seat.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Vajrasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "kneeling-chest-opener",
+    "name": "Camel Pose Preparation",
+    "category": "floor",
+    "categoryLabel": "On the floor",
+    "summary": "Keep the neck neutral and make the movement very small.",
+    "steps": "Come to upright kneeling with hips over knees. Support your lower back with your hands and gently lift the chest without forcing a backbend.",
+    "modification": "Keep the neck neutral and make the movement very small.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Camel Pose Preparation",
+    "illustration": "poses/kneeling-chest-opener.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Keep the neck neutral and make the movement very small.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep the neck neutral and make the movement very small.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Ustrasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "child-s-pose",
+    "name": "Child’s Pose",
+    "category": "restorative",
+    "categoryLabel": "Restorative",
+    "summary": "Place a cushion under your head or chest, or skip kneeling if uncomfortable.",
+    "steps": "From hands and knees, ease hips toward heels, walk hands forward and lower your forehead only as far as comfortable.",
+    "modification": "Place a cushion under your head or chest, or skip kneeling if uncomfortable.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Child’s Pose",
+    "illustration": "poses/child-s-pose.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Place a cushion under your head or chest, or skip kneeling if uncomfortable.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Place a cushion under your head or chest, or skip kneeling if uncomfortable.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Balasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "kneeling-side-plank",
+    "name": "Kneeling Side Plank",
+    "category": "floor",
+    "categoryLabel": "On the floor",
+    "summary": "Keep the upper hand on your hip or keep both knees grounded.",
+    "steps": "From hands and knees, turn to one side with the lower knee and hand grounded. Extend the upper leg and reach the upper arm only if steady.",
+    "modification": "Keep the upper hand on your hip or keep both knees grounded.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Kneeling Side Plank",
+    "illustration": "poses/kneeling-side-plank.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Keep the upper hand on your hip or keep both knees grounded.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep the upper hand on your hip or keep both knees grounded.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Vasisthasana variation",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "half-frog-rest",
+    "name": "Prone Half Frog Rest",
+    "category": "restorative",
+    "categoryLabel": "Restorative",
+    "summary": "Keep the knee low and close to the body, or rest with both legs straight.",
+    "steps": "Lie on your front and rest your forehead on your hands. Slide one bent knee gently out to the side, keeping the other leg long.",
+    "modification": "Keep the knee low and close to the body, or rest with both legs straight.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Prone Half Frog Rest",
+    "illustration": "poses/half-frog-rest.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "prone",
+    "accessibleVariation": "Keep the knee low and close to the body, or rest with both legs straight.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Keep the knee low and close to the body, or rest with both legs straight.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "seated-wide-angle",
+    "name": "Wide-Angle Seat",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Reduce the width of the legs or sit on a folded blanket.",
+    "steps": "Sit with legs comfortably wide, knees soft and hands on the mat in front. Stay upright and breathe steadily.",
+    "modification": "Reduce the width of the legs or sit on a folded blanket.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Wide-Angle Seat",
+    "illustration": "poses/seated-wide-angle.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "seated",
+    "accessibleVariation": "Reduce the width of the legs or sit on a folded blanket.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Reduce the width of the legs or sit on a folded blanket.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Upavistha Konasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "seated-half-butterfly",
+    "name": "Half Butterfly Seat",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Support the bent knee and keep the extended knee soft.",
+    "steps": "Sit with one leg extended and the other knee bent out, with its foot resting near the opposite inner thigh. Lengthen your spine without forcing the bent knee.",
+    "modification": "Support the bent knee and keep the extended knee soft.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Half Butterfly Seat",
+    "illustration": "poses/seated-half-butterfly.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "seated",
+    "accessibleVariation": "Support the bent knee and keep the extended knee soft.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Support the bent knee and keep the extended knee soft.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "seated-knees-hug",
+    "name": "Seated Knee Hug",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Place hands behind thighs instead of wrapping around the knees.",
+    "steps": "Sit with both knees bent and feet flat. Rest your hands around your shins and gently lift your chest.",
+    "modification": "Place hands behind thighs instead of wrapping around the knees.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Seated Knee Hug",
+    "illustration": "poses/seated-knees-hug.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "seated",
+    "accessibleVariation": "Place hands behind thighs instead of wrapping around the knees.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Place hands behind thighs instead of wrapping around the knees.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "warrior-iii-preparation",
+    "name": "Warrior III Preparation",
+    "category": "standing",
+    "categoryLabel": "Standing",
+    "summary": "Stay more upright, keep the back toes grounded and use support if needed.",
+    "steps": "Stand with one foot slightly behind. Keep back toes on the mat and hinge forward a little with hands on hips and a long spine.",
+    "modification": "Stay more upright, keep the back toes grounded and use support if needed.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Warrior III Preparation",
+    "illustration": "poses/warrior-iii-preparation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "standing",
+    "accessibleVariation": "Stay more upright, keep the back toes grounded and use support if needed.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Stay more upright, keep the back toes grounded and use support if needed.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Virabhadrasana III",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "skandasana-preparation",
+    "name": "Side Lunge Preparation",
+    "category": "standing",
+    "categoryLabel": "Standing",
+    "summary": "Keep the movement shallow and avoid forcing either knee.",
+    "steps": "Take a wide stance, turn the toes comfortably out, and shift your hips toward one softly bending knee. Keep the other leg long and hands at heart.",
+    "modification": "Keep the movement shallow and avoid forcing either knee.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Side Lunge Preparation",
+    "illustration": "poses/skandasana-preparation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "standing",
+    "accessibleVariation": "Keep the movement shallow and avoid forcing either knee.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep the movement shallow and avoid forcing either knee.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Skandasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "triangle-hand-on-hip",
+    "name": "Triangle with Hand on Hip",
+    "category": "standing",
+    "categoryLabel": "Standing",
+    "summary": "Keep both knees soft, shorten the stance and avoid pressing on the knee.",
+    "steps": "Stand wide with one foot turned out. Reach gently toward that leg and rest the lower hand lightly on the thigh. Place the upper hand on the hip and keep the chest open.",
+    "modification": "Keep both knees soft, shorten the stance and avoid pressing on the knee.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Triangle with Hand on Hip",
+    "illustration": "poses/triangle-hand-on-hip.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "standing",
+    "accessibleVariation": "Keep both knees soft, shorten the stance and avoid pressing on the knee.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep both knees soft, shorten the stance and avoid pressing on the knee.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Trikonasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "humble-warrior-preparation",
+    "name": "Humble Warrior Preparation",
+    "category": "standing",
+    "categoryLabel": "Standing",
+    "summary": "Keep hands on hips if clasping the hands strains your shoulders.",
+    "steps": "Take a short Warrior I stance with front knee soft. Hold hands lightly behind the back and tip forward only a little from the hips.",
+    "modification": "Keep hands on hips if clasping the hands strains your shoulders.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Humble Warrior Preparation",
+    "illustration": "poses/humble-warrior-preparation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "standing",
+    "accessibleVariation": "Keep hands on hips if clasping the hands strains your shoulders.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep hands on hips if clasping the hands strains your shoulders.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Baddha Virabhadrasana variation",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "puppy-prayer-variation",
+    "name": "Prayer Puppy Pose",
+    "category": "floor",
+    "categoryLabel": "On the floor",
+    "summary": "Keep hands down on the mat or choose supported Child’s Pose.",
+    "steps": "From hands and knees, lower forearms in front with hips above knees. Bring palms together and gently lower the chest only within a comfortable range.",
+    "modification": "Keep hands down on the mat or choose supported Child’s Pose.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Prayer Puppy Pose",
+    "illustration": "poses/puppy-prayer-variation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Keep hands down on the mat or choose supported Child’s Pose.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep hands down on the mat or choose supported Child’s Pose.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Uttana Shishosana variation",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "high-kneeling",
+    "name": "High Kneeling",
+    "category": "floor",
+    "categoryLabel": "On the floor",
+    "summary": "Pad knees with a blanket or choose a comfortable seat.",
+    "steps": "Kneel upright with thighs vertical, hands resting at heart or on hips. Let your shoulders soften and keep your spine comfortably tall.",
+    "modification": "Pad knees with a blanket or choose a comfortable seat.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of High Kneeling",
+    "illustration": "poses/high-kneeling.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Pad knees with a blanket or choose a comfortable seat.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Pad knees with a blanket or choose a comfortable seat.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "forearm-plank-preparation",
+    "name": "Knees-Down Forearm Plank",
+    "category": "floor",
+    "categoryLabel": "On the floor",
+    "summary": "Keep knees closer under hips or choose forearm tabletop.",
+    "steps": "Rest forearms and knees on the mat. Walk knees back a little until the body forms a comfortable long line from shoulders to knees. Keep breathing.",
+    "modification": "Keep knees closer under hips or choose forearm tabletop.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Knees-Down Forearm Plank",
+    "illustration": "poses/forearm-plank-preparation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Keep knees closer under hips or choose forearm tabletop.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Keep knees closer under hips or choose forearm tabletop.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Phalakasana variation",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "calves-on-bolster",
+    "name": "Calves-on-Bolster Rest",
+    "category": "restorative",
+    "categoryLabel": "Restorative",
+    "summary": "Adjust support height until your back is comfortable.",
+    "steps": "Lie on your back and settle both calves onto a stable low bolster, letting the knees soften and arms rest beside you.",
+    "modification": "Adjust support height until your back is comfortable.",
+    "prop": "bolster",
+    "alt": "MANAWA illustration of Calves-on-Bolster Rest",
+    "illustration": "poses/calves-on-bolster.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "reclined",
+    "accessibleVariation": "Adjust support height until your back is comfortable.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "bolster"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Adjust support height until your back is comfortable.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "reclined-cactus-arms",
+    "name": "Reclined Cactus Arms",
+    "category": "restorative",
+    "categoryLabel": "Restorative",
+    "summary": "Rest arms lower and closer to the body if shoulders feel tight.",
+    "steps": "Lie on your back with knees bent and feet flat. Bend elbows out to the sides, palms up, keeping shoulders easy.",
+    "modification": "Rest arms lower and closer to the body if shoulders feel tight.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Reclined Cactus Arms",
+    "illustration": "poses/reclined-cactus-arms.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "reclined",
+    "accessibleVariation": "Rest arms lower and closer to the body if shoulders feel tight.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Rest arms lower and closer to the body if shoulders feel tight.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "kneeling-open-twist",
+    "name": "Tabletop Open Twist",
+    "category": "floor",
+    "categoryLabel": "On the floor",
+    "summary": "Place the upper hand on your ribs instead of reaching up.",
+    "steps": "From hands and knees, keep one palm grounded. Slowly turn your chest to the other side and float the upper arm as far as feels comfortable.",
+    "modification": "Place the upper hand on your ribs instead of reaching up.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Tabletop Open Twist",
+    "illustration": "poses/kneeling-open-twist.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Place the upper hand on your ribs instead of reaching up.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Place the upper hand on your ribs instead of reaching up.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "seated-cross-leg-fold",
+    "name": "Cross-Legged Forward Fold",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Stay upright or rest hands on a cushion.",
+    "steps": "Sit with legs crossed comfortably. Walk hands forward and hinge gently from the hips, allowing your spine to lengthen.",
+    "modification": "Stay upright or rest hands on a cushion.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Cross-Legged Forward Fold",
+    "illustration": "poses/seated-cross-leg-fold.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "seated",
+    "accessibleVariation": "Stay upright or rest hands on a cushion.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Stay upright or rest hands on a cushion.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Adho Mukha Sukhasana",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "marichi-twist-preparation",
+    "name": "Seated Sage Twist Preparation",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Keep the turn small and avoid pulling on the bent knee.",
+    "steps": "Sit with one leg extended and the other knee bent, foot flat. Hug the bent knee loosely and turn gently toward it from the ribs.",
+    "modification": "Keep the turn small and avoid pulling on the bent knee.",
+    "prop": "mat",
+    "alt": "MANAWA illustration of Seated Sage Twist Preparation",
+    "illustration": "poses/marichi-twist-preparation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "seated",
+    "accessibleVariation": "Keep the turn small and avoid pulling on the bent knee.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Keep the turn small and avoid pulling on the bent knee.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Marichyasana III",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "supported-pigeon-preparation",
+    "name": "Supported Pigeon Preparation",
+    "category": "floor",
+    "categoryLabel": "On the floor",
+    "summary": "Choose reclined Figure Four instead if the knee or hip is uncomfortable.",
+    "steps": "From hands and knees, bring one bent leg forward with heel close to the opposite hip. Slide the other leg back only as comfortable. Support the front hip with a folded blanket and hands on blocks.",
+    "modification": "Choose reclined Figure Four instead if the knee or hip is uncomfortable.",
+    "prop": "blocks",
+    "alt": "MANAWA illustration of Supported Pigeon Preparation",
+    "illustration": "poses/supported-pigeon-preparation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "kneeling",
+    "accessibleVariation": "Choose reclined Figure Four instead if the knee or hip is uncomfortable.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "blocks",
+      "blanket"
+    ],
+    "effort": "steady",
+    "accessibilityNote": "Choose reclined Figure Four instead if the knee or hip is uncomfortable.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Eka Pada Rajakapotasana variation",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "seated-cow-face-arms-preparation",
+    "name": "Cow Face Arms with Strap",
+    "category": "seated",
+    "categoryLabel": "Seated",
+    "summary": "Keep the lower arm by your side or choose a gentler shoulder stretch.",
+    "steps": "Sit comfortably cross-legged. Reach one arm upward and bend at the elbow; let the other arm reach gently behind. Hold a loose strap between hands without pulling them together.",
+    "modification": "Keep the lower arm by your side or choose a gentler shoulder stretch.",
+    "prop": "strap",
+    "alt": "MANAWA illustration of Cow Face Arms with Strap",
+    "illustration": "poses/seated-cow-face-arms-preparation.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "seated",
+    "accessibleVariation": "Keep the lower arm by your side or choose a gentler shoulder stretch.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "strap"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Keep the lower arm by your side or choose a gentler shoulder stretch.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Gomukhasana variation",
+    "sanskritPronunciation": "",
+    "alternateName": "",
+    "benefits": "Explore comfortable movement, stability or rest.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Move within a comfortable range.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Enter and release the shape slowly, with support where appropriate.",
+    "recordingStatus": "awaiting new recording"
+  },
+  {
+    "id": "reclined-crescent",
+    "name": "Reclined Crescent",
+    "category": "restorative",
+    "categoryLabel": "Restorative",
+    "summary": "A gentle side-body stretch with your back supported by the mat.",
+    "steps": "Lie comfortably on your back with both legs long. Keep your hips grounded. Slide both feet and your head and shoulders gently toward the same side, reaching both arms overhead only as far as comfortable. Rest your back and arms on the mat and breathe easily.",
+    "modification": "Make the curve smaller, keep your knees soft, or rest arms alongside your body. Return to the centre before changing sides.",
+    "prop": "mat",
+    "alt": "Overhead illustration of a woman lying on the mat in a gentle C-shaped side bend, with arms and feet reaching to the same side.",
+    "illustration": "poses/reclined-crescent.png",
+    "illustrationStyle": "MANAWA warm beige and brown editorial line illustration",
+    "poseFamily": "reclined",
+    "accessibleVariation": "Make the curve smaller, keep your knees soft, or rest arms alongside your body. Return to the centre before changing sides.",
+    "illustrationReview": "Visual pose and image matching checked; teacher review outstanding",
+    "propOptions": [
+      "mat"
+    ],
+    "effort": "gentle",
+    "accessibilityNote": "Make the curve smaller, keep your knees soft, or rest arms alongside your body. Return to the centre before changing sides.",
+    "instructionStatus": "draft — review with qualified yoga teacher",
+    "sanskritName": "Bananasana",
+    "sanskritPronunciation": "",
+    "alternateName": "Banana Pose",
+    "benefits": "Explore a gentle side-body stretch and comfortable breathing.",
+    "breathing": "Keep your breath comfortable and unforced.",
+    "recommendedHold": "A few comfortable breaths; stop sooner if needed.",
+    "alignment": "Keep your hips, back and shoulders comfortably grounded, and avoid twisting or forcing the curve.",
+    "safety": "Come out if you feel sharp pain, numbness, dizziness or unusual discomfort.",
+    "entryExit": "Return arms and legs to the centre before changing sides. Move slowly and stay within a comfortable range.",
+    "recordingStatus": "awaiting new recording"
   }
 ];
