@@ -1112,3 +1112,93 @@ dialog::backdrop{background:rgba(32,34,29,.48);backdrop-filter:blur(3px)}
 
 /* Voice guidance is additional time, not part of a pose hold. */
 .guidance-status{font-size:.78rem;text-align:center;margin:0;line-height:1.2;color:inherit;opacity:.82}.guidance-status:empty{display:none}
+
+/* MANAWA v35 — pose artwork fits the visible content, not empty PNG padding.
+   Measured bounds are padded so limbs, props and the mat stay in the frame.
+   The original PNG and all theme palettes remain untouched. */
+.pose-art-fit {
+  position: relative;
+  display: block;
+  width: min(100%, calc(var(--pose-fit-height) * var(--pose-ratio)));
+  aspect-ratio: var(--pose-ratio);
+  max-height: var(--pose-fit-height);
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 2;
+}
+:is(.pose-art,.pose-thumb) > .pose-art-fit > img {
+  position: absolute;
+  display: block;
+  inset: auto;
+  width: var(--pose-image-width);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  left: var(--pose-image-left);
+  top: var(--pose-image-top);
+  padding: 0;
+  margin: 0;
+  transform: none;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+.pose-thumb:has(> .pose-art-fit) {
+  --pose-fit-height: 72px;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+}
+@media (max-width:680px) and (orientation:portrait) {
+  .pose-thumb:has(> .pose-art-fit) { --pose-fit-height: 60px; }
+}
+@media (max-width:380px) and (orientation:portrait) {
+  .pose-thumb:has(> .pose-art-fit) { --pose-fit-height: 52px; }
+}
+#pose-dialog .pose-art:has(> .pose-art-fit) {
+  --pose-fit-height: clamp(178px, 53vw, 230px);
+  min-height: 0;
+  height: calc(var(--pose-fit-height) + 24px);
+  padding: 12px;
+  display: grid;
+  place-items: center;
+}
+#player-dialog #player-content .pose-art:has(> .pose-art-fit) {
+  --pose-fit-height: clamp(150px, 28vh, 220px);
+  min-height: 0;
+  height: calc(var(--pose-fit-height) + 12px);
+  padding: 6px 10px;
+  display: grid;
+  place-items: center;
+}
+@media(max-width:680px) {
+  #player-dialog #player-content .pose-art:has(> .pose-art-fit) {
+    --pose-fit-height: clamp(110px, 20dvh, 165px);
+  }
+}
+/* A single continuous, theme-coloured backdrop avoids a visible square
+   behind wide artwork. The existing soft arc and theme colours are retained. */
+:is(#pose-dialog,#player-dialog) .pose-art:has(> .pose-art-fit)::after {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: auto;
+  background: radial-gradient(circle closest-side at 50% 48%, var(--pose-orbit,#efd19a) 0 69%, transparent 72%);
+  opacity: .58;
+}
+
+/* Definite content tracks keep the aspect-ratio calculation stable. */
+:is(.pose-art,.pose-thumb):has(> .pose-art-fit) {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+}
+:is(#pose-dialog,#player-dialog) .pose-art:has(> .pose-art-fit)::after {
+  background: radial-gradient(circle closest-side at 50% 48%, var(--pose-halo-color,#dfa354) 0 69%, transparent 72%);
+  opacity: var(--pose-halo-opacity,1);
+}
+:root[data-theme="contemporary"],:root[data-theme="soft-yoga"],
+:root[data-theme="earth-soul"],:root[data-theme="midnight-ritual"],
+:root[data-theme="coastal-calm"] {
+  --pose-halo-color: var(--pose-orbit,#efd19a);
+  --pose-halo-opacity: .58;
+}

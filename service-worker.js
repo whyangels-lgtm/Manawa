@@ -210,7 +210,7 @@ const TRACKS = [
   "./audio/transitions/flow-right.mp3",
   "./audio/transitions/flow-left.mp3"
 ];
-const CACHE_NAME = 'manawa-png-only-v33';
+const CACHE_NAME = 'manawa-png-only-v35';
 
 const POSE_ART = [
   "./poses/mountain-pose.png",
@@ -422,6 +422,7 @@ const CORE = [
 
   './manifest.json',
   './data/poses.js',
+  './data/pose-art-bounds.js',
   './data/personalised.js',
   './data/sequences.js',
   './data/yoga-sequences.js',

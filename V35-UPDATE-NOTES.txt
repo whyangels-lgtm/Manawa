@@ -1,0 +1,16 @@
+MANAWA v35 — Balanced pose artwork
+Cumulative update from v25 through v34. Includes the corrected Bananasana illustration from v34.
+Merge into the existing GitHub repository, replacing matching files. Do not delete the existing poses or audio folder. Only upload this latest cumulative update if you have not uploaded the intervening updates.
+Settings will show MANAWA · v35 · Balanced pose artwork. The service-worker cache is bumped to v35 to refresh the artwork display and new data file.
+
+DISPLAY REFINEMENT
+199 referenced images audited (145 active, 54 archived). All referenced images are 768 × 768 PNGs with transparency. All active pose thumbnails visually inspected as contact sheets for size, padding, and gross clipping. Four active illustrations have visible art spanning less than 80% of their square canvas; the rest vary in height/width or padding.
+Measured content bounds (with protective margin) are supplied for all 199 references and used by the same artwork renderer for Library, Saved, pose details and practice player.
+The display now fits the visible artwork rather than the entire transparent PNG canvas; artwork can use the width or height that is appropriate to the posture. The person, props, and mat are kept within the stage without distortion. A low-resolution alpha check on image load also adapts the fit when a PNG is replaced.
+The former tonal square behind the illustrated pose is now a continuous background; the original gold halo and theme-specific colours are retained.
+No PNG artwork or pose instructions were changed from v34. Ready-made sequences, personalised sequencing, timing and audio scripts are unchanged.
+
+VERIFICATION
+199 measured visible-art bounds; 1,791 simulated display geometry cases covering nine thumb/detail/player frame sizes; runtime fit for a changed silhouette tested with a mocked canvas; all passed.
+3,360 personalised practice simulations and 840 voice-ready practice simulations passed as in v33. Guidance timing simulation passed. JavaScript syntax checks passed.
+Actual browser/device testing is still needed: the Chromium executable was unavailable in the current environment. The display-fit checks are mathematical and programmatic, not screenshots from a running browser. Existing artwork anatomy is not independently certified.

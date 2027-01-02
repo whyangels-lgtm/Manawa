@@ -132,11 +132,67 @@
   });
 
   // Pose library, favourites and exclusions.
-  function art(pose) {
-    return pose.illustration
-      ? `<img src="${html(pose.illustration)}" alt="${html(pose.alt || pose.name)}" loading="lazy">`
-      : '<div class="pose-art-empty" aria-hidden="true">MANAWA</div>';
+  const measuredArtFits = new Map();
+  const artPercent = value => (100 * value).toFixed(5) + '%';
+
+  function artFitStyle(bounds) {
+    const [left, top, width, height, originalWidth] = bounds;
+    return `--pose-ratio:${(width/height).toFixed(6)};--pose-image-width:${artPercent(originalWidth/width)};--pose-image-left:${artPercent(-left/width)};--pose-image-top:${artPercent(-top/height)}`;
   }
+
+  function art(pose) {
+    if (!pose || !pose.illustration) return '<div class="pose-art-empty" aria-hidden="true">MANAWA</div>';
+    const bounds = measuredArtFits.get(pose.illustration) || window.MANAWA_ART_BOUNDS?.[pose.id] || [0,0,768,768,768,768];
+    const img = `<img src="${html(pose.illustration)}" alt="${html(pose.alt || pose.name)}" loading="lazy">`;
+    return `<span class="pose-art-fit" data-pose-id="${html(pose.id)}" data-art-path="${html(pose.illustration)}" style="${artFitStyle(bounds)}">${img}</span>`;
+  }
+
+  // Verify the fit when an illustration loads. This also handles replacement
+  // PNGs or newly added illustrations without requiring a new manual crop.
+  // A small alpha sample is sufficient; measured source bounds remain the
+  // precise default and are used when a replacement has not changed its shape.
+  document.addEventListener('load', event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    const frame = img.parentElement;
+    if (!frame?.classList.contains('pose-art-fit') || !img.naturalWidth || !img.naturalHeight) return;
+    const path = frame.dataset.artPath;
+    let bounds = measuredArtFits.get(path);
+    if (!bounds) {
+      const source = window.MANAWA_ART_BOUNDS?.[frame.dataset.poseId];
+      try {
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        const scale = Math.min(1,128/Math.max(iw,ih));
+        const w = Math.max(1,Math.round(iw*scale)), h = Math.max(1,Math.round(ih*scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d',{willReadFrequently:true});
+        if (!ctx) throw new Error('Canvas unavailable');
+        ctx.drawImage(img,0,0,w,h);
+        const rgba = ctx.getImageData(0,0,w,h).data;
+        let l=w, t=h, r=0, b=0;
+        for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+          if(rgba[(y*w+x)*4+3]>=32) { l=Math.min(l,x); t=Math.min(t,y); r=Math.max(r,x+1); b=Math.max(b,y+1); }
+        }
+        if (r>l && b>t) {
+          const pad = 12 + Math.ceil(Math.max(iw/w,ih/h));
+          const x0 = Math.max(0,Math.floor(l*iw/w)-pad), y0 = Math.max(0,Math.floor(t*ih/h)-pad);
+          const x1 = Math.min(iw,Math.ceil(r*iw/w)+pad), y1 = Math.min(ih,Math.ceil(b*ih/h)+pad);
+          const sampled = [x0,y0,x1-x0,y1-y0,iw,ih];
+          const sameSource = source && source[4]===iw && source[5]===ih &&
+            source.slice(0,4).every((value,index)=>Math.abs(value-sampled[index])<=2*pad) &&
+            l*iw/w>=source[0] && t*ih/h>=source[1] && r*iw/w<=source[0]+source[2] && b*ih/h<=source[1]+source[3];
+          bounds = sameSource ? source : sampled;
+        } else bounds = [0,0,iw,ih,iw,ih];
+      } catch (_) {
+        // If pixels cannot be inspected, display the full image without cropping.
+        bounds = source && source[4]===img.naturalWidth && source[5]===img.naturalHeight
+          ? source : [0,0,img.naturalWidth,img.naturalHeight,img.naturalWidth,img.naturalHeight];
+      }
+      measuredArtFits.set(path,bounds);
+    }
+    frame.setAttribute('style',artFitStyle(bounds));
+  }, true);
 
   function drawPoseList(box, list, empty) {
     box.innerHTML = list.length ? list.map((pose, index) => {
